@@ -99,8 +99,30 @@ export function useClerkInteractions(slug: string) {
         else panel.setAttribute('hidden', '')
       }
     }
+    // animasi masuk saat scroll: mulai dari style awal (data-clerk-reveal), lalu ke style akhir
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const en of entries) {
+          if (!en.isIntersecting) continue
+          const el = en.target as HTMLElement
+          io.unobserve(el)
+          const end = el.dataset.clerkRevealEnd ?? ''
+          el.style.transition = 'opacity .6s cubic-bezier(.33,1,.68,1), transform .6s cubic-bezier(.33,1,.68,1), filter .6s cubic-bezier(.33,1,.68,1)'
+          requestAnimationFrame(() => el.setAttribute('style', end + ';transition:' + el.style.transition))
+        }
+      },
+      { threshold: 0.15 },
+    )
+    document.querySelectorAll<HTMLElement>('[data-clerk-reveal]').forEach((el) => {
+      const r = el.getBoundingClientRect()
+      if (r.top < innerHeight && r.bottom > 0) return
+      el.dataset.clerkRevealEnd = el.getAttribute('style') ?? ''
+      el.setAttribute('style', el.dataset.clerkReveal ?? '')
+      io.observe(el)
+    })
     document.addEventListener('click', onClick)
     return () => {
+      io.disconnect()
       alive = false
       document.removeEventListener('click', onClick)
     }
