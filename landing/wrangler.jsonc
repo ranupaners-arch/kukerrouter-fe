@@ -1,0 +1,11 @@
+// Config Worker landing routerKu (dipakai GitHub Actions: .github/workflows/deploy-landing.yml).
+// Nitro (preset cloudflare_module) menggabungkan file ini ke .output/server/wrangler.json saat build.
+{
+  "name": "routerku-landing",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [{ "pattern": "router.kukerjain.dev", "custom_domain": true }],
+  "observability": { "enabled": true }
+}
