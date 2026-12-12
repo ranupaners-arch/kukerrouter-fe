@@ -6,6 +6,8 @@ on:
     paths-ignore:
       - 'landing/**'
       - '**/*.md'
+      - '.github/workflows/deploy-landing.yml'
+      - '.github/workflows/deploy-worker.yml'
   workflow_dispatch:
 
 concurrency:

@@ -1,0 +1,4 @@
+// Pola berulang dari clerk.com (dipakai 3x)
+export default function Card82() {
+  return (<div className={"flex items-center gap-2 xl:gap-3"}><span className={"hidden w-5 text-sm font-medium text-gray-500 xl:inline"}>5</span><div className={"flex size-7 flex-none items-center justify-center rounded-md border border-white/10 bg-white/10 xl:size-9"}><svg role={"img"} viewBox={"0 0 24 24"} fill={"currentColor"} className={"size-4 text-white xl:size-5"}><title>Anthropic</title><path d={"M17.3041 3.541h-3.6718l6.696 16.918H24Zm-10.6082 0L0 20.459h3.7442l1.3693-3.5527h7.0052l1.3693 3.5528h3.7442L10.5363 3.5409Zm-.3712 10.2232 2.2914-5.9456 2.2914 5.9456Z"}></path></svg></div><div className={"flex min-w-0 items-center gap-2 xl:gap-3"}><div className={"truncate text-sm font-medium text-white"}>Claude Opus 5.5</div><span className={"flex-none rounded-md border px-1 text-xs font-semibold border-sky-300/35 bg-sky-300/10 text-sky-300"}>91%</span></div></div>)
+}

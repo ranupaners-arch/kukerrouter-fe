@@ -1,0 +1,5 @@
+// @ts-nocheck
+// Pola berulang dari clerk.com (dipakai 18x)
+export default function Card78() {
+  return (<div className={"relative z-20 size-3"}><div className={"absolute top-1/2 left-1/2 size-2 -translate-x-1/2 -translate-y-1/2 rounded-[0.125rem] bg-[#E8E9ED]"} style={{"background":"linear-gradient(180deg, #FFF 0%, rgba(255, 255, 255, 0.00) 100%), #F5F6F7","boxShadow":"0 1px 1px 0 rgba(34, 42, 53, 0.10), 0 4px 6px 0 rgba(34, 42, 53, 0.08), 0 0 0 1px rgba(34, 42, 53, 0.05), 0 1px 1px 0 rgba(0, 0, 0, 0.05), 0 4px 20px 0 rgba(101, 75, 246, 0.10)"}}></div><div className={"absolute top-1/2 left-1/2 size-[0.58331rem] -translate-x-1/2 -translate-y-1/2 rounded-[0.125rem] bg-[#E8E9ED]"} style={{"border":"1px solid rgba(64, 71, 80, 0.08)","background":"rgba(64, 71, 80, 0.02)","boxShadow":"0 1px 0 0 rgba(255, 255, 255, 0.50)"}}></div><div className={"absolute top-1/2 left-1/2 size-1 -translate-x-1/2 -translate-y-1/2 rounded-[0.03125rem] bg-[#E8E9ED]"} style={{"boxShadow":"0 1px 0 0 rgba(0, 0, 0, 0.04) inset"}}></div></div>)
+}
