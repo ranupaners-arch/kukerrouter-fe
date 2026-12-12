@@ -9,7 +9,6 @@ export const Route = createRootRoute({
       { title: 'Clerk clone — landasan Kukerjain API' },
     ],
     links: [
-      { rel: 'stylesheet', href: '/clerk/clerk.css' },
       { rel: 'icon', href: 'https://kukerjain.dev/icon.png' },
     ],
   }),
