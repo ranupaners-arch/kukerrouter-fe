@@ -5,6 +5,17 @@ import { useEffect } from 'react'
 // - variants: HTML kontainer seksi untuk tiap opsi radiogroup, key = "<index radiogroup>:<index opsi>"
 type States = { panels: Record<string, string>; variants: Record<string, string> }
 
+// ganti panel dengan HTML ter-capture, id tetap milik panel lama (aman untuk varian mobile "m-")
+function swapPanel(panel: Element, html: string) {
+  const id = panel.id
+  const tpl = document.createElement('template')
+  tpl.innerHTML = html
+  const next = tpl.content.firstElementChild
+  if (!next) return
+  next.id = id
+  panel.replaceWith(next)
+}
+
 function containerOf(rg: Element): Element {
   const sec = rg.closest('section')
   if (sec) return sec
@@ -40,8 +51,10 @@ export function useClerkInteractions(slug: string) {
       // radiogroup (segmented control / tab radio): ganti isi seksi dengan varian ter-capture
       const opt = t.closest<HTMLElement>('[role=radiogroup] label, [role=radiogroup] [role=radio]')
       if (opt && states) {
-        const groups = Array.from(document.querySelectorAll('main [role=radiogroup]'))
         const rg = opt.closest('[role=radiogroup]')!
+        // varian mobile (.ck-m) belum punya state ter-capture: biarkan apa adanya
+        if (rg.closest('.ck-m')) return
+        const groups = Array.from(document.querySelectorAll('main [role=radiogroup]')).filter((g) => !g.closest('.ck-m'))
         const j = groups.indexOf(rg)
         const opts = Array.from(rg.querySelectorAll('label:has(input[type=radio]), [role=radio]'))
         const i = opts.indexOf(opt)
@@ -69,8 +82,8 @@ export function useClerkInteractions(slug: string) {
           const p = document.getElementById(tab.getAttribute('aria-controls') || '')
           if (p && !on) p.setAttribute('hidden', '')
         })
-        const html = states?.panels[id]
-        if (panel && html) panel.outerHTML = html
+        const html = states?.panels[id.replace(/^m-/, '')]
+        if (panel && html) swapPanel(panel, html)
         else panel?.removeAttribute('hidden')
         return
       }
@@ -87,8 +100,8 @@ export function useClerkInteractions(slug: string) {
       if (!panel) return
       if (open) {
         closedCache.set(id, panel.outerHTML)
-        const html = states?.panels[id]
-        if (html) panel.outerHTML = html
+        const html = states?.panels[id.replace(/^m-/, '')]
+        if (html) swapPanel(panel, html)
         else {
           panel.removeAttribute('hidden')
           panel.setAttribute('data-state', 'open')
@@ -111,7 +124,7 @@ export function useClerkInteractions(slug: string) {
           requestAnimationFrame(() => el.setAttribute('style', end + ';transition:' + el.style.transition))
         }
       },
-      { threshold: 0.15 },
+      { threshold: 0, rootMargin: '0px 0px -10% 0px' },
     )
     document.querySelectorAll<HTMLElement>('[data-clerk-reveal]').forEach((el) => {
       const r = el.getBoundingClientRect()

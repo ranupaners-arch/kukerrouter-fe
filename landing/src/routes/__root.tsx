@@ -40,6 +40,8 @@ function RootDocument({ children }: { children: React.ReactNode }) {
     <html lang="en" className={theme.htmlClass} style={toStyle(theme.htmlStyle)} suppressHydrationWarning>
       <head>
         <HeadContent />
+        {/* varian markup desktop vs mobile (hasil capture 1440 dan 390) */}
+        <style>{'.ck-d{display:contents}.ck-m{display:none}@media (max-width:767.98px){.ck-d{display:none}.ck-m{display:contents}}'}</style>
       </head>
       <body
         className={theme.bodyClass}
