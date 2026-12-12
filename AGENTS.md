@@ -17,6 +17,7 @@ Repo ini fork dari [ariaseta/sumorouter-fe](https://github.com/ariaseta/sumorout
 | `vite.config.ts`, `scripts/hosting.mjs`, `netlify.toml`, `vercel.json`, `nginx.conf`, `real-ip.sh`, `Dockerfile` | Build, proxy, hosting | ⛔ jangan |
 | `package.json`, `package-lock.json`, `tsconfig*.json`, `.env*` | Dependency, script, env | ⛔ jangan |
 | `.github/` | CI | ⛔ jangan |
+| `deploy/worker/`, `.github/workflows/deploy-worker.yml` | Worker + deploy dashboard ke Cloudflare (api.kukerjain.dev) | ⛔ jangan |
 | `landing/` | Paket terpisah (TanStack Start) | ⛔ jangan dicampur dengan dashboard |
 
 ## Scope: visual only
