@@ -1,0 +1,5 @@
+// @ts-nocheck
+// Pola berulang dari clerk.com (dipakai 7x)
+export default function Block164() {
+  return (<div className={"relative z-20 flex h-fit w-full items-center justify-center rounded-t-lg bg-[#F3F3F5] px-3 py-2"} style={{"boxShadow":"0 -0.5px 0 0 rgba(255, 255, 255, 0.80) inset, 0 0.5px 0 0 rgba(0, 0, 0, 0.15)"}}><div className={"absolute top-1/2 left-3 flex -translate-y-1/2 gap-x-1.5"}><div className={"size-1.5 rounded-full bg-[#E9E9EC]"} style={{"boxShadow":"0 0 0 0.5px rgba(0, 0, 0, 0.15)"}}></div><div className={"size-1.5 rounded-full bg-[#E9E9EC]"} style={{"boxShadow":"0 0 0 0.5px rgba(0, 0, 0, 0.15)"}}></div><div className={"size-1.5 rounded-full bg-[#E9E9EC]"} style={{"boxShadow":"0 0 0 0.5px rgba(0, 0, 0, 0.15)"}}></div></div><div className={"flex items-center justify-center rounded-[2.6875rem] bg-[#E9E9EC] px-[5.8rem] py-[0.12rem]"} style={{"boxShadow":"0 0 0 0.5px rgba(0, 0, 0, 0.15)"}}><span className={"text-[0.5625rem] leading-[0.875rem] tracking-[0.01em] text-gray-400"}>acme.app</span></div></div>)
+}

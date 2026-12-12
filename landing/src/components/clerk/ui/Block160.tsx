@@ -1,0 +1,5 @@
+// @ts-nocheck
+// Pola berulang dari clerk.com (dipakai 3x)
+export default function Block160() {
+  return (<div className={"absolute top-(--tm) left-(--lm) w-(--wm) md:hidden transition duration-500"} style={{"--lm":"309.09090909090907%","--tm":"259.1894023289372%","--wm":"97.72727272727273%"}}><img alt={"Clerk organization profile component showing the members tab, with the current members and their pending invitations."} loading={"lazy"} width={"704"} height={"866"} decoding={"async"} data-nimg={"1"} className={"w-full"} style={{"color":"transparent","borderRadius":"2.272727272727273% / 1.8475750577367205%","--shadow-color":"rgb(19 19 22 / 0.025)","boxShadow":"0px 0px 0px 1px var(--shadow-color), 0px 1px 1px -0.5px var(--shadow-color), 0px 3px 3px -1.5px var(--shadow-color), 0px 6px 6px -3px var(--shadow-color), 0px 12px 12px -6px var(--shadow-color), 0px 24px 24px -12px var(--shadow-color)"}} src={"https://clerk.com/_next/image?url=%2F_next%2Fstatic%2Fimmutable%2Fmedia%2Forg-profile-invitations-mobile_2x.1owc_ohoalc81.webp&w=3840&q=90"} /></div>)
+}

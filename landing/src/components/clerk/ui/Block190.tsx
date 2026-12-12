@@ -1,0 +1,4 @@
+// Pola berulang dari clerk.com (dipakai 32x)
+export default function Block190() {
+  return (<div className={"mask-(--mask) text-(--bleed-color) [--bleed-color:rgb(0_0_0/0.1)] dark:[--bleed-color:rgb(255_255_255/0.12)] col-span-full -mr-(--bleed-end,var(--bleed,5.5rem)) -ml-(--bleed-start,var(--bleed,5.5rem)) h-px [--mask:linear-gradient(to_right,transparent_0%,red_calc(abs(var(--bleed-start,var(--bleed,5.5rem)))+var(--fade-start,var(--fade,0.5rem))),red_calc(100%-abs(var(--bleed-end,var(--bleed,5.5rem)))-var(--fade-end,var(--fade,0.5rem))),transparent_100%)] translate-y-1/2 self-end col-span-full [--bleed-end:0rem] [--bleed-start:0rem] [--fade:4rem] lg:col-end-3 lg:[--fade-end:0.5rem] lg:[--fade-start:8rem]"}><svg width={"100%"} height={"1"} overflow={"visible"} aria-hidden={"true"}><line x1={"0"} y1={"0.5"} x2={"100%"} y2={"0.5"} stroke={"currentColor"} strokeWidth={"1"} strokeDasharray={"2 2"} vectorEffect={"non-scaling-stroke"}></line></svg></div>)
+}

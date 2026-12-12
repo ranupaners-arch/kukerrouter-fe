@@ -1,0 +1,4 @@
+// Pola berulang dari clerk.com (dipakai 4x)
+export default function Block196() {
+  return (<div className={"flex items-center gap-1 md:gap-2"}><div className={"flex size-4 items-center justify-center md:size-5"}><svg xmlns={"http://www.w3.org/2000/svg"} fill={"none"} viewBox={"0 0 20 20"} className={"size-[0.8125rem] text-gray-500 md:size-4"}><path fill={"currentColor"} d={"M15.916 8.334A.916.916 0 0 0 15 7.418h-2.583v7.666h3.499zm-7.583 1.75a.75.75 0 0 1 0 1.5H6.666a.75.75 0 0 1 0-1.5zm0-3.333a.75.75 0 0 1 0 1.5H6.666a.75.75 0 0 1 0-1.5zM10.916 5A.916.916 0 0 0 10 4.085H5A.916.916 0 0 0 4.083 5v10.083h6.833zm1.5.916H15a2.417 2.417 0 0 1 2.417 2.417v6.75h.916a.75.75 0 0 1 0 1.5H1.666a.75.75 0 0 1 0-1.5h.917V5.001A2.417 2.417 0 0 1 5 2.584h5a2.417 2.417 0 0 1 2.417 2.417z"}></path></svg></div><span className={"label-4 md:label-3 leading-[1.125rem] text-gray-600 md:leading-5"}>General</span></div>)
+}

@@ -1,0 +1,5 @@
+// @ts-nocheck
+// Pola berulang dari clerk.com (dipakai 3x)
+export default function Block161() {
+  return (<div className={"absolute top-(--tm) left-(--lm) w-(--wm) md:hidden transition duration-500"} style={{"--lm":"309.09090909090907%","--tm":"332.1394174301151%","--wm":"97.72727272727273%"}}><img alt={"Clerk roles and permissions settings on a phone, listing each organization role with its key and permission count."} loading={"lazy"} width={"704"} height={"964"} decoding={"async"} data-nimg={"1"} className={"w-full"} style={{"color":"transparent","borderRadius":"2.272727272727273% / 1.6597510373443984%","--shadow-color":"rgb(19 19 22 / 0.025)","boxShadow":"0px 0px 0px 1px var(--shadow-color), 0px 1px 1px -0.5px var(--shadow-color), 0px 3px 3px -1.5px var(--shadow-color), 0px 6px 6px -3px var(--shadow-color), 0px 12px 12px -6px var(--shadow-color), 0px 24px 24px -12px var(--shadow-color)"}} src={"https://clerk.com/_next/image?url=%2F_next%2Fstatic%2Fimmutable%2Fmedia%2Forg-profile-roles-mobile_2x.2-vhskiwf3_ez.webp&w=3840&q=90"} /></div>)
+}

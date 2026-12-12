@@ -1,0 +1,5 @@
+// @ts-nocheck
+// Pola berulang dari clerk.com (dipakai 3x)
+export default function Block151() {
+  return (<div className={"flex min-w-0 flex-1 items-center"}><span className={"flex items-center overflow-hidden text-ellipsis whitespace-nowrap"}><span className={"inline-block"} style={{"opacity":"1"}}>B</span><span className={"inline-block"} style={{"opacity":"1"}}>r</span><span className={"inline-block"} style={{"opacity":"1"}}>i</span><span className={"inline-block"} style={{"opacity":"1"}}>g</span><span className={"inline-block"} style={{"opacity":"1"}}>h</span><span className={"inline-block"} style={{"opacity":"1"}}>t</span><span className={"inline-block"} style={{"opacity":"1"}}>s</span><span className={"inline-block"} style={{"opacity":"1"}}>i</span><span className={"inline-block"} style={{"opacity":"1"}}>d</span><span className={"inline-block"} style={{"opacity":"1"}}>e</span><span className={"inline-block"} style={{"opacity":"1"}}> </span><span className={"inline-block"} style={{"opacity":"1"}}>A</span><span className={"inline-block"} style={{"opacity":"1"}}>I</span></span></div>)
+}
