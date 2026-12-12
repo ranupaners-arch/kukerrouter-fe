@@ -16,6 +16,35 @@ function swapPanel(panel: Element, html: string) {
   panel.replaceWith(next)
 }
 
+function slideCarousel(btn: HTMLElement, dir: number): boolean {
+  // cari ancestor terdekat yang berisi track slide
+  let root: HTMLElement | null = btn.parentElement
+  while (root && root.tagName !== 'MAIN') {
+    const slides = root.querySelectorAll<HTMLElement>('[aria-roledescription=slide]')
+    const scroller = Array.from(root.querySelectorAll<HTMLElement>('*')).find(
+      (el) => el.scrollWidth > el.clientWidth + 4 && /auto|scroll/.test(getComputedStyle(el).overflowX),
+    )
+    if (scroller) {
+      const first = scroller.firstElementChild as HTMLElement | null
+      scroller.scrollBy({ left: dir * (first?.offsetWidth || scroller.clientWidth), behavior: 'smooth' })
+      return true
+    }
+    if (slides.length > 1) {
+      const track = slides[0].parentElement as HTMLElement
+      const n = slides.length
+      const idx = (((Number(track.dataset.ckIndex || 0) + dir) % n) + n) % n
+      track.dataset.ckIndex = String(idx)
+      const step = slides[1].offsetLeft - slides[0].offsetLeft || slides[0].offsetWidth
+      track.style.transition = 'transform .5s cubic-bezier(.33,1,.68,1)'
+      track.style.transform = 'translate3d(' + -idx * step + 'px,0,0)'
+      slides.forEach((s, i) => s.setAttribute('aria-hidden', String(i !== idx)))
+      return true
+    }
+    root = root.parentElement
+  }
+  return false
+}
+
 function containerOf(rg: Element): Element {
   const sec = rg.closest('section')
   if (sec) return sec
@@ -35,6 +64,7 @@ export function useClerkInteractions(slug: string) {
       })
       .catch(() => {})
     const closedCache = new Map<string, string>()
+    let quoteIdx = 0
 
     function onClick(e: MouseEvent) {
       const t = e.target as HTMLElement
@@ -46,6 +76,23 @@ export function useClerkInteractions(slug: string) {
         const block = copyBtn.closest('div')?.parentElement
         const text = block?.querySelector('code, pre, input')?.textContent || block?.textContent || ''
         navigator.clipboard?.writeText(text.trim()).catch(() => {})
+      }
+
+      // carousel (slide, testimoni, quote): geser track ke slide berikut/sebelumnya
+      const nav = t.closest<HTMLElement>('button[aria-label]')
+      const label = nav?.getAttribute('aria-label') ?? ''
+      // carousel quote: tiap quote di-capture sebagai varian seksi "q:<index>"
+      if (nav && /^(next|previous) quote$/i.test(label) && states?.variants['q:0']) {
+        const n = Object.keys(states.variants).filter((k) => k.startsWith('q:')).length
+        const sec = containerOf(nav)
+        if (sec) {
+          quoteIdx = (((quoteIdx + (/^next/i.test(label) ? 1 : -1)) % n) + n) % n
+          sec.innerHTML = states.variants['q:' + quoteIdx]
+          return
+        }
+      }
+      if (nav && /^(next|previous|prev)( slide| testimonial| quote)?$/i.test(label)) {
+        if (slideCarousel(nav, /^next/i.test(label) ? 1 : -1)) return
       }
 
       // radiogroup (segmented control / tab radio): ganti isi seksi dengan varian ter-capture
