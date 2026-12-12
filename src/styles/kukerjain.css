@@ -128,3 +128,24 @@ main h1 {
   --color-kumo-banner-info: #20192c;
 }
 
+
+/* ---------- Logo ---------- */
+.kj-logo-bubble {
+  fill: #0f4c3a;
+}
+:root[data-mode='dark'] .kj-logo-bubble {
+  fill: #1c6b52;
+}
+.kj-wordmark > span.truncate {
+  font-family: var(--font-display);
+  font-size: 1.0625rem;
+  font-weight: 800;
+  letter-spacing: -0.035em;
+}
+
+
+/* Logo di halaman masuk/daftar dibuat lebih besar. */
+main .kj-wordmark svg {
+  width: 2.75rem;
+  height: 2.75rem;
+}

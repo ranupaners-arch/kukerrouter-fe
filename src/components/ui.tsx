@@ -11,15 +11,14 @@ type ButtonSize = ComponentProps<typeof Button>['size']
 export function Logo({ compact, responsive }: { compact?: boolean; responsive?: boolean }) {
   const { site_name, icon_url } = useBranding()
   return (
-    <span className="flex min-w-0 items-center gap-2 font-semibold tracking-tight text-kumo-strong">
+    <span className="kj-wordmark flex min-w-0 items-center gap-2 font-semibold tracking-tight text-kumo-strong">
       {icon_url ? (
         <img src={icon_url} alt="" className="size-7 shrink-0 rounded-lg object-contain" />
       ) : (
-        <svg viewBox="0 0 32 32" className="size-7 shrink-0" aria-hidden>
-          <rect width="32" height="32" rx="8" fill="#F6821F" />
-          <path d="M9 20.5c0-2.2 1.8-4 4-4h6a2.5 2.5 0 0 0 0-5h-7" stroke="#fff" strokeWidth="2.6" strokeLinecap="round" fill="none" />
-          <circle cx="10" cy="11.5" r="2" fill="#fff" />
-          <circle cx="22" cy="20.5" r="2" fill="#fff" />
+        <svg viewBox="0 0 120 120" className="size-7 shrink-0" aria-hidden>
+          <rect className="kj-logo-bubble" x="10" y="12" width="100" height="78" rx="26" />
+          <polygon className="kj-logo-bubble" points="30,84 24,110 56,88" />
+          <path d="M38 52L54 68L82 36" fill="none" stroke="#C6F432" strokeWidth="11" strokeLinecap="round" strokeLinejoin="round" />
         </svg>
       )}
       {!compact && <span className={`truncate ${responsive ? 'hidden sm:inline' : ''}`}>{site_name}</span>}
