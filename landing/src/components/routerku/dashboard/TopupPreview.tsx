@@ -11,7 +11,7 @@ import {
 } from './sample'
 
 const MIN_RP = 10_000
-const MAX_RP = 5_000_000
+const MAX_RP = 10_000_000
 const PRESETS = [10_000, 50_000, 100_000, 500_000]
 
 /** Balance card for the dashboard header row. */

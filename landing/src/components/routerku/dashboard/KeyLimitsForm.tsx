@@ -74,7 +74,7 @@ const ALLOW_MODELS = SAMPLE_MODELS.slice(0, 4)
 /** Switch that restricts a key to a checklist of models. */
 export function ModelAllowlistField({ className }: { className?: string }) {
   const [restricted, setRestricted] = useState(true)
-  const [picked, setPicked] = useState<string[]>(['kukerouter-free', 'qwen-2.5-coder'])
+  const [picked, setPicked] = useState<string[]>(['kukerouter-free', 'gpt-5.4-mini'])
   const toggle = (slug: string) =>
     setPicked((list) => (list.includes(slug) ? list.filter((s) => s !== slug) : [...list, slug]))
 
