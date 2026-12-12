@@ -1,7 +1,7 @@
 // @ts-nocheck
 /* eslint-disable */
 import { createFileRoute } from '@tanstack/react-router'
-import SiteHeader from '#/components/clerk/SiteHeader'
+import SiteHeader8 from '#/components/clerk/SiteHeader8'
 import SiteFooter from '#/components/clerk/SiteFooter'
 import ClerkShell from '#/components/clerk/ClerkShell'
 
