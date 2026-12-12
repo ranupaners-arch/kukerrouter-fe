@@ -28,7 +28,7 @@ const DEFAULT_FAVICON = '/favicon.svg'
 function initialBranding(): Branding {
   const meta = (sel: string) => document.querySelector<HTMLMetaElement>(sel)?.content || ''
   const icon = document.querySelector<HTMLLinkElement>("link[rel~='icon']")?.getAttribute('href') ?? null
-  const siteName = meta("meta[property='og:site_name']") || 'SumoRouter'
+  const siteName = meta("meta[property='og:site_name']") || 'Kukerjain API'
   return {
     site_name: siteName,
     site_title: meta("meta[property='og:title']") || document.title || siteName,
