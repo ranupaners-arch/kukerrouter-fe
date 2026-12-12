@@ -1,0 +1,93 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: Inter, system-ui, -apple-system, sans-serif;
+
+  /* Warna mengikuti dashboard SumoRouter Kukerjain API */
+  --color-brand: #1572ff;
+  --color-brand-light: #3da0ff;
+  --color-ink: #171717;
+  --color-muted: #737373;
+  --color-line: #e5e5e5;
+  --color-surface: #f3f3f3;
+  --color-free-bg: #e8faee;
+  --color-free-text: #006045;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+html,
+body,
+#app {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  background: #ffffff;
+  color: var(--color-ink);
+}
+
+/* Tombol utama gradien biru seperti dashboard */
+.btn-primary {
+  background: linear-gradient(180deg, #3da0ff 0%, #1572ff 100%);
+  color: #ffffff;
+  border-radius: 8px;
+  transition: filter 200ms ease;
+}
+
+.btn-primary:hover {
+  filter: brightness(1.08);
+}
+
+/* Animasi muncul saat scroll */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 1000ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 1000ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.stagger-1 { transition-delay: 80ms; }
+.stagger-2 { transition-delay: 160ms; }
+.stagger-3 { transition-delay: 240ms; }
+.stagger-4 { transition-delay: 320ms; }
+.stagger-5 { transition-delay: 400ms; }
+.stagger-6 { transition-delay: 480ms; }
+
+/* FAQ accordion */
+.faq-icon {
+  transition: transform 400ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.faq-button[aria-expanded='true'] .faq-icon {
+  transform: rotate(180deg);
+}
+
+.faq-content {
+  max-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition:
+    max-height 500ms cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 400ms ease,
+    padding 400ms ease;
+}
+
+.faq-content.active {
+  max-height: 500px;
+  opacity: 1;
+  padding-bottom: 1.25rem;
+}

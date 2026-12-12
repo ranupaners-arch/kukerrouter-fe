@@ -131,6 +131,36 @@ Issues and pull requests are welcome. Please run `npm run build` and
 `npm run lint` before opening a PR, and add every new UI string to both
 `src/i18n/id.ts` and `src/i18n/en.ts`.
 
+## Struktur monorepo
+
+Repo ini berisi dua app yang berdiri sendiri, masing-masing punya `package.json` dan `package-lock.json`:
+
+| Folder | Isi | Stack |
+| --- | --- | --- |
+| root | Dashboard customer (app utama) | Vite + React SPA |
+| `landing/` | Landing page Kukerjain API | TanStack Start + Tailwind |
+
+Build masing-masing:
+
+```bash
+npm ci && npm run build              # dashboard (root)
+cd landing && npm ci && npm run build   # landing page
+```
+
+`landing/` digabungkan dari repo [kukerjain-api-landing](https://github.com/ranupaners-arch/kukerjain-api-landing) memakai `git subtree`, jadi history-nya tetap ikut.
+
+## Sync dari upstream
+
+Dashboard di root berasal dari fork, jadi fitur baru dari repo aslinya bisa diambil dengan:
+
+```bash
+git remote add upstream https://github.com/ariaseta/sumorouter-fe.git   # sekali saja
+git fetch upstream
+git merge upstream/main
+```
+
+Supaya sync tetap mulus, ubah dashboard sebatas tampilan (theme/komponen) dan jangan bongkar logic intinya. Perubahan landing page cukup di dalam `landing/`.
+
 ## License
 
 [MIT](LICENSE)
