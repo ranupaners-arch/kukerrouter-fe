@@ -50,50 +50,22 @@ export function PaymentMethodPicker({ value, onChange, className }: {
   )
 }
 
-/** Decorative placeholder shaped like a QR code. It encodes nothing. */
-function FakeQr() {
-  const cells = 21
-  const inFinder = (r: number, c: number) => (r < 8 && c < 8) || (r < 8 && c >= cells - 8) || (r >= cells - 8 && c < 8)
-  const dark = (r: number, c: number) => !inFinder(r, c) && (r * 7 + c * 13 + r * c) % 5 < 2
-  const finder = 'absolute size-8 border-[5px] border-neutral-900 bg-white'
-  const dot = 'absolute inset-0 m-auto size-2 bg-neutral-900'
-  return (
-    <div className="space-y-2 text-center">
-      <div aria-hidden className="relative mx-auto grid size-44 grid-cols-[repeat(21,minmax(0,1fr))] bg-white p-3">
-        {Array.from({ length: cells * cells }, (_, i) => {
-          const r = Math.floor(i / cells)
-          const c = i % cells
-          return <span key={i} className={dark(r, c) ? 'bg-neutral-900' : undefined} />
-        })}
-        <span className={`${finder} top-3 left-3`}><span className={dot} /></span>
-        <span className={`${finder} top-3 right-3`}><span className={dot} /></span>
-        <span className={`${finder} bottom-3 left-3`}><span className={dot} /></span>
-      </div>
-      <Text variant="secondary" size="xs">Contoh tampilan saja, bukan kode pembayaran sungguhan.</Text>
-    </div>
-  )
-}
-
-/** Amount entry with presets, a cost summary and a fake "Bayar" step. */
+/** Amount entry with presets, a balance summary and a display-only "Bayar" button. */
 export function TopupPreview({ className }: { className?: string }) {
   const [methodId, setMethodId] = useState(SAMPLE_PAYMENT_METHODS[0].id)
   const [amount, setAmount] = useState('50000')
-  const [showQr, setShowQr] = useState(false)
 
   const value = Number(amount)
   const valid = amount !== '' && Number.isFinite(value) && value >= MIN_RP && value <= MAX_RP
   // User membayar persis nominal dan mendapat saldo sebesar nominal (dalam Rupiah).
   const error = amount === '' ? undefined : value < MIN_RP ? `Minimal ${formatRp(MIN_RP)}.` : value > MAX_RP ? `Maksimal ${formatRp(MAX_RP)}.` : undefined
 
-  const change = (next: string) => {
-    setAmount(next)
-    setShowQr(false)
-  }
+  const change = (next: string) => setAmount(next)
 
   return (
     <Panel title="Isi saldo" className={className}>
       <div className="space-y-4">
-        <PaymentMethodPicker value={methodId} onChange={(id) => { setMethodId(id); setShowQr(false) }} />
+        <PaymentMethodPicker value={methodId} onChange={setMethodId} />
         <Input
           label="Nominal (IDR)"
           type="number"
@@ -126,10 +98,9 @@ export function TopupPreview({ className }: { className?: string }) {
             <Text variant="mono" size="lg">{valid ? formatRp(value) : '—'}</Text>
           </div>
         </div>
-        <Button variant="primary" className="w-full justify-center" icon={<QrCodeIcon />} disabled={!valid} onClick={() => setShowQr(true)}>
+        <Button type="button" variant="primary" className="w-full justify-center" style={{ cursor: 'default' }} icon={<QrCodeIcon />} disabled={!valid}>
           {`Bayar ${formatRp(valid ? value : 0)}`}
         </Button>
-        {showQr && valid && <FakeQr />}
       </div>
     </Panel>
   )
