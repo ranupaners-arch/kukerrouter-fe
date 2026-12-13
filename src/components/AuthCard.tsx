@@ -1,7 +1,4 @@
 import type { ReactNode } from 'react'
-import { ShieldCheckIcon } from '@phosphor-icons/react'
-import { useI18n } from '../i18n'
-import { useBranding } from '../lib/branding'
 
 /** Logo routerKu (garis, tiga titik bercabang jadi satu). Warna ikut token brand, jadi terbaca di light dan dark. */
 function RouterKuMark() {
@@ -30,17 +27,11 @@ export function AuthLogo() {
 
 /** Kartu masuk/daftar bergaya Clerk: kartu putih berbayang lembut, badan, footer tautan, strip keamanan. */
 export function AuthCard({ children, footer }: { children: ReactNode; footer?: ReactNode }) {
-  const { t } = useI18n()
-  const { site_name } = useBranding()
   return (
     <div className="rk-auth">
       <div className="rk-auth-card overflow-hidden rounded-2xl border border-kumo-hairline bg-kumo-base">
         <div className="space-y-6 px-6 pt-8 pb-8 sm:px-8">{children}</div>
         {footer && <div className="border-t border-kumo-hairline bg-kumo-tint/60 px-6 py-4 text-center sm:px-8">{footer}</div>}
-        <div className="flex items-center justify-center gap-1.5 border-t border-kumo-hairline py-3 text-xs text-kumo-subtle">
-          <ShieldCheckIcon weight="fill" className="size-3.5" aria-hidden />
-          {t('auth.securedBy', { name: site_name })}
-        </div>
       </div>
     </div>
   )
