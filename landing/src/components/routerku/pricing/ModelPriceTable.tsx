@@ -1,9 +1,10 @@
 import './pricing.css'
-import { useMemo, useState, type CSSProperties, type ReactNode } from 'react'
+import { Fragment, useMemo, useState, type CSSProperties, type ReactNode } from 'react'
 import { LOGO_BRAND, ModelLogo, logoForSlug } from '../ProviderLogo'
+import type { BillingInfo } from './billingInfo'
 import type { ModelPrices } from './modelPrices'
 import type { PriceRow, PriceTier } from './priceRows'
-import { formatCount, formatRpPrice, formatUsdPrice, scheduleLines } from './formatPrice'
+import { formatRp, formatRpPrice, formatThreshold, formatUsdPrice, scheduleLines } from './formatPrice'
 
 type Filter = 'all' | 'free' | 'zdr'
 type Col = 'name' | 'in' | 'out'
@@ -34,11 +35,11 @@ function Price({ rp, usd, pill }: { rp: number; usd: number | null; pill?: strin
   )
 }
 
-function tierText(t: PriceTier): ReactNode {
+function tierText(t: Omit<PriceTier, 'outRp'> & { outRp: number | null }): ReactNode {
   const parts: [string, number | null, number | null][] = [
     ['input', t.inRp, t.inUsd],
     ['output', t.outRp, t.outUsd],
-    ['cache hit', t.cacheRp, t.cacheUsd],
+    ['cache read', t.cacheRp, t.cacheUsd],
   ]
   return parts
     .filter(([, rp]) => rp !== null)
@@ -51,18 +52,26 @@ function tierText(t: PriceTier): ReactNode {
     ))
 }
 
+/** Baris kedua di bawah harga model: harga konteks panjang, selalu terlihat (bukan dropdown). */
+function LongLine({ r }: { r: PriceRow }) {
+  const l = r.long
+  if (!l) return null
+  return (
+    <tr className="rk-pr-long">
+      <td colSpan={4}>
+        <div className="rk-pr-longline">
+          <span aria-hidden="true" className="rk-pr-longarrow">›</span>{' '}
+          <span className="rk-pr-sr">Harga konteks panjang {r.slug}: </span>
+          di atas {formatThreshold(l.threshold)} token: {tierText(l)}
+        </div>
+      </td>
+    </tr>
+  )
+}
+
 function Notes({ r }: { r: PriceRow }) {
   return (
     <>
-      {r.long ? (
-        <details className="rk-pr-note">
-          <summary>Konteks panjang</summary>
-          <p>
-            Prompt di atas {formatCount(r.long.threshold)} token (termasuk cache) membayar harga ini untuk semua token request, per 1 jt token:
-          </p>
-          <p>{tierText(r.long)}</p>
-        </details>
-      ) : null}
       {r.off ? (
         <details className="rk-pr-note">
           <summary>Off-peak</summary>
@@ -100,7 +109,7 @@ function SortHead({ col, sort, onSort, children }: { col: Col; sort: Sort; onSor
 const cmp = <T extends number | string>(a: T, b: T) => (a < b ? -1 : a > b ? 1 : 0)
 
 /** Tabel harga semua model dari API publik. Harga Rp di atas, USD kecil di bawah; tidak ada angka buatan sendiri. */
-export default function ModelPriceTable({ prices }: { prices: ModelPrices }) {
+export default function ModelPriceTable({ prices, billing }: { prices: ModelPrices; billing: BillingInfo }) {
   const { rows, live, snapshotDate } = prices
   const [q, setQ] = useState('')
   const [filter, setFilter] = useState<Filter>('all')
@@ -162,7 +171,7 @@ export default function ModelPriceTable({ prices }: { prices: ModelPrices }) {
         Menampilkan {shown.length} dari {rows.length} model
       </p>
 
-      <p className="rk-pr-hint">Geser tabel ke samping untuk melihat output dan cache hit.</p>
+      <p className="rk-pr-hint">Geser tabel ke samping untuk melihat output dan cache read.</p>
       <div className="rk-pr-tw" role="region" aria-label="Tabel harga per model" tabIndex={0}>
         <table className="rk-pr-table">
           <thead>
@@ -183,13 +192,14 @@ export default function ModelPriceTable({ prices }: { prices: ModelPrices }) {
                 </SortHead>
               </th>
               <th scope="col">
-                <span className="rk-pr-th">Cache hit</span>
+                <span className="rk-pr-th">Cache read</span>
               </th>
             </tr>
           </thead>
           <tbody>
             {shown.map((r) => (
-              <tr key={r.slug} className="rk-pr-row" style={{ ['--brand' as string]: brandOf(r.slug) } as CSSProperties}>
+              <Fragment key={r.slug}>
+              <tr className="rk-pr-row" style={{ ['--brand' as string]: brandOf(r.slug) } as CSSProperties}>
                 <th scope="row" className="rk-pr-sticky">
                   <div className="rk-pr-model">
                     <ModelLogo slug={r.slug} size={16} className="rk-pr-logo" />
@@ -222,6 +232,8 @@ export default function ModelPriceTable({ prices }: { prices: ModelPrices }) {
                 </td>
                 <td>{r.free || r.cacheRp === null ? <Dash /> : <Price rp={r.cacheRp} usd={r.cacheUsd} pill={r.discount && r.discountOn.includes('cache') ? r.discount : undefined} />}</td>
               </tr>
+              <LongLine r={r} />
+              </Fragment>
             ))}
             {shown.length === 0 ? (
               <tr>
@@ -234,6 +246,9 @@ export default function ModelPriceTable({ prices }: { prices: ModelPrices }) {
         </table>
       </div>
 
+      <p className="rk-pr-unit">
+        Harga per 1 juta token.{billing.idrPerUsd !== null ? ' Kurs acuan ' + formatRp(billing.idrPerUsd) + '/USD.' : ''}
+      </p>
       <p className="rk-pr-foot">
         {live ? null : (
           <>

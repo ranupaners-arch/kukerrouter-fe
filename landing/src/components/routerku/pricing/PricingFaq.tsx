@@ -58,7 +58,7 @@ export default function PricingFaq({ stats, billing }: { stats: ModelStats; bill
               </Item>
               <Item n={1} q="Berapa harga tiap model?">
                 <p>
-                  Lihat tabel harga per model di atas. Harganya dalam Rupiah per 1 juta token, dengan harga input, output, dan cache hit terpisah. Daftar lengkap dan harga terkini juga ada
+                  Lihat tabel harga per model di atas. Harganya dalam Rupiah per 1 juta token, dengan harga input, output, dan cache read terpisah. Daftar lengkap dan harga terkini juga ada
                   di https://api.kukerjain.dev/v1/models.
                 </p>
               </Item>
@@ -67,15 +67,15 @@ export default function PricingFaq({ stats, billing }: { stats: ModelStats; bill
                   Ada. {stats.free} dari {stats.total} model tidak dikenai harga, ditandai Gratis di tabel. Cocok untuk eksplorasi.
                 </p>
               </Item>
-              <Item n={3} q="Apa itu harga cache hit?">
+              <Item n={3} q="Apa itu harga cache read?">
                 <p>
-                  Cache hit adalah harga untuk token input yang dibaca dari cache. Harganya terpisah dari input biasa dan biasanya lebih murah. Model yang belum punya harga cache
+                  Cache read adalah harga untuk token input yang dibaca dari cache. Harganya terpisah dari input biasa dan biasanya lebih murah. Model yang belum punya harga cache
                   tampil dengan tanda strip.
                 </p>
               </Item>
               <Item n={4} q="Apa itu konteks panjang dan off-peak?">
                 <p>
-                  Beberapa model punya harga berbeda untuk prompt yang sangat panjang, atau di jam off-peak. Klik penandanya di bawah nama model di tabel untuk melihat angka dan jamnya.
+                  Beberapa model punya harga berbeda untuk prompt yang sangat panjang. Harga itu tampil di baris kedua tepat di bawah harga model tersebut di tabel. Model dengan harga off-peak punya penanda di bawah namanya; klik penanda itu untuk melihat angka dan jamnya.
                 </p>
               </Item>
               <Item n={5} q="Apakah datanya disimpan?">

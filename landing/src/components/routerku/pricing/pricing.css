@@ -66,7 +66,8 @@
 .rk-pr-note b { color: #fff; font-weight: 500; }
 .rk-pr-sched { display: block; }
 .rk-pr-empty { padding: 2rem 1rem !important; text-align: center !important; color: #85858c; }
-.rk-pr-foot { margin-top: 1rem; font-size: 0.8125rem; color: #85858c; }
+.rk-pr-unit { margin: 0.875rem 0 0; font-size: 0.8125rem; color: #9ca3af; }
+.rk-pr-foot { margin-top: 0.375rem; font-size: 0.8125rem; color: #85858c; }
 .rk-pr-link { color: #c4b5fd; text-decoration: underline; text-decoration-color: rgba(196, 181, 253, 0.35); text-underline-offset: 3px; }
 .rk-pr-link:hover { color: #fff; }
 
@@ -78,3 +79,15 @@
   .rk-pr-table th, .rk-pr-table td { padding: 0.625rem 0.75rem; }
 }
 
+
+/* ---- baris kedua: harga konteks panjang ---- */
+.rk-pr-table tr.rk-pr-long > td { padding-top: 0; }
+.rk-pr-table tbody tr.rk-pr-row:has(+ tr.rk-pr-long) > * { border-bottom: 0; padding-bottom: 0.375rem; }
+.rk-pr-longline { position: sticky; left: 1rem; width: calc(100cqi - 2rem); font-size: 0.75rem; line-height: 1.55; color: #9ca3af; white-space: normal; }
+.rk-pr-tw { container-type: inline-size; }
+.rk-pr-longline b { color: #d1d5db; font-weight: 500; }
+.rk-pr-longarrow { color: #c4b5fd; }
+.rk-pr-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+@media (max-width: 767px) {
+  .rk-pr-longline { left: 0.75rem; width: calc(100cqi - 1.5rem); }
+}

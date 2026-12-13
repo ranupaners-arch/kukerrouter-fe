@@ -24,6 +24,16 @@ export function formatUsdPrice(n: number): string {
 /** Angka bulat dengan titik ribuan, contoh: 100.000 */
 export const formatCount = (n: number) => group(Math.round(n))
 
+/** Batas token konteks panjang, dibulatkan ke ribuan terdekat: 199999 -> "200K", 272000 -> "272K". */
+export function formatThreshold(n: number): string {
+  if (n < 1000) return String(Math.round(n))
+  if (n >= 1_000_000) {
+    const m = Math.round(n / 100_000) / 10
+    return String(m).replace('.', ',') + 'M'
+  }
+  return Math.round(n / 1000) + 'K'
+}
+
 const DAYS = ['Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab', 'Min']
 
 /** Hari ISO 1-7: "Sen–Jum" untuk hari berurutan, selain itu dipisah koma. */

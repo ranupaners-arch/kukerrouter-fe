@@ -26,8 +26,8 @@ export type PriceRow = PriceTier & {
   discount: string
   /** Kolom yang kena diskon: input, output, atau cache. */
   discountOn: string[]
-  /** Harga untuk prompt di atas batas token tertentu. */
-  long: (PriceTier & { threshold: number }) | null
+  /** Harga untuk prompt di atas batas token tertentu (long_*_price_nano). Hanya kalau model punya harga long. */
+  long: (Omit<PriceTier, 'outRp'> & { outRp: number | null; threshold: number }) | null
   /** Harga di luar jam sibuk beserta jadwalnya (UTC). */
   off: (PriceTier & { windows: OffWindow[] }) | null
 }
@@ -76,6 +76,7 @@ export function buildRows(apiModels: unknown, v1Models: unknown): PriceRow[] {
     const inRp = rp(m.prompt_price_nano) ?? 0
     const outRp = rp(m.completion_price_nano) ?? 0
     const threshold = num(m.long_context_threshold)
+    const longIn = rp(m.long_prompt_price_nano)
     const hasOff = rp(m.offpeak_prompt_price_nano) !== null && isObj(m.offpeak_schedule)
 
     rows.push({
@@ -92,11 +93,11 @@ export function buildRows(apiModels: unknown, v1Models: unknown): PriceRow[] {
       outUsd: p ? usd(p.completion) : null,
       cacheUsd: p && rp(m.cache_read_price_nano) !== null ? usd(p.input_cache_read) : null,
       long:
-        !free && threshold !== null
+        !free && threshold !== null && longIn !== null
           ? {
               threshold,
-              inRp: rp(m.long_prompt_price_nano) ?? inRp,
-              outRp: rp(m.long_completion_price_nano) ?? outRp,
+              inRp: longIn,
+              outRp: rp(m.long_completion_price_nano),
               cacheRp: rp(m.long_cache_read_price_nano),
               inUsd: lc ? usd(lc.prompt) : null,
               outUsd: lc ? usd(lc.completion) : null,

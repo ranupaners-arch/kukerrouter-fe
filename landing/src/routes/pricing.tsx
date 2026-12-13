@@ -86,7 +86,7 @@ function PricingPage() {
               <section className="relative z-10 mt-[calc(52/16*1rem)] md:mt-[calc(62/16*1rem)] lg:mt-20" aria-label="Bayar sesuai pemakaian">
                 <PayAsYouGoCard stats={stats} billing={billing} />
               </section>
-              <ModelPriceTable prices={prices} />
+              <ModelPriceTable prices={prices} billing={billing} />
             </div>
           </div>
           <Block226 />
