@@ -8,6 +8,9 @@ import { getModelStats } from '#/components/routerku/modelStats'
 import { getBillingInfo } from '#/components/routerku/pricing/billingInfo'
 import PayAsYouGoCard from '#/components/routerku/pricing/PayAsYouGoCard'
 import PricingCta from '#/components/routerku/pricing/PricingCta'
+import PricingFaq from '#/components/routerku/pricing/PricingFaq'
+import ModelPriceTable from '#/components/routerku/pricing/ModelPriceTable'
+import { getModelPrices } from '#/components/routerku/pricing/modelPrices'
 
 const TITLE = 'Harga | routerKu'
 const DESC =
@@ -38,14 +41,14 @@ export const Route = createFileRoute('/pricing')({
     bodyClass: 'flex min-h-full flex-col bg-(--root-bg)',
   },
   loader: async () => {
-    const [stats, billing] = await Promise.all([getModelStats(), getBillingInfo()])
-    return { stats, billing }
+    const [stats, billing, prices] = await Promise.all([getModelStats(), getBillingInfo(), getModelPrices()])
+    return { stats, billing, prices }
   },
   component: PricingPage,
 })
 
 function PricingPage() {
-  const { stats, billing } = Route.useLoaderData()
+  const { stats, billing, prices } = Route.useLoaderData()
   return (
     <ClerkShell slug="routerku-pricing">
       <div hidden></div>
@@ -83,10 +86,12 @@ function PricingPage() {
               <section className="relative z-10 mt-[calc(52/16*1rem)] md:mt-[calc(62/16*1rem)] lg:mt-20" aria-label="Bayar sesuai pemakaian">
                 <PayAsYouGoCard stats={stats} billing={billing} />
               </section>
+              <ModelPriceTable prices={prices} />
             </div>
           </div>
           <Block226 />
           <PricingCta />
+          <PricingFaq stats={stats} billing={billing} />
         </main>
         <div className="light bg-gray-50">
           <HomeFooter />
