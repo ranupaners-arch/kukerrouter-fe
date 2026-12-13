@@ -80,7 +80,7 @@ export default function DocsLayout({ children }: { children: ReactNode }) {
   return (
     <div className="rk-dc kj-light">
       <a className="rk-dc-skip" href="#main">Lewati ke konten</a>
-      <HomeHeader />
+      <HomeHeader themeToggle />
       <div className="rk-dc-mbar">
         <button
           ref={toggleRef}

@@ -44,7 +44,11 @@ html.rk-kj,
 html.rk-kj.dark,
 .rk-kj .dark,
 .kj-dark,
-[data-mode='dark'] {
+[data-mode='dark'],
+/* tema gelap pilihan pengunjung di halaman docs, model, dan informasi (components/routerku/theme.ts) */
+html[data-rk-theme='dark'] .rk-dc,
+html[data-rk-theme='dark'] .rk-dc .kj-light,
+html[data-rk-theme='dark'] .rk-dc .light {
   --kj-bg: #090909;
   --kj-bg-secondary: #111111;
   --kj-bg-elevated: #191919;
@@ -222,4 +226,32 @@ html.rk-kj.dark .light {
   .kj-btn:hover svg {
     transform: none;
   }
+}
+
+/* ---------- Tema gelap halaman docs/model/informasi ----------
+ * Footer dan wordmark memakai utilitas gray-* dari CSS clone, jadi skala abu-abunya dibalik di dalam .rk-dc
+ * (gray-50 jadi latar gelap, gray-950 jadi teks terang). Home dan /pricing tidak punya .rk-dc, jadi tidak terpengaruh. */
+html[data-rk-theme='dark']:has(.rk-dc) {
+  --root-bg: #090909;
+  color-scheme: dark;
+}
+html[data-rk-theme='dark'] .rk-dc {
+  --color-gray-25: #090909;
+  --color-gray-50: #090909;
+  --color-gray-100: #111111;
+  --color-gray-150: #161616;
+  --color-gray-200: #292929;
+  --color-gray-300: #3d3d3d;
+  --color-gray-400: #525252;
+  --color-gray-500: #8a8a8a; /* antara */
+  --color-gray-600: #a3a3a3;
+  --color-gray-700: #c4c4c4;
+  --color-gray-750: #d4d4d4;
+  --color-gray-800: #e5e5e5;
+  --color-gray-850: #ebebe9;
+  --color-gray-900: #f0f0ee;
+  --color-gray-950: #f5f5f5;
+}
+html[data-rk-theme='dark'] .rk-dc .rk-hd-mark {
+  color: var(--kj-brand); /* ungu logo terlalu gelap di atas latar gelap */
 }

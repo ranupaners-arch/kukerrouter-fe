@@ -11,7 +11,7 @@ export default function ModelsShell({ children }: { children: ReactNode }) {
       <a className="rk-dc-skip" href="#main">
         Lewati ke konten
       </a>
-      <HomeHeader />
+      <HomeHeader themeToggle />
       <main id="main" className="rk-md-wrap">
         {children}
       </main>
