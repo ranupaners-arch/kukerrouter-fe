@@ -2,6 +2,7 @@ import { Button, Checkbox, Input, LayerCard, Meter, Select, Switch, Text } from 
 import { ArrowsClockwiseIcon, XIcon } from '@phosphor-icons/react'
 import { useState, type ReactNode } from 'react'
 import { formatRp } from './DashPanel'
+import { ModelLogo } from '../ProviderLogo'
 import { SAMPLE_MODELS } from './sample'
 
 /** Each field sits in its own card so it can be used on its own. */
@@ -87,6 +88,7 @@ export function ModelAllowlistField({ className }: { className?: string }) {
           {ALLOW_MODELS.map((m) => (
             <label key={m.slug} className="flex cursor-pointer items-center gap-3 px-3 py-2.5 hover:bg-kumo-tint">
               <Checkbox checked={picked.includes(m.slug)} onCheckedChange={() => toggle(m.slug)} aria-label={m.name} />
+              <ModelLogo slug={m.slug} size={16} className="text-kumo-subtle" />
               <span className="min-w-0 flex-1 truncate text-sm font-medium text-kumo-strong">{m.name}</span>
               <span className="font-mono text-xs text-kumo-subtle">{m.slug}</span>
             </label>

@@ -37,7 +37,7 @@ const CODE_LINES: Tok[][] = [
     { t: "    " },
     { t: '"model"', c: KEY },
     { t: ": " },
-    { t: '"claude-sonnet-5.5"', c: STR },
+    { t: '"claude-sonnet-5-5"', c: STR },
     { t: "," },
   ],
   [
@@ -150,7 +150,7 @@ function StreamingVisual() {
 
 const LOG_ROWS = [
   { model: "gpt-5.4", status: 200, time: "1.2s" },
-  { model: "claude-sonnet-5.5", status: 200, time: "0.9s" },
+  { model: "claude-sonnet-5-5", status: 200, time: "0.9s" },
   { model: "gemini-3.1-pro", status: 200, time: "2.4s" },
   { model: "deepseek-v4", status: 200, time: "0.8s" },
 ];
@@ -477,7 +477,7 @@ function CreditVisual() {
   );
 }
 
-const MODEL_CHIPS = ["gpt-5.4", "claude-sonnet-5.5", "gemini-3.1-pro"];
+const MODEL_CHIPS = ["gpt-5.4", "claude-sonnet-5-5", "gemini-3.1-pro"];
 
 function ModelsVisual() {
   return (

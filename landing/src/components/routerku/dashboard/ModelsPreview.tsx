@@ -1,6 +1,7 @@
 import { Badge, Input, LayerCard, Table, Text } from '@cloudflare/kumo'
 import { CaretDownIcon, CaretUpDownIcon, CaretUpIcon, MagnifyingGlassIcon, SparkleIcon } from '@phosphor-icons/react'
 import { useMemo, useState, type ReactNode } from 'react'
+import { ModelLogo } from '../ProviderLogo'
 import { formatId, formatUsd } from './DashPanel'
 import { SAMPLE_MODELS, type SampleModel } from './sample'
 
@@ -118,6 +119,7 @@ export function ModelsPreview({ className }: { className?: string }) {
                   <Table.Row key={m.slug}>
                     <Table.Cell>
                       <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
+                        <ModelLogo slug={m.slug} size={16} className="text-kumo-subtle" />
                         <Text bold>{m.name}</Text>
                         {m.free && <FreeBadge />}
                       </div>
