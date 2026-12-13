@@ -37,10 +37,10 @@ export default function HomeMobileNav({
           ))}
         </ul>
         <div className="rk-hd-pcta">
-          <a href={REGISTER_URL} className="rk-hd-btn rk-hd-btn--solid rk-hd-btn--lg">
+          <a href={REGISTER_URL} className="kj-btn kj-btn--lg kj-btn--primary">
             Daftar
           </a>
-          <a href={LOGIN_URL} className="rk-hd-btn rk-hd-btn--line rk-hd-btn--lg">
+          <a href={LOGIN_URL} className="kj-btn kj-btn--lg kj-btn--outline">
             Masuk
           </a>
         </div>

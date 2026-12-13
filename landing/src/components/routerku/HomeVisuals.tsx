@@ -1,8 +1,7 @@
 import { useEffect, useId, useLayoutEffect, useRef, useState, type KeyboardEvent, type ReactElement } from "react";
 
-// Kelas tombol primer dari src/components/clerk/ui/Button8.tsx
-const BUTTON_CLASS =
-  "group relative isolate inline-flex items-center justify-center overflow-hidden text-left font-medium transition duration-300 ease-[cubic-bezier(0.4,0.36,0,1)] before:duration-300 before:ease-[cubic-bezier(0.4,0.36,0,1)] before:transition-opacity rounded-md shadow-[0_1px_--theme(--color-white/0.07)_inset,0_1px_3px_--theme(--color-gray-900/0.2)] before:pointer-events-none before:absolute before:inset-0 before:-z-10 before:rounded-md before:bg-linear-to-b before:from-white/20 before:opacity-50 hover:before:opacity-100 after:pointer-events-none after:absolute after:inset-0 after:-z-10 after:rounded-md after:bg-linear-to-b after:from-white/10 after:from-46% after:to-54% after:mix-blend-overlay text-sm h-[1.875rem] px-3 ring-[0.5px] bg-gray-700 text-white ring-gray-700";
+// Tombol Salin memakai sistem tombol kukerjain (styles/kukerjain.css); kartu kode selalu gelap, jadi token gelap
+const BUTTON_CLASS = "kj-btn kj-btn--xs kj-btn--primary";
 
 /* ---------- Contoh kode dengan tab bahasa ---------- */
 
@@ -229,7 +228,7 @@ export function HeroCode() {
 
   return (
     <div className="m-1 rounded-3xl bg-gray-950/4 p-1">
-      <div className="overflow-hidden rounded-2xl bg-gray-950 shadow-xl ring-1 ring-white/10">
+      <div className="kj-dark overflow-hidden rounded-2xl bg-gray-950 shadow-xl ring-1 ring-white/10">
         <div className="flex items-center gap-3 border-b border-white/5 px-4 py-2.5">
           <div className="hidden gap-1.5 sm:flex" aria-hidden="true">
             <span className="size-2.5 rounded-full bg-gray-700" />
@@ -239,7 +238,7 @@ export function HeroCode() {
           <p className="min-w-0 flex-1 truncate font-mono text-xs text-gray-400">
             <span className="text-purple-300">POST</span> /v1/chat/completions
           </p>
-          <button type="button" onClick={salin} aria-label={"Salin kode " + active.label} className={BUTTON_CLASS + " gap-1.5"}>
+          <button type="button" onClick={salin} aria-label={"Salin kode " + active.label} className={BUTTON_CLASS}>
             <CopyIcon done={copied} />
             {copied ? "Tersalin" : "Salin"}
           </button>

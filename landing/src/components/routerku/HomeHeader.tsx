@@ -71,7 +71,7 @@ export default function HomeHeader({ theme = 'light' }: { theme?: 'light' | 'dar
     <header
       ref={ref}
       id="header"
-      className={'rk-hd rk-hd--' + theme}
+      className={'rk-hd rk-hd--' + theme + (theme === 'dark' ? ' kj-dark' : ' kj-light')}
       data-stuck={stuck || undefined}
       data-open={open || undefined}
     >
@@ -94,10 +94,10 @@ export default function HomeHeader({ theme = 'light' }: { theme?: 'light' | 'dar
         </nav>
 
         <div className="rk-hd-actions">
-          <a className="rk-hd-btn rk-hd-btn--line rk-hd-login" href={LOGIN_URL}>
+          <a className="kj-btn kj-btn--sm kj-btn--outline rk-hd-login" href={LOGIN_URL}>
             Masuk
           </a>
-          <a className="rk-hd-btn rk-hd-btn--solid" href={REGISTER_URL}>
+          <a className="kj-btn kj-btn--sm kj-btn--primary" href={REGISTER_URL}>
             Daftar
             <svg viewBox="0 0 12 12" width="12" height="12" fill="none" aria-hidden="true">
               <path d="M2.5 6h7M6.5 3 9.5 6l-3 3" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
