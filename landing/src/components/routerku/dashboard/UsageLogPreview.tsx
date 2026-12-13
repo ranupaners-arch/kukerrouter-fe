@@ -74,9 +74,9 @@ export function UsageLogPreview({ className, showStats = false }: { className?: 
           <Table>
             <Table.Header>
               <Table.Row>
-                <Table.Head>Waktu</Table.Head>
+                <Table.Head className="max-sm:hidden">Waktu</Table.Head>
                 <Table.Head>Model</Table.Head>
-                <Table.Head>Token</Table.Head>
+                <Table.Head className="max-sm:hidden">Token</Table.Head>
                 <Table.Head>Status</Table.Head>
                 <Table.Head className="text-right">Biaya</Table.Head>
               </Table.Row>
@@ -85,11 +85,11 @@ export function UsageLogPreview({ className, showStats = false }: { className?: 
               {rows.map((l) => (
                 <Fragment key={l.id}>
                   <Table.Row className="cursor-pointer" onClick={() => setOpenId(openId === l.id ? null : l.id)}>
-                    <Table.Cell className="whitespace-nowrap text-xs text-kumo-subtle">{l.time}</Table.Cell>
+                    <Table.Cell className="whitespace-nowrap text-xs text-kumo-subtle max-sm:hidden">{l.time}</Table.Cell>
                     <Table.Cell className="max-w-36">
                       <span className="flex items-center gap-1.5 truncate font-mono text-xs text-kumo-strong"><ModelLogo slug={l.model} size={14} className="text-kumo-subtle" />{l.model}</span>
                     </Table.Cell>
-                    <Table.Cell><TokenFlow prompt={l.promptTokens} completion={l.completionTokens} /></Table.Cell>
+                    <Table.Cell className="max-sm:hidden"><TokenFlow prompt={l.promptTokens} completion={l.completionTokens} /></Table.Cell>
                     <Table.Cell>
                       <Badge variant={l.status === 200 ? 'success' : 'warning'} appearance="dot">{String(l.status)}</Badge>
                     </Table.Cell>

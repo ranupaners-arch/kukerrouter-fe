@@ -68,3 +68,34 @@
     justify-content: center;
   }
 }
+
+/* ---- grid fitur ---- */
+.rk-feat { display: flex; flex-direction: column; gap: 3rem; }
+.rk-row-label { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.25rem 0.75rem; margin: 0 0.25rem 0.75rem; color: #f4f4f5; font-size: 0.9375rem; font-weight: 600; letter-spacing: -0.005em; }
+.rk-row-label span { color: #8b8b94; font-size: 0.8125rem; font-weight: 400; }
+.rk-grid { display: grid; gap: 0.5rem; grid-template-columns: minmax(0, 1fr); }
+.rk-card { min-width: 0; }
+.rk-card-h { padding: 1.25rem 1.5rem 0.25rem; }
+.rk-card-title { color: #fff; font-size: 0.9375rem; font-weight: 500; line-height: 1.3; }
+.rk-card-text { margin-top: 0.375rem; color: #9ca3af; font-size: 0.875rem; line-height: 1.45; }
+.rk-card-v { display: flex; flex: 1; align-items: center; min-width: 0; padding: 0.5rem 0.75rem 0.75rem; }
+.rk-card-v.rk-v-stretch { align-items: stretch; padding-top: 0.75rem; }
+.rk-card-v > * { min-width: 0; }
+.rk-v-qris { min-height: 30rem; }
+.rk-v-keys { min-height: 24rem; }
+.rk-v-log { min-height: 22rem; }
+@media (min-width: 768px) {
+  .rk-g-4, .rk-g-pay { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .rk-pay-qris, .rk-pay-cache { grid-column: span 2; }
+}
+@media (min-width: 1280px) {
+  .rk-g-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .rk-g-pay { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .rk-pay-qris { grid-column: 1 / span 2; grid-row: 1 / span 2; }
+  .rk-pay-cache { grid-column: 3 / span 2; }
+  .rk-g-ctl { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+  .rk-ctl-keys { grid-column: span 5; }
+  .rk-ctl-log { grid-column: span 7; }
+  .rk-ctl-zdr { grid-column: span 12; }
+}
+
