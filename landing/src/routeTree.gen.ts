@@ -20,6 +20,8 @@ import { Route as DocsBillingRouteImport } from './routes/docs.billing'
 import { Route as DocsErrorsRouteImport } from './routes/docs.errors'
 import { Route as DocsModelsRouteImport } from './routes/docs.models'
 import { Route as DocsQuickstartRouteImport } from './routes/docs.quickstart'
+import { Route as ModelsIndexRouteImport } from './routes/models.index'
+import { Route as ModelsSplatRouteImport } from './routes/models.$'
 import { Route as DocsApiIndexRouteImport } from './routes/docs.api.index'
 import { Route as DocsApiChatCompletionsRouteImport } from './routes/docs.api.chat-completions'
 import { Route as DocsApiMessagesRouteImport } from './routes/docs.api.messages'
@@ -85,6 +87,16 @@ const DocsQuickstartRoute = DocsQuickstartRouteImport.update({
   path: '/quickstart',
   getParentRoute: () => DocsRoute,
 } as any)
+const ModelsIndexRoute = ModelsIndexRouteImport.update({
+  id: '/models/',
+  path: '/models/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ModelsSplatRoute = ModelsSplatRouteImport.update({
+  id: '/models/$',
+  path: '/models/$',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const DocsApiIndexRoute = DocsApiIndexRouteImport.update({
   id: '/api/',
   path: '/api/',
@@ -144,7 +156,9 @@ export interface FileRoutesByFullPath {
   '/docs/errors': typeof DocsErrorsRoute
   '/docs/models': typeof DocsModelsRoute
   '/docs/quickstart': typeof DocsQuickstartRoute
+  '/models/$': typeof ModelsSplatRoute
   '/docs/': typeof DocsIndexRoute
+  '/models/': typeof ModelsIndexRoute
   '/docs/api/chat-completions': typeof DocsApiChatCompletionsRoute
   '/docs/api/messages': typeof DocsApiMessagesRoute
   '/docs/api/models': typeof DocsApiModelsRoute
@@ -165,7 +179,9 @@ export interface FileRoutesByTo {
   '/docs/errors': typeof DocsErrorsRoute
   '/docs/models': typeof DocsModelsRoute
   '/docs/quickstart': typeof DocsQuickstartRoute
+  '/models/$': typeof ModelsSplatRoute
   '/docs': typeof DocsIndexRoute
+  '/models': typeof ModelsIndexRoute
   '/docs/api/chat-completions': typeof DocsApiChatCompletionsRoute
   '/docs/api/messages': typeof DocsApiMessagesRoute
   '/docs/api/models': typeof DocsApiModelsRoute
@@ -188,7 +204,9 @@ export interface FileRoutesById {
   '/docs/errors': typeof DocsErrorsRoute
   '/docs/models': typeof DocsModelsRoute
   '/docs/quickstart': typeof DocsQuickstartRoute
+  '/models/$': typeof ModelsSplatRoute
   '/docs/': typeof DocsIndexRoute
+  '/models/': typeof ModelsIndexRoute
   '/docs/api/chat-completions': typeof DocsApiChatCompletionsRoute
   '/docs/api/messages': typeof DocsApiMessagesRoute
   '/docs/api/models': typeof DocsApiModelsRoute
@@ -212,7 +230,9 @@ export interface FileRouteTypes {
     | '/docs/errors'
     | '/docs/models'
     | '/docs/quickstart'
+    | '/models/$'
     | '/docs/'
+    | '/models/'
     | '/docs/api/chat-completions'
     | '/docs/api/messages'
     | '/docs/api/models'
@@ -233,7 +253,9 @@ export interface FileRouteTypes {
     | '/docs/errors'
     | '/docs/models'
     | '/docs/quickstart'
+    | '/models/$'
     | '/docs'
+    | '/models'
     | '/docs/api/chat-completions'
     | '/docs/api/messages'
     | '/docs/api/models'
@@ -255,7 +277,9 @@ export interface FileRouteTypes {
     | '/docs/errors'
     | '/docs/models'
     | '/docs/quickstart'
+    | '/models/$'
     | '/docs/'
+    | '/models/'
     | '/docs/api/chat-completions'
     | '/docs/api/messages'
     | '/docs/api/models'
@@ -272,6 +296,8 @@ export interface RootRouteChildren {
   DocsRoute: typeof DocsRouteWithChildren
   PricingRoute: typeof PricingRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
+  ModelsSplatRoute: typeof ModelsSplatRoute
+  ModelsIndexRoute: typeof ModelsIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -352,6 +378,20 @@ declare module '@tanstack/react-router' {
       fullPath: '/docs/quickstart'
       preLoaderRoute: typeof DocsQuickstartRouteImport
       parentRoute: typeof DocsRoute
+    }
+    '/models/': {
+      id: '/models/'
+      path: '/models'
+      fullPath: '/models/'
+      preLoaderRoute: typeof ModelsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/models/$': {
+      id: '/models/$'
+      path: '/models/$'
+      fullPath: '/models/$'
+      preLoaderRoute: typeof ModelsSplatRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/docs/api/': {
       id: '/docs/api/'
@@ -464,6 +504,8 @@ const rootRouteChildren: RootRouteChildren = {
   DocsRoute: DocsRouteWithChildren,
   PricingRoute: PricingRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
+  ModelsSplatRoute: ModelsSplatRoute,
+  ModelsIndexRoute: ModelsIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

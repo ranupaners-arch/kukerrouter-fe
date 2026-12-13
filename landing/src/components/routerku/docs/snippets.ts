@@ -130,3 +130,74 @@ for (const m of data) console.log(m.id, m.mode);`,
     },
   ]
 }
+
+/** Contoh embeddings. */
+export function embeddingSnippet(model: string): CodeTab[] {
+  const m = JSON.stringify(model)
+  return [
+    {
+      lang: 'curl',
+      code: `curl ${API_BASE}/embeddings \\
+  -H "Authorization: Bearer $ROUTERKU_API_KEY" \\
+  -H "Content-Type: application/json" \\
+  -d '{"model": ${m}, "input": ["halo", "dunia"]}'`,
+    },
+    {
+      lang: 'python',
+      code: `import os
+from openai import OpenAI
+
+client = OpenAI(base_url="${API_BASE}", api_key=os.environ["ROUTERKU_API_KEY"])
+res = client.embeddings.create(model=${m}, input=["halo", "dunia"])
+print(len(res.data[0].embedding))`,
+    },
+    {
+      lang: 'ts',
+      code: `import OpenAI from "openai";
+
+const client = new OpenAI({ baseURL: "${API_BASE}", apiKey: process.env.ROUTERKU_API_KEY });
+const res = await client.embeddings.create({ model: ${m}, input: ["halo", "dunia"] });
+console.log(res.data[0].embedding.length);`,
+    },
+  ]
+}
+
+/** Contoh decisions (bentuk body dari dokumentasi dashboard). */
+export function decisionSnippet(model: string): CodeTab[] {
+  const body = {
+    model,
+    input: 'Pelanggan: saya ditagih dua kali untuk pesanan #4411, tolong refund satu hari ini.',
+    questions: [{ type: 'predicate', name: 'is_refund', instructions: 'Apakah pelanggan meminta refund?' }],
+  }
+  const json = JSON.stringify(body, null, 2)
+  return [
+    {
+      lang: 'curl',
+      code: `curl ${API_BASE}/decisions \\
+  -H "Authorization: Bearer $ROUTERKU_API_KEY" \\
+  -H "Content-Type: application/json" \\
+  -d '${json.replace(/'/g, "'\\''")}'`,
+    },
+    {
+      lang: 'python',
+      code: `import os, requests
+
+res = requests.post(
+    "${API_BASE}/decisions",
+    headers={"Authorization": f"Bearer {os.environ['ROUTERKU_API_KEY']}"},
+    json=${json.replace(/\n/g, '\n    ')},
+    timeout=30,
+)
+print(res.json()["answers"])`,
+    },
+    {
+      lang: 'ts',
+      code: `const res = await fetch("${API_BASE}/decisions", {
+  method: "POST",
+  headers: { Authorization: \`Bearer \${process.env.ROUTERKU_API_KEY}\`, "Content-Type": "application/json" },
+  body: JSON.stringify(${json.replace(/\n/g, '\n  ')}),
+});
+console.log((await res.json()).answers);`,
+    },
+  ]
+}
