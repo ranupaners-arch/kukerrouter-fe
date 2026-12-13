@@ -24,7 +24,7 @@ export default function DocsSidebar({ pathname, onNavigate }: { pathname: string
               const Icon = ICONS[i.icon]
               return (
                 <li key={i.href}>
-                  <Link to={i.href as '/'} onClick={onNavigate} aria-current={i.href === current ? 'page' : undefined}>
+                  <Link to={i.href as '/'} onClick={onNavigate} activeOptions={{ exact: true }} activeProps={{}} aria-current={i.href === current ? 'page' : undefined}>
                     <Icon size={16} aria-hidden="true" />
                     <span>{i.title}</span>
                   </Link>

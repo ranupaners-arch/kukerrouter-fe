@@ -48,9 +48,10 @@
 .rk-dc-drawer-x { position: absolute; top: 0.75rem; right: 0.75rem; display: grid; place-items: center; width: 2.5rem; height: 2.5rem; border: 1px solid var(--kj-border); border-radius: 0.5rem; background: var(--kj-card); color: var(--kj-fg); cursor: pointer; }
 
 /* ---------- breadcrumb, judul, prev/next ---------- */
-.rk-dc-crumb ol { display: flex; flex-wrap: wrap; gap: 0.25rem 0.5rem; margin: 0 0 1rem; padding: 0; list-style: none; font-size: 0.8125rem; color: var(--kj-text-muted); }
+.rk-dc-article .rk-dc-crumb ol { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.25rem 0.5rem; margin: 0 0 1rem; padding: 0; list-style: none; }
+.rk-dc-article .rk-dc-crumb li { margin: 0; font-size: 0.8125rem; line-height: 1.5; color: var(--kj-text-muted); }
 .rk-dc-crumb li + li::before { content: '›'; margin-right: 0.5rem; }
-.rk-dc-crumb a { color: var(--kj-text-secondary); text-decoration: none; }
+.rk-dc-article .rk-dc-crumb li a { color: var(--kj-text-secondary); text-decoration: none; }
 .rk-dc-crumb a:hover { color: var(--kj-fg); text-decoration: underline; }
 .rk-dc-crumb [aria-current] { color: var(--kj-fg); }
 
@@ -189,3 +190,4 @@
 .rk-dc-article .rk-dc-steps > li > strong:first-child { display: block; margin-bottom: 0.25rem; font-size: 1rem; color: var(--kj-fg); }
 .rk-dc-article .rk-dc-steps .rk-dc-code, .rk-dc-article .rk-dc-steps .rk-dc-callout { margin-top: 0.75rem; }
 .rk-dc-article .rk-dc-help { margin: 2.5rem 0 0; font-size: 0.875rem; color: var(--kj-text-muted); }
+
