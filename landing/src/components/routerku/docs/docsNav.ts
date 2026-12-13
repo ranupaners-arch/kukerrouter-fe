@@ -82,7 +82,7 @@ export const DOCS_NAV: NavGroup[] = [
   {
     title: 'Model',
     items: [
-      { title: 'Katalog model', href: '/models', icon: 'list', ready: false },
+      { title: 'Katalog model', href: '/models', icon: 'list', ready: true },
       { title: 'Harga', href: '/pricing', icon: 'tag', ready: true },
     ],
   },
@@ -119,7 +119,7 @@ export function prevNext(pathname: string): { prev: NavItem | null; next: NavIte
 }
 
 /** Rute statis non-docs yang masuk sitemap. */
-export const STATIC_SITEMAP_PATHS = ['/', '/pricing']
+export const STATIC_SITEMAP_PATHS = ['/', '/pricing', '/models']
 
 /** Tujuan tautan "daftar model" dari halaman docs. */
-export const CATALOG_HREF = '/pricing'
+export const CATALOG_HREF = '/models'

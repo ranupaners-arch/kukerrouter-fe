@@ -4,7 +4,7 @@
  * Semua contoh model dipilih dari data live supaya tidak basi; urutan preferensi hanya untuk memilih.
  */
 import { createServerFn } from '@tanstack/react-start'
-import { loadModelCatalog } from '../models/modelCatalog'
+import { loadModelCatalog } from '../models/catalogData'
 import { getBillingInfo, type BillingInfo } from '../pricing/billingInfo'
 import type { CatalogModel } from '../models/catalogRows'
 
