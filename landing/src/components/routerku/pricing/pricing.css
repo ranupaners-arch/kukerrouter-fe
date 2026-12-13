@@ -1,0 +1,11 @@
+/* Gaya halaman /pricing routerKu. Awalan rk-pr- supaya tidak bentrok dengan routerku.css (home) dan CSS clone. */
+
+/* ---- baris logo provider: monokrom, berwarna saat kursor lewat ---- */
+.rk-pr-prov { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.25rem 0.5rem; }
+.rk-pr-prov-item { --brand: #ffffff; display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.375rem 0.75rem; color: #8b8b94; font-size: 0.875rem; font-weight: 500; letter-spacing: -0.01em; white-space: nowrap; transition: color 0.25s ease; }
+.rk-pr-prov-item:hover { color: var(--brand); }
+.rk-pr-cap { margin-bottom: 0.75rem; text-align: center; font-size: 0.8125rem; color: #85858c; }
+
+/* ---- kartu bayar sesuai pemakaian: satu kolom di HP, dua kolom di layar lebar ---- */
+.rk-pr-grid { display: grid; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 1024px) { .rk-pr-grid { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); } }
