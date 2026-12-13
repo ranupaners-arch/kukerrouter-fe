@@ -52,36 +52,44 @@ const ENDPOINT_ROWS: { id: LogoId; name: string }[] = [
   { id: 'zai', name: 'Z.AI GLM' },
 ]
 
-// Tinggi satu baris provider. Tinggi SVG mengikuti kolom kanan, jadi titik ujung kurva
-// dihitung dari indeks baris: y = ROW_H / 2 + i * ROW_H.
-const ROW_H = 28
+// Tinggi tiap baris provider; kurva cabang berakhir di tengah tiap baris.
+const ROW_H = 30
 const FAN_H = ENDPOINT_ROWS.length * ROW_H
+const TRUNK_X = 14
 
 export function EndpointVisual() {
   return (
     <div className="w-full p-4">
-      <div className="flex items-stretch">
-        <div className="min-w-0 flex-1 self-center rounded-lg border border-white/10 bg-white/5 p-2.5">
-          <p className="font-mono text-[10px] uppercase tracking-wider text-gray-500">base_url</p>
-          <p className="mt-1 font-mono text-[11px] leading-snug text-gray-100">
-            api.kukerjain.dev<wbr />/v1
-          </p>
-        </div>
+      <div className="rounded-lg border border-white/10 bg-black/40 px-3 py-2">
+        <p className="font-mono text-[10px] uppercase tracking-wider text-gray-500">base_url</p>
+        <p className="mt-0.5 whitespace-nowrap font-mono text-[11px] text-gray-100">
+          https://api.kukerjain.dev/v1
+        </p>
+      </div>
 
+      <div className="relative" style={{ height: FAN_H }}>
         <svg
-          className="rk-fan mx-1.5 w-9 shrink-0"
+          className="rk-fan absolute left-0 top-0 w-9"
           style={{ height: FAN_H }}
           viewBox={`0 0 36 ${FAN_H}`}
           preserveAspectRatio="none"
           aria-hidden="true"
         >
+          <path
+            data-rk="route"
+            d={`M ${TRUNK_X} 0 L ${TRUNK_X} ${FAN_H - ROW_H / 2}`}
+            fill="none"
+            stroke="#6b7280"
+            strokeWidth={1.25}
+            vectorEffect="non-scaling-stroke"
+          />
           {ENDPOINT_ROWS.map((row, i) => {
             const y = ROW_H / 2 + i * ROW_H
             return (
               <path
                 key={row.id}
                 data-rk="route"
-                d={`M 0 ${FAN_H / 2} C 18 ${FAN_H / 2} 18 ${y} 36 ${y}`}
+                d={`M ${TRUNK_X} ${y - 12} C ${TRUNK_X} ${y - 4} ${TRUNK_X + 4} ${y} ${TRUNK_X + 12} ${y} L 36 ${y}`}
                 fill="none"
                 stroke="#6b7280"
                 strokeWidth={1.25}
@@ -91,14 +99,15 @@ export function EndpointVisual() {
           })}
         </svg>
 
-        <div className="flex min-w-0 flex-1 flex-col">
+        <div className="absolute inset-y-0 left-10 right-0 flex flex-col">
           {ENDPOINT_ROWS.map((row) => (
             <div
               key={row.id}
               data-rk="provider"
-              className="flex h-7 min-w-0 items-center gap-2 text-[11px] text-gray-300"
+              className="flex min-w-0 items-center gap-2 text-xs text-gray-300"
+              style={{ height: ROW_H }}
             >
-              <ProviderLogo id={row.id} size={14} className="text-gray-400" />
+              <ProviderLogo id={row.id} size={14} className="shrink-0 text-gray-400" />
               <span className="min-w-0 truncate leading-tight">{row.name}</span>
             </div>
           ))}
