@@ -46,9 +46,8 @@ html.rk-kj.dark,
 .kj-dark,
 [data-mode='dark'],
 /* tema gelap pilihan pengunjung di halaman docs, model, dan informasi (components/routerku/theme.ts) */
-html[data-rk-theme='dark'] .rk-dc,
-html[data-rk-theme='dark'] .rk-dc .kj-light,
-html[data-rk-theme='dark'] .rk-dc .light {
+html[data-rk-theme='dark'] :is(.rk-dc, .rk-theme),
+html[data-rk-theme='dark'] :is(.rk-dc, .rk-theme) :is(.kj-light, .light) {
   --kj-bg: #090909;
   --kj-bg-secondary: #111111;
   --kj-bg-elevated: #191919;
@@ -228,14 +227,17 @@ html.rk-kj.dark .light {
   }
 }
 
-/* ---------- Tema gelap halaman docs/model/informasi ----------
- * Footer dan wordmark memakai utilitas gray-* dari CSS clone, jadi skala abu-abunya dibalik di dalam .rk-dc
- * (gray-50 jadi latar gelap, gray-950 jadi teks terang). Home dan /pricing tidak punya .rk-dc, jadi tidak terpengaruh. */
-html[data-rk-theme='dark']:has(.rk-dc) {
+/* ---------- Tema gelap pilihan pengunjung (components/routerku/theme.ts) ----------
+ * Berlaku di dalam .rk-dc (docs, model, informasi) dan .rk-theme (home, /pricing). Halaman memakai utilitas gray-*
+ * dari CSS clone, jadi skala abu-abunya dibalik (gray-50 jadi latar gelap, gray-950 jadi teks terang).
+ * Bagian yang memang selalu gelap (.dark / .kj-dark / .bg-gray-950: section gelap home, hero /pricing, kartu kode)
+ * memakai skala aslinya lagi. */
+html[data-rk-theme='dark']:has(:is(.rk-dc, .rk-theme)) {
   --root-bg: #090909;
   color-scheme: dark;
 }
-html[data-rk-theme='dark'] .rk-dc {
+html[data-rk-theme='dark'] :is(.rk-dc, .rk-theme),
+html[data-rk-theme='dark'] :is(.rk-dc, .rk-theme) :is(.dark, .kj-dark, .bg-gray-950) :is(.light, .kj-light) {
   --color-gray-25: #090909;
   --color-gray-50: #090909;
   --color-gray-100: #111111;
@@ -252,6 +254,23 @@ html[data-rk-theme='dark'] .rk-dc {
   --color-gray-900: #f0f0ee;
   --color-gray-950: #f5f5f5;
 }
-html[data-rk-theme='dark'] .rk-dc .rk-hd-mark {
+html[data-rk-theme='dark'] :is(.rk-dc, .rk-theme) :is(.dark, .kj-dark, .bg-gray-950) {
+  --color-gray-25: #fafaf9;
+  --color-gray-50: #fafaf9;
+  --color-gray-100: #f0f0ee;
+  --color-gray-150: #ebebe9;
+  --color-gray-200: #e5e5e5;
+  --color-gray-300: #c4c4c4;
+  --color-gray-400: #a3a3a3;
+  --color-gray-500: #737373;
+  --color-gray-600: #525252;
+  --color-gray-700: #292929;
+  --color-gray-750: #222222;
+  --color-gray-800: #191919;
+  --color-gray-850: #161616;
+  --color-gray-900: #111111;
+  --color-gray-950: #090909;
+}
+html[data-rk-theme='dark'] :is(.rk-dc, .rk-theme) .rk-hd-mark {
   color: var(--kj-brand); /* ungu logo terlalu gelap di atas latar gelap */
 }

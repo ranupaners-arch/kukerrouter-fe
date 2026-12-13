@@ -12,8 +12,8 @@ import './homeHeader.css'
 // Menu aktif: halaman persis, atau sub-halaman untuk menu yang punya bagian (mis. /docs/...)
 const isCurrent = (href: string, path: string) => href === path || (href.startsWith('/') && !href.includes('#') && href !== '/' && path.startsWith(href + '/'))
 
-// themeToggle: tampilkan pilihan tema (hanya halaman yang mendukung tema gelap/terang)
-export default function HomeHeader({ theme = 'light', themeToggle = false }: { theme?: 'light' | 'dark'; themeToggle?: boolean }) {
+// themeToggle: tampilkan pilihan tema terang/gelap/sistem
+export default function HomeHeader({ theme = 'light', themeToggle = true }: { theme?: 'light' | 'dark'; themeToggle?: boolean }) {
   const ref = useRef<HTMLElement>(null)
   const toggleRef = useRef<HTMLButtonElement>(null)
   const [stuck, setStuck] = useState(false)
@@ -137,7 +137,7 @@ export default function HomeHeader({ theme = 'light', themeToggle = false }: { t
         </div>
       </div>
 
-      {open && <HomeMobileNav onNavigate={() => setOpen(false)} currentPath={pathname} signedIn={signedIn} themeToggle={themeToggle} style={panelH ? { height: panelH } : undefined} />}
+      {open && <HomeMobileNav onNavigate={() => setOpen(false)} currentPath={pathname} signedIn={signedIn} style={panelH ? { height: panelH } : undefined} />}
     </header>
   )
 }
