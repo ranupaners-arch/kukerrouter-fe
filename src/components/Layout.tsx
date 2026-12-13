@@ -1,3 +1,5 @@
+import { AuthInfoPanel } from './AuthInfoPanel'
+import { AuthLogo } from './AuthCard'
 import { Breadcrumbs, Button, DropdownMenu, LinkButton, Loader, Sidebar, useSidebar } from '@cloudflare/kumo'
 import {
   PuzzlePieceIcon,
@@ -134,18 +136,25 @@ function PageLoader() {
 
 export function AuthLayout() {
   return (
-    <div className="flex min-h-dvh flex-col bg-kumo-recessed">
-      <header className="flex h-[58px] items-center justify-end gap-1 px-4">
-        <LanguageMenu />
-        <ThemeToggle />
-      </header>
-      <main className="flex w-full flex-1 items-start justify-center px-4 pt-4 pb-16 sm:items-center sm:pt-0">
-        <div className="w-full max-w-sm">
-          <Suspense fallback={<PageLoader />}>
-            <Outlet />
-          </Suspense>
-        </div>
-      </main>
+    <div className="flex min-h-dvh bg-kumo-recessed">
+      <AuthInfoPanel />
+      <div className="flex min-w-0 flex-1 flex-col border-kumo-hairline lg:border-l">
+        <header className="flex h-[58px] items-center justify-end gap-1 px-4">
+          <a href="https://router.kukerjain.dev/" className="mr-auto flex items-center gap-2 lg:hidden" aria-label="routerKu">
+            <AuthLogo />
+            <span className="font-[family-name:var(--font-display)] text-base font-extrabold tracking-[-0.035em] text-kumo-strong">routerKu</span>
+          </a>
+          <LanguageMenu />
+          <ThemeToggle />
+        </header>
+        <main className="flex w-full flex-1 items-start justify-center px-4 pt-4 pb-16 sm:items-center sm:pt-0">
+          <div className="w-full max-w-sm">
+            <Suspense fallback={<PageLoader />}>
+              <Outlet />
+            </Suspense>
+          </div>
+        </main>
+      </div>
     </div>
   )
 }
