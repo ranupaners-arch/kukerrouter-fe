@@ -13,7 +13,7 @@ export default function NotFound() {
         <link key={l.href} rel="stylesheet" href={l.href} precedence="default" />
       ))}
       <title>Halaman tidak ditemukan | routerKu</title>
-      <HomeHeader />
+      <HomeHeader themeToggle />
       <main id="main" className="rk-dc-nf">
         <div>
           <p className="rk-dc-nf-code">404</p>

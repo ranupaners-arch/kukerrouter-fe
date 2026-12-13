@@ -1,5 +1,6 @@
 import type { CSSProperties } from 'react'
 import { DASHBOARD_URL } from './authStatus'
+import { ThemeSegment } from './ThemeToggle'
 
 export const REGISTER_URL = 'https://api.kukerjain.dev/register'
 export const LOGIN_URL = 'https://api.kukerjain.dev/login'
@@ -17,11 +18,13 @@ export default function HomeMobileNav({
   onNavigate,
   currentPath,
   signedIn = false,
+  themeToggle = false,
   style,
 }: {
   onNavigate?: () => void
   currentPath?: string
   signedIn?: boolean
+  themeToggle?: boolean
   style?: CSSProperties
 }) {
   return (
@@ -30,7 +33,7 @@ export default function HomeMobileNav({
         <ul role="list" className="rk-hd-plist">
           {NAV_ITEMS.map(([label, href]) => (
             <li key={label}>
-              <a href={href} onClick={onNavigate} aria-current={href === currentPath ? 'page' : undefined}>
+              <a href={href} onClick={onNavigate} aria-current={currentPath && (href === currentPath || (!href.includes('#') && href !== '/' && currentPath.startsWith(href + '/'))) ? 'page' : undefined}>
                 <span>{label}</span>
                 <svg viewBox="0 0 16 16" width="16" height="16" fill="none" aria-hidden="true">
                   <path d="M6 3.5 10.5 8 6 12.5" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
@@ -39,6 +42,7 @@ export default function HomeMobileNav({
             </li>
           ))}
         </ul>
+        {themeToggle ? <ThemeSegment /> : null}
         <div className="rk-hd-pcta">
           {signedIn ? (
             <a href={DASHBOARD_URL} className="kj-btn kj-btn--lg kj-btn--primary">

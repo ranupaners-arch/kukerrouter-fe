@@ -25,8 +25,8 @@
 /* ---------- alat filter ---------- */
 .rk-md-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; margin-top: 1.25rem; }
 .rk-md-search { position: relative; display: flex; align-items: center; flex: 1 1 16rem; max-width: 22rem; min-width: 0; color: var(--kj-text-muted); }
-.rk-md-search svg { position: absolute; left: 0.75rem; pointer-events: none; }
-.rk-md-search input { width: 100%; height: 2.5rem; padding: 0 0.75rem 0 2.25rem; border: 1px solid var(--kj-border); border-radius: 0.625rem; background: var(--kj-card); color: var(--kj-fg); font: inherit; font-size: 0.875rem; }
+.rk-md-search svg { position: absolute; left: 0.875rem; pointer-events: none; }
+.rk-md-search input { width: 100%; height: 2.5rem; padding: 0 1rem 0 2.5rem; border: 1px solid var(--kj-border); border-radius: 999px; background: var(--kj-card); color: var(--kj-fg); font: inherit; font-size: 0.875rem; }
 .rk-md-search input:focus { border-color: var(--kj-brand); outline: none; }
 .rk-md-chips { display: flex; gap: 0.5rem; overflow-x: auto; scrollbar-width: none; padding: 2px; }
 .rk-md-prov { margin-top: 0.75rem; }
@@ -41,7 +41,7 @@
 .rk-md-bar p { margin: 0; font-size: 0.8125rem; color: var(--kj-text-muted); }
 .rk-md-reset { margin-left: 0.75rem; padding: 0; border: 0; background: none; color: var(--kj-brand); font: inherit; font-size: 0.8125rem; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
 .rk-md-select { display: flex; align-items: center; gap: 0.5rem; font-size: 0.8125rem; color: var(--kj-text-muted); }
-.rk-md-select select { height: 2.25rem; padding: 0 0.5rem; border: 1px solid var(--kj-border); border-radius: 0.5rem; background: var(--kj-card); color: var(--kj-fg); font: inherit; font-size: 0.8125rem; }
+.rk-md-select select { height: 2.25rem; padding: 0 0.875rem; border: 1px solid var(--kj-border); border-radius: 999px; background: var(--kj-card); color: var(--kj-fg); font: inherit; font-size: 0.8125rem; }
 
 /* ---------- daftar ---------- */
 .rk-md-list { border: 1px solid var(--kj-border); border-radius: 0.875rem; background: var(--kj-card); overflow: hidden; }

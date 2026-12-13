@@ -3,12 +3,17 @@ import { useRouterState } from '@tanstack/react-router'
 import HomeMobileNav, { LOGIN_URL, NAV_ITEMS, REGISTER_URL } from './HomeMobileNav'
 import RouterkuLogo from './RouterkuLogo'
 import { DASHBOARD_URL, useDashboardLogin } from './authStatus'
+import { ThemeMenu } from './ThemeToggle'
 import './homeHeader.css'
 
 // Header routerKu: bar penuh yang menempel di tepi atas (tidak mengambang), sticky.
 // Garis tipis dan blur latar baru muncul setelah halaman digulir.
 // theme: 'light' untuk hero terang (home), 'dark' untuk hero gelap (pricing).
-export default function HomeHeader({ theme = 'light' }: { theme?: 'light' | 'dark' }) {
+// Menu aktif: halaman persis, atau sub-halaman untuk menu yang punya bagian (mis. /docs/...)
+const isCurrent = (href: string, path: string) => href === path || (href.startsWith('/') && !href.includes('#') && href !== '/' && path.startsWith(href + '/'))
+
+// themeToggle: tampilkan pilihan tema (hanya halaman yang mendukung tema gelap/terang)
+export default function HomeHeader({ theme = 'light', themeToggle = false }: { theme?: 'light' | 'dark'; themeToggle?: boolean }) {
   const ref = useRef<HTMLElement>(null)
   const toggleRef = useRef<HTMLButtonElement>(null)
   const [stuck, setStuck] = useState(false)
@@ -87,7 +92,7 @@ export default function HomeHeader({ theme = 'light' }: { theme?: 'light' | 'dar
           <ul role="list">
             {NAV_ITEMS.map(([label, href]) => (
               <li key={label}>
-                <a href={href} aria-current={href === pathname ? 'page' : undefined}>
+                <a href={href} aria-current={isCurrent(href, pathname) ? 'page' : undefined}>
                   <span>{label}</span>
                 </a>
               </li>
@@ -96,6 +101,7 @@ export default function HomeHeader({ theme = 'light' }: { theme?: 'light' | 'dar
         </nav>
 
         <div className="rk-hd-actions">
+          {themeToggle ? <ThemeMenu /> : null}
           {signedIn ? (
             <a className="kj-btn kj-btn--sm kj-btn--primary" href={DASHBOARD_URL}>
               Dashboard
@@ -131,7 +137,7 @@ export default function HomeHeader({ theme = 'light' }: { theme?: 'light' | 'dar
         </div>
       </div>
 
-      {open && <HomeMobileNav onNavigate={() => setOpen(false)} currentPath={pathname} signedIn={signedIn} style={panelH ? { height: panelH } : undefined} />}
+      {open && <HomeMobileNav onNavigate={() => setOpen(false)} currentPath={pathname} signedIn={signedIn} themeToggle={themeToggle} style={panelH ? { height: panelH } : undefined} />}
     </header>
   )
 }

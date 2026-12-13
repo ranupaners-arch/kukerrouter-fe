@@ -8,7 +8,7 @@ export default function PrevNext({ pathname }: { pathname: string }) {
   return (
     <nav aria-label="Halaman sebelum dan sesudah" className="rk-dc-pn">
       {prev ? (
-        <Link to={prev.href as '/'} className="rk-dc-pn-prev" rel="prev">
+        <Link to={prev.href as '/'} className="rk-dc-pn-prev" rel="prev" activeOptions={{ exact: true }}>
           <span><ArrowLeftIcon size={14} aria-hidden="true" /> Sebelumnya</span>
           <strong>{prev.title}</strong>
         </Link>
@@ -16,7 +16,7 @@ export default function PrevNext({ pathname }: { pathname: string }) {
         <span />
       )}
       {next ? (
-        <Link to={next.href as '/'} className="rk-dc-pn-next" rel="next">
+        <Link to={next.href as '/'} className="rk-dc-pn-next" rel="next" activeOptions={{ exact: true }}>
           <span>Berikutnya <ArrowRightIcon size={14} aria-hidden="true" /></span>
           <strong>{next.title}</strong>
         </Link>

@@ -8,8 +8,8 @@ export default function Breadcrumb({ pathname }: { pathname: string }) {
   return (
     <nav aria-label="Breadcrumb" className="rk-dc-crumb">
       <ol>
-        <li><Link to="/">Beranda</Link></li>
-        <li><Link to={'/docs' as '/'}>Docs</Link></li>
+        <li><Link to="/" activeOptions={{ exact: true }} activeProps={{}}>Beranda</Link></li>
+        <li><Link to={'/docs' as '/'} activeOptions={{ exact: true }} activeProps={{}}>Docs</Link></li>
         <li>{hit.group.title}</li>
         <li aria-current="page">{hit.item.title}</li>
       </ol>

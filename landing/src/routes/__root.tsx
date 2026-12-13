@@ -1,6 +1,7 @@
 import { HeadContent, Scripts, createRootRoute, useRouterState } from '@tanstack/react-router'
 import '#/styles/kukerjain.css'
 import { DOCS_STATIC_DATA } from '#/components/routerku/docs/docsMeta' // tema terang untuk rute tanpa staticData (404)
+import { THEME_BOOT_SCRIPT } from '#/components/routerku/theme'
 
 // Landasan clone clerk.com: CSS + aset di public/clerk (hasil capture DOM)
 export const Route = createRootRoute({
@@ -72,6 +73,8 @@ function RootDocument({ children }: { children: React.ReactNode }) {
   return (
     <html lang="id" className={theme.htmlClass} style={toStyle(theme.htmlStyle)} suppressHydrationWarning>
       <head>
+        {/* pasang tema docs (terang/gelap/sistem) sebelum halaman tampil supaya tidak berkedip */}
+        <script dangerouslySetInnerHTML={{ __html: THEME_BOOT_SCRIPT }} />
         <HeadContent />
         {/* varian markup desktop vs mobile (hasil capture 1440 dan 390) */}
         <style>{'.ck-d{display:contents}.ck-m{display:none}@media (max-width:767.98px){.ck-d{display:none}.ck-m{display:contents}}'}</style>

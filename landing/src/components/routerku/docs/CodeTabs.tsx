@@ -72,7 +72,7 @@ export function CodeTabs({ tabs, title }: { tabs: CodeTab[]; title?: string }) {
             </button>
           ))}
         </div>
-        <CopyButton text={active.code} label={`Salin kode ${LABEL[active.lang]}`} withText />
+        <CopyButton text={active.code} label={`Salin kode ${LABEL[active.lang]}`} />
       </div>
       <pre tabIndex={0} role="tabpanel" aria-labelledby={'rk-tab-' + active.lang}>
         <code>{active.code}</code>
@@ -87,7 +87,7 @@ export function CodeBlock({ code, title = 'Terminal' }: { code: string; title?: 
     <figure className="rk-dc-code">
       <div className="rk-dc-code-bar">
         <span className="rk-dc-code-title">{title}</span>
-        <CopyButton text={code} label={`Salin ${title}`} withText />
+        <CopyButton text={code} label={`Salin ${title}`} />
       </div>
       <pre tabIndex={0}>
         <code>{code}</code>
