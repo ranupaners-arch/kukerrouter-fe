@@ -5,13 +5,12 @@ import { Panel, StatCard, StatusBadge, formatRp, formatUsd } from './DashPanel'
 import {
   SAMPLE_BALANCE_RP,
   SAMPLE_PAYMENT_METHODS,
-  SAMPLE_RATE_IDR_PER_USD,
   SAMPLE_TOPUPS,
   type SamplePaymentMethod,
 } from './sample'
 
 const MIN_RP = 10_000
-const MAX_RP = 5_000_000
+const MAX_RP = 10_000_000
 const PRESETS = [10_000, 50_000, 100_000, 500_000]
 
 /** Balance card for the dashboard header row. */
@@ -21,19 +20,13 @@ export function BalanceCard({ className }: { className?: string }) {
       className={className}
       label="Saldo kredit"
       value={formatRp(SAMPLE_BALANCE_RP)}
-      hint={`Kurs ${formatRp(SAMPLE_RATE_IDR_PER_USD)} per 1 USD`}
       icon={<WalletIcon />}
     />
   )
 }
 
-const feeOf = (m: SamplePaymentMethod, amount: number): number => Math.round(amount * m.feeRate) + m.feeFlatRp
-
-const methodName = (m: SamplePaymentMethod): string => {
-  const parts = [m.feeRate > 0 ? `${(m.feeRate * 100).toFixed(1).replace('.', ',')}%` : '', m.feeFlatRp > 0 ? formatRp(m.feeFlatRp) : '']
-  const fee = parts.filter(Boolean).join(' + ')
-  return fee ? `${m.label} · biaya ${fee}` : m.label
-}
+// Biaya QRIS adalah biaya internal, tidak ditampilkan ke user.
+const methodName = (m: SamplePaymentMethod): string => m.label
 
 /** Payment method select, same Select and labels as the dashboard picker. */
 export function PaymentMethodPicker({ value, onChange, className }: {
@@ -86,13 +79,10 @@ export function TopupPreview({ className }: { className?: string }) {
   const [methodId, setMethodId] = useState(SAMPLE_PAYMENT_METHODS[0].id)
   const [amount, setAmount] = useState('50000')
   const [showQr, setShowQr] = useState(false)
-  const method = SAMPLE_PAYMENT_METHODS.find((m) => m.id === methodId) ?? SAMPLE_PAYMENT_METHODS[0]
 
   const value = Number(amount)
   const valid = amount !== '' && Number.isFinite(value) && value >= MIN_RP && value <= MAX_RP
-  const fee = valid ? feeOf(method, value) : 0
-  const total = valid ? value + fee : 0
-  const credit = valid ? value / SAMPLE_RATE_IDR_PER_USD : 0
+  // User membayar persis nominal dan mendapat saldo sebesar nominal (dalam Rupiah).
   const error = amount === '' ? undefined : value < MIN_RP ? `Minimal ${formatRp(MIN_RP)}.` : value > MAX_RP ? `Maksimal ${formatRp(MAX_RP)}.` : undefined
 
   const change = (next: string) => {
@@ -132,24 +122,12 @@ export function TopupPreview({ className }: { className?: string }) {
         </div>
         <div className="space-y-1.5 rounded-lg bg-kumo-tint px-4 py-3">
           <div className="flex items-center justify-between gap-4">
-            <Text variant="secondary" size="sm">Kurs</Text>
-            <Text variant="mono">{`1 USD = ${formatRp(SAMPLE_RATE_IDR_PER_USD)}`}</Text>
-          </div>
-          <div className="flex items-center justify-between gap-4">
-            <Text variant="secondary" size="sm">Biaya layanan</Text>
-            <Text variant="mono">{formatRp(fee)}</Text>
-          </div>
-          <div className="flex items-center justify-between gap-4">
-            <Text variant="secondary" size="sm">Total bayar</Text>
-            <Text variant="mono">{formatRp(total)}</Text>
-          </div>
-          <div className="flex items-center justify-between gap-4">
-            <Text variant="secondary" size="sm">Kredit yang didapat</Text>
-            <Text variant="mono" size="lg">{valid ? formatUsd(credit) : '—'}</Text>
+            <Text variant="secondary" size="sm">Saldo yang didapat</Text>
+            <Text variant="mono" size="lg">{valid ? formatRp(value) : '—'}</Text>
           </div>
         </div>
         <Button variant="primary" className="w-full justify-center" icon={<QrCodeIcon />} disabled={!valid} onClick={() => setShowQr(true)}>
-          {`Bayar ${formatRp(total)}`}
+          {`Bayar ${formatRp(valid ? value : 0)}`}
         </Button>
         {showQr && valid && <FakeQr />}
       </div>

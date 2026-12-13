@@ -126,7 +126,7 @@ export function ModelsPreview({ className }: { className?: string }) {
                     <Table.Cell><Badge variant="outline">{m.provider}</Badge></Table.Cell>
                     <Table.Cell className="text-right font-mono text-sm text-kumo-strong">{price(m.inputUsd)}</Table.Cell>
                     <Table.Cell className="text-right font-mono text-sm text-kumo-strong">{price(m.outputUsd)}</Table.Cell>
-                    <Table.Cell className="text-right font-mono text-sm text-kumo-strong">{formatId(m.context)}</Table.Cell>
+                    <Table.Cell className="text-right font-mono text-sm text-kumo-strong">{m.context > 0 ? formatId(m.context) : '—'}</Table.Cell>
                   </Table.Row>
                 ))}
               </Table.Body>

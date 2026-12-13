@@ -6,10 +6,37 @@ export const Route = createRootRoute({
     meta: [
       { charSet: 'utf-8' },
       { name: 'viewport', content: 'width=device-width, initial-scale=1' },
-      { title: 'Clerk clone — landasan Kukerjain API' },
+      { title: 'routerKu | Satu API Key untuk 70+ Model AI' },
+      {
+        name: 'description',
+        content:
+          'Satu API key untuk 70+ model AI (GPT, Claude, Gemini, DeepSeek, dan lainnya) lewat satu endpoint standar OpenAI. Bayar pakai Rupiah via QRIS, tanpa kartu kredit.',
+      },
+      { name: 'theme-color', content: '#131316' },
+      { property: 'og:type', content: 'website' },
+      { property: 'og:site_name', content: 'routerKu' },
+      { property: 'og:locale', content: 'id_ID' },
+      { property: 'og:url', content: 'https://router.kukerjain.dev/' },
+      { property: 'og:title', content: 'routerKu | Satu API Key untuk 70+ Model AI' },
+      {
+        property: 'og:description',
+        content: 'Satu endpoint standar OpenAI untuk 70+ model AI. Top-up pakai QRIS dalam Rupiah, tanpa kartu kredit.',
+      },
+      { property: 'og:image', content: 'https://router.kukerjain.dev/og.png' },
+      { property: 'og:image:width', content: '1200' },
+      { property: 'og:image:height', content: '630' },
+      { property: 'og:image:alt', content: 'routerKu: satu API key untuk 70+ model AI' },
+      { name: 'twitter:card', content: 'summary_large_image' },
+      { name: 'twitter:title', content: 'routerKu | Satu API Key untuk 70+ Model AI' },
+      {
+        name: 'twitter:description',
+        content: 'Satu endpoint standar OpenAI untuk 70+ model AI. Top-up pakai QRIS dalam Rupiah, tanpa kartu kredit.',
+      },
+      { name: 'twitter:image', content: 'https://router.kukerjain.dev/og.png' },
     ],
     links: [
       { rel: 'icon', href: 'https://kukerjain.dev/icon.png' },
+      { rel: 'canonical', href: 'https://router.kukerjain.dev/' },
     ],
   }),
   shellComponent: RootDocument,
@@ -37,7 +64,7 @@ function RootDocument({ children }: { children: React.ReactNode }) {
     select: (s) => (s.matches[s.matches.length - 1]?.staticData ?? {}) as PageTheme,
   })
   return (
-    <html lang="en" className={theme.htmlClass} style={toStyle(theme.htmlStyle)} suppressHydrationWarning>
+    <html lang="id" className={theme.htmlClass} style={toStyle(theme.htmlStyle)} suppressHydrationWarning>
       <head>
         <HeadContent />
         {/* varian markup desktop vs mobile (hasil capture 1440 dan 390) */}
