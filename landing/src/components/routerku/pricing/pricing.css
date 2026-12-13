@@ -9,3 +9,85 @@
 /* ---- kartu bayar sesuai pemakaian: satu kolom di HP, dua kolom di layar lebar ---- */
 .rk-pr-grid { display: grid; grid-template-columns: minmax(0, 1fr); }
 @media (min-width: 1024px) { .rk-pr-grid { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); } }
+
+/* ---- tabel harga per model (tema gelap) ---- */
+.rk-pr-sec { margin-top: 6rem; scroll-margin-top: 6rem; }
+.rk-pr-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; margin: 2.5rem 0 0; }
+.rk-pr-search { flex: 1 1 16rem; min-width: 0; height: 2.25rem; padding: 0 0.75rem; border-radius: 0.5rem; border: 1px solid rgba(255, 255, 255, 0.12); background: rgba(255, 255, 255, 0.04); color: #fff; font: inherit; font-size: 0.875rem; outline: none; transition: border-color 0.2s ease; }
+.rk-pr-search::placeholder { color: #6b7280; }
+.rk-pr-search:focus-visible { border-color: rgba(168, 85, 247, 0.7); }
+.rk-pr-chips { display: flex; flex-wrap: wrap; gap: 0.375rem; }
+.rk-pr-chip { height: 2.25rem; padding: 0 0.75rem; border-radius: 0.5rem; border: 1px solid rgba(255, 255, 255, 0.12); background: transparent; color: #9ca3af; font: inherit; font-size: 0.8125rem; font-weight: 500; cursor: pointer; transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease; }
+.rk-pr-chip:hover { color: #fff; }
+.rk-pr-chip[aria-pressed='true'] { color: #fff; background: rgba(168, 85, 247, 0.18); border-color: rgba(168, 85, 247, 0.5); }
+.rk-pr-chip:focus-visible, .rk-pr-sort:focus-visible, .rk-pr-tw:focus-visible { outline: 2px solid rgba(168, 85, 247, 0.7); outline-offset: 2px; }
+.rk-pr-count { margin: 0.75rem 0 0.5rem; font-size: 0.8125rem; color: #85858c; }
+.rk-pr-hint { display: none; margin: 0 0 0.5rem; font-size: 0.75rem; color: #85858c; }
+
+.rk-pr-tw { overflow-x: auto; border-radius: 0.75rem; border: 1px solid rgba(255, 255, 255, 0.1); background: #131316; -webkit-overflow-scrolling: touch; }
+.rk-pr-table { width: 100%; min-width: 44rem; border-collapse: separate; border-spacing: 0; font-size: 0.875rem; color: #e5e7eb; }
+.rk-pr-table th, .rk-pr-table td { padding: 0.75rem 1rem; text-align: left; vertical-align: top; border-bottom: 1px solid rgba(255, 255, 255, 0.07); background: #131316; font-weight: 400; }
+.rk-pr-table thead th { position: sticky; top: 0; z-index: 2; padding-top: 0.625rem; padding-bottom: 0.625rem; color: #9ca3af; font-size: 0.75rem; font-weight: 500; letter-spacing: 0.02em; background: #1a1a1f; white-space: nowrap; }
+.rk-pr-table tbody tr:last-child > * { border-bottom: 0; }
+.rk-pr-sticky { position: sticky; left: 0; z-index: 1; min-width: 15rem; max-width: 22rem; box-shadow: 1px 0 0 rgba(255, 255, 255, 0.07); }
+.rk-pr-table thead .rk-pr-sticky { z-index: 3; }
+.rk-pr-row:hover > th, .rk-pr-row:hover > td { background: #1a1a1f; }
+.rk-pr-row { --brand: #ffffff; }
+.rk-pr-logo { color: #8b8b94; transition: color 0.25s ease; margin-top: 0.1875rem; }
+.rk-pr-row:hover .rk-pr-logo { color: var(--brand); }
+
+.rk-pr-sort { display: inline-flex; align-items: center; gap: 0.375rem; padding: 0; border: 0; background: transparent; color: inherit; font: inherit; letter-spacing: inherit; cursor: pointer; }
+.rk-pr-sort:hover, .rk-pr-sort[data-active='true'] { color: #fff; }
+.rk-pr-caret { font-size: 0.6875rem; opacity: 0.7; }
+.rk-pr-th { white-space: nowrap; }
+
+.rk-pr-model { display: flex; gap: 0.625rem; align-items: flex-start; }
+.rk-pr-model-main { min-width: 0; }
+.rk-pr-slug { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 0.375rem; }
+.rk-pr-slug-text { color: #fff; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.8125rem; overflow-wrap: anywhere; }
+.rk-pr-badge { display: inline-flex; align-items: center; height: 1.125rem; padding: 0 0.375rem; border-radius: 999px; font-size: 0.6875rem; font-weight: 500; line-height: 1; white-space: nowrap; }
+.rk-pr-free { background: rgba(52, 211, 153, 0.14); color: #6ee7b7; }
+.rk-pr-zdr { background: rgba(168, 85, 247, 0.16); color: #d8b4fe; }
+.rk-pr-mode { background: rgba(255, 255, 255, 0.08); color: #c4c4cc; }
+
+.rk-pr-price { display: flex; flex-direction: column; gap: 0.125rem; white-space: nowrap; }
+.rk-pr-rp { display: inline-flex; align-items: center; gap: 0.375rem; color: #fff; font-variant-numeric: tabular-nums; }
+.rk-pr-usd { color: #85858c; font-size: 0.75rem; font-variant-numeric: tabular-nums; }
+.rk-pr-usd-inline { color: #85858c; }
+.rk-pr-pill { display: inline-flex; align-items: center; height: 1.125rem; padding: 0 0.375rem; border-radius: 999px; background: rgba(244, 63, 94, 0.14); color: #fda4af; font-size: 0.6875rem; font-weight: 600; }
+.rk-pr-na { color: #6b7280; }
+
+.rk-pr-note { margin-top: 0.375rem; font-size: 0.75rem; color: #9ca3af; }
+.rk-pr-note > summary { display: inline-flex; align-items: center; gap: 0.25rem; cursor: pointer; color: #c4b5fd; list-style: none; }
+.rk-pr-note > summary::-webkit-details-marker { display: none; }
+.rk-pr-note > summary::after { content: '+'; opacity: 0.7; }
+.rk-pr-note[open] > summary::after { content: '–'; }
+.rk-pr-note > p { margin: 0.375rem 0 0; line-height: 1.45; }
+.rk-pr-note b { color: #fff; font-weight: 500; }
+.rk-pr-sched { display: block; }
+.rk-pr-empty { padding: 2rem 1rem !important; text-align: center !important; color: #85858c; }
+.rk-pr-unit { margin: 0.875rem 0 0; font-size: 0.8125rem; color: #9ca3af; }
+.rk-pr-foot { margin-top: 0.375rem; font-size: 0.8125rem; color: #85858c; }
+.rk-pr-link { color: #c4b5fd; text-decoration: underline; text-decoration-color: rgba(196, 181, 253, 0.35); text-underline-offset: 3px; }
+.rk-pr-link:hover { color: #fff; }
+
+/* HP: kolom model lebih sempit, tabel di-scroll ke samping */
+@media (max-width: 767px) {
+  .rk-pr-sec { margin-top: 4rem; }
+  .rk-pr-sticky { width: 10rem; min-width: 10rem; max-width: 10rem; }
+  .rk-pr-hint { display: block; }
+  .rk-pr-table th, .rk-pr-table td { padding: 0.625rem 0.75rem; }
+}
+
+
+/* ---- baris kedua: harga konteks panjang ---- */
+.rk-pr-table tr.rk-pr-long > td { padding-top: 0; }
+.rk-pr-table tbody tr.rk-pr-row:has(+ tr.rk-pr-long) > * { border-bottom: 0; padding-bottom: 0.375rem; }
+.rk-pr-longline { position: sticky; left: 1rem; width: calc(100cqi - 2rem); font-size: 0.75rem; line-height: 1.55; color: #9ca3af; white-space: normal; }
+.rk-pr-tw { container-type: inline-size; }
+.rk-pr-longline b { color: #d1d5db; font-weight: 500; }
+.rk-pr-longarrow { color: #c4b5fd; }
+.rk-pr-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+@media (max-width: 767px) {
+  .rk-pr-longline { left: 0.75rem; width: calc(100cqi - 1.5rem); }
+}

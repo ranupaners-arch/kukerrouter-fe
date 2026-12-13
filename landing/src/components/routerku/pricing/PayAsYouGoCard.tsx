@@ -60,6 +60,9 @@ export default function PayAsYouGoCard({ stats, billing }: { stats: ModelStats; 
               <a href={LOGIN} className="body-3 text-center text-gray-300 underline decoration-white/20 underline-offset-4 transition-colors hover:text-white">
                 Sudah punya akun? Masuk
               </a>
+              <a href="#harga-model" className="body-3 text-center text-gray-300 underline decoration-white/20 underline-offset-4 transition-colors hover:text-white">
+                Lihat harga per model
+              </a>
             </div>
           </div>
           <div className="p-6">
