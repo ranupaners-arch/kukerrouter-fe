@@ -14,9 +14,9 @@ export interface SampleKey {
   name: string
   /** Masked prefix, never a secret. */
   keyPrefix: string
-  /** Credit limit in USD; null means no limit. */
-  limitUsd: number | null
-  usageUsd: number
+  /** Batas pemakaian kredit dalam Rupiah; null berarti tanpa batas. */
+  limitRp: number | null
+  usageRp: number
   /** Model slugs the key may call; empty means every model. */
   allowedModels: string[]
   /** Relative time, null when the key was never used. */
@@ -31,8 +31,8 @@ export const SAMPLE_KEYS: SampleKey[] = [
     id: 'k1',
     name: 'production',
     keyPrefix: 'sk-rk-••••a91f',
-    limitUsd: 20,
-    usageUsd: 8.42,
+    limitRp: 200_000,
+    usageRp: 84_200,
     allowedModels: ['kukerouter-free', 'qwen3.8-flash', 'gpt-5.4-mini'],
     lastUsed: '2 menit lalu',
     ipRestricted: true,
@@ -41,8 +41,8 @@ export const SAMPLE_KEYS: SampleKey[] = [
     id: 'k2',
     name: 'staging-agent',
     keyPrefix: 'sk-rk-••••7c3d',
-    limitUsd: 5,
-    usageUsd: 4.91,
+    limitRp: 50_000,
+    usageRp: 49_100,
     allowedModels: ['kukerouter-free'],
     lastUsed: '1 jam lalu',
     redactSecrets: true,
@@ -51,8 +51,8 @@ export const SAMPLE_KEYS: SampleKey[] = [
     id: 'k3',
     name: 'laptop-claude',
     keyPrefix: 'sk-rk-••••e04b',
-    limitUsd: null,
-    usageUsd: 1.13,
+    limitRp: null,
+    usageRp: 11_300,
     allowedModels: [],
     lastUsed: null,
     expiresOn: '11 Jan 2027',

@@ -1,7 +1,7 @@
 import { Badge, Button, ClipboardText, Meter, Table, Text } from '@cloudflare/kumo'
 import { ArrowsClockwiseIcon, PencilSimpleIcon, PlusIcon, TrashIcon } from '@phosphor-icons/react'
 import { useState } from 'react'
-import { Panel, formatUsd } from './DashPanel'
+import { Panel, formatRp } from './DashPanel'
 import { SAMPLE_KEYS, SAMPLE_MODELS, type SampleKey } from './sample'
 
 const modelName = (slug: string): string => SAMPLE_MODELS.find((m) => m.slug === slug)?.name ?? slug
@@ -19,20 +19,20 @@ function KeyBadges({ k }: { k: SampleKey }) {
 }
 
 function LimitCell({ k }: { k: SampleKey }) {
-  if (k.limitUsd == null) {
+  if (k.limitRp == null) {
     return (
       <div>
         <Text size="sm">Tanpa batas</Text>
-        <Text variant="secondary" size="xs">{`${formatUsd(k.usageUsd)} terpakai`}</Text>
+        <Text variant="secondary" size="xs">{`${formatRp(k.usageRp)} terpakai`}</Text>
       </div>
     )
   }
   return (
     <Meter
-      label={formatUsd(k.usageUsd)}
-      customValue={`dari ${formatUsd(k.limitUsd)}`}
-      value={k.usageUsd}
-      max={Math.max(k.limitUsd, 1)}
+      label={formatRp(k.usageRp)}
+      customValue={`dari ${formatRp(k.limitRp)}`}
+      value={k.usageRp}
+      max={Math.max(k.limitRp, 1)}
       showValue
     />
   )
@@ -90,7 +90,7 @@ function CompactKeyRow({ k, state, onEdit, onRegenerate, onRevoke }: {
   onRegenerate: () => void
   onRevoke: () => void
 }) {
-  const pct = k.limitUsd ? Math.min(100, (k.usageUsd / k.limitUsd) * 100) : 0
+  const pct = k.limitRp ? Math.min(100, (k.usageRp / k.limitRp) * 100) : 0
   const models = k.allowedModels.length ? `${k.allowedModels.length} model` : 'Semua model'
   return (
     <div className={`space-y-1.5 px-4 py-3 ${state.revoked ? 'opacity-50' : ''}`}>
@@ -107,13 +107,13 @@ function CompactKeyRow({ k, state, onEdit, onRegenerate, onRevoke }: {
         <span className="shrink-0">{k.lastUsed ?? 'Belum pernah'}</span>
       </div>
       <div className="flex items-center gap-2 font-mono text-xs">
-        <span className="text-kumo-strong">{formatUsd(k.usageUsd)}</span>
-        {k.limitUsd != null ? (
+        <span className="text-kumo-strong">{formatRp(k.usageRp)}</span>
+        {k.limitRp != null ? (
           <>
             <span className="h-1.5 flex-1 overflow-hidden rounded-full bg-kumo-tint">
               <span className={`block h-full rounded-full ${pct >= 90 ? 'bg-kumo-danger' : 'bg-kumo-brand'}`} style={{ width: `${pct}%` }} />
             </span>
-            <span className="text-kumo-subtle">{formatUsd(k.limitUsd)}</span>
+            <span className="text-kumo-subtle">{formatRp(k.limitRp)}</span>
           </>
         ) : (
           <span className="text-kumo-subtle">/ Tanpa batas</span>

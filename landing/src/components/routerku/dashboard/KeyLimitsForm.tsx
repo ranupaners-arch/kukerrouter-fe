@@ -1,7 +1,7 @@
 import { Button, Checkbox, Input, LayerCard, Meter, Select, Switch, Text } from '@cloudflare/kumo'
 import { ArrowsClockwiseIcon, XIcon } from '@phosphor-icons/react'
 import { useState, type ReactNode } from 'react'
-import { formatUsd } from './DashPanel'
+import { formatRp } from './DashPanel'
 import { SAMPLE_MODELS } from './sample'
 
 /** Each field sits in its own card so it can be used on its own. */
@@ -18,27 +18,27 @@ const EXPIRY_ITEMS = { keep: 'Tetap (11 Jan 2027)', never: 'Tidak pernah', '7': 
 
 /** Credit limit with live usage, reset period, expiry and Regenerate. */
 export function CreditLimitField({ className }: { className?: string }) {
-  const [limit, setLimit] = useState('20')
+  const [limit, setLimit] = useState('200000')
   const [period, setPeriod] = useState('monthly')
   const [expiry, setExpiry] = useState('never')
   const [regenerated, setRegenerated] = useState(false)
-  const used = 8.42
+  const used = 84_200
   const hasLimit = limit !== ''
 
   return (
     <FieldCard className={className}>
       <Input
-        label="Batas kredit (USD)"
+        label="Batas kredit (Rp)"
         type="number"
         min="0"
-        step="0.01"
+        step="1000"
         placeholder="Tanpa batas"
         value={limit}
         onChange={(e) => setLimit(e.target.value)}
         description="Kosongkan agar key bisa memakai seluruh saldo akun."
       />
       {hasLimit && (
-        <Meter label={formatUsd(used)} customValue={`dari ${formatUsd(Number(limit))}`} value={used} max={Math.max(Number(limit) || 0, 1)} showValue />
+        <Meter label={formatRp(used)} customValue={`dari ${formatRp(Number(limit))}`} value={used} max={Math.max(Number(limit) || 0, 1)} showValue />
       )}
       <div className="grid gap-4 sm:grid-cols-2">
         <Select
