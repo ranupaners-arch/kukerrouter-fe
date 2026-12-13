@@ -1,5 +1,0 @@
-// @ts-nocheck
-// Pola berulang dari clerk.com (dipakai 3x)
-export default function Card76() {
-  return (<div className={"absolute top-1/2 left-1/2 h-fit w-full"} style={{"opacity":"0","transform":"translateX(-50%) translateY(-50%) scale(0.97)"}}><div className={"relative box-border flex w-full flex-col rounded-lg contain-[paint] select-none"}><img alt={"Sign up with Google"} loading={"lazy"} width={"800"} height={"1014"} decoding={"async"} data-nimg={"1"} className={"relative h-fit w-full object-contain object-center"} src={"https://clerk.com/_next/image?url=%2F_next%2Fstatic%2Fimmutable%2Fmedia%2Fgoogle-sign-up.0de0djlhp9yz1.webp&w=1920&q=75"} style={{"color":"transparent"}} /><div className={"absolute bottom-0 flex w-full justify-between p-6"}><div className={"flex w-[10.5rem] items-center justify-center rounded-[2.5rem] border border-black/30 py-1.5 text-[0.8125rem] leading-5 font-medium"}>Cancel</div><div className={"flex w-[10.5rem] items-center justify-center rounded-[2.5rem] border border-black/30 py-1.5 text-[0.8125rem] leading-5 font-medium"}>Continue</div></div></div></div>)
-}

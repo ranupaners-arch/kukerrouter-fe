@@ -1,5 +1,0 @@
-// @ts-nocheck
-// Pola berulang dari clerk.com (dipakai 3x)
-export default function Block165() {
-  return (<div className={"absolute top-(--tm) left-(--lm) w-(--wm) md:hidden transition duration-500"} style={{"--lm":"309.09090909090907%","--tm":"130.12919896640827%","--wm":"97.72727272727273%"}}><img alt={"Clerk organization profile component with options to manage the profile and member settings."} loading={"lazy"} width={"1056"} height={"1002"} decoding={"async"} data-nimg={"1"} className={"w-full"} style={{"color":"transparent","borderRadius":"2.272727272727273% / 2.3952095808383236%","--shadow-color":"rgb(19 19 22 / 0.025)","boxShadow":"0px 0px 0px 1px var(--shadow-color), 0px 1px 1px -0.5px var(--shadow-color), 0px 3px 3px -1.5px var(--shadow-color), 0px 6px 6px -3px var(--shadow-color), 0px 12px 12px -6px var(--shadow-color), 0px 24px 24px -12px var(--shadow-color)"}} src={"https://clerk.com/_next/image?url=%2F_next%2Fstatic%2Fimmutable%2Fmedia%2Forg-profile-mobile%403x.29l3w2cm7ls_j.png&w=3840&q=90"} /></div>)
-}
