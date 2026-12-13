@@ -58,7 +58,8 @@ export function AuthInfoPanel() {
 
         <div className="space-y-2">
           <p className="font-mono text-[11px] tracking-[0.08em] text-kumo-subtle uppercase">{t('auth.panel.compatNote')}</p>
-          <pre className="overflow-x-auto rounded-lg border border-kumo-hairline bg-kumo-base px-4 py-3 font-mono text-xs leading-5 text-kumo-default"><code>{`from openai import OpenAI
+          <pre className="overflow-x-auto rounded-lg border border-kumo-hairline bg-kumo-base px-4 py-3 font-mono text-xs leading-5 text-kumo-default"><code>{`import os
+from openai import OpenAI
 
 client = OpenAI(
     base_url="https://api.kukerjain.dev/v1",
