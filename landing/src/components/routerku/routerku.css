@@ -1,0 +1,70 @@
+/* Gaya global kecil untuk home routerKu (di luar Shadow DOM). Awalan rk- supaya tidak bentrok dengan CSS clone. */
+
+/* ---- marquee provider ---- */
+.rk-prov {
+  position: relative;
+  margin-inline: auto;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+}
+.rk-prov-track {
+  display: flex;
+  width: max-content;
+  animation: rk-marquee 70s linear infinite;
+}
+.rk-prov:hover .rk-prov-track {
+  animation-play-state: paused;
+}
+.rk-prov-set {
+  display: flex;
+  flex: none;
+  align-items: center;
+}
+.rk-prov-item {
+  --brand: #0b0b0f;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.5rem 1.6rem;
+  color: #8b8b94;
+  font-size: 1.0625rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  transition: color 0.25s ease;
+}
+.rk-prov-item:hover {
+  color: var(--brand);
+}
+.rk-prov-cap {
+  margin-bottom: 0.5rem;
+  text-align: center;
+  font-size: 0.8125rem;
+  color: #85858c;
+}
+@keyframes rk-marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rk-prov {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+  .rk-prov-track {
+    animation: none;
+    width: auto;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .rk-prov-set[aria-hidden='true'] {
+    display: none;
+  }
+  .rk-prov-set {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+}

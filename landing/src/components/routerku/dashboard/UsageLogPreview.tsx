@@ -1,6 +1,7 @@
 import { Badge, Meter, Pagination, Table, Tabs, Text } from '@cloudflare/kumo'
 import { Fragment, useState } from 'react'
 import { Panel, StatCard, formatId, formatUsd } from './DashPanel'
+import { ModelLogo } from '../ProviderLogo'
 import { SAMPLE_MODELS, SAMPLE_USAGE_LOGS } from './sample'
 
 const PER_PAGE = 4
@@ -86,7 +87,7 @@ export function UsageLogPreview({ className, showStats = false }: { className?: 
                   <Table.Row className="cursor-pointer" onClick={() => setOpenId(openId === l.id ? null : l.id)}>
                     <Table.Cell className="whitespace-nowrap text-xs text-kumo-subtle">{l.time}</Table.Cell>
                     <Table.Cell className="max-w-36">
-                      <span className="block truncate font-mono text-xs text-kumo-strong">{l.model}</span>
+                      <span className="flex items-center gap-1.5 truncate font-mono text-xs text-kumo-strong"><ModelLogo slug={l.model} size={14} className="text-kumo-subtle" />{l.model}</span>
                     </Table.Cell>
                     <Table.Cell><TokenFlow prompt={l.promptTokens} completion={l.completionTokens} /></Table.Cell>
                     <Table.Cell>

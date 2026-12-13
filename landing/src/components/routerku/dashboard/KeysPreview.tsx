@@ -2,6 +2,7 @@ import { Badge, Button, ClipboardText, Meter, Table, Text } from '@cloudflare/ku
 import { ArrowsClockwiseIcon, PencilSimpleIcon, PlusIcon, TrashIcon } from '@phosphor-icons/react'
 import { useState } from 'react'
 import { Panel, formatRp } from './DashPanel'
+import { ModelLogo } from '../ProviderLogo'
 import { SAMPLE_KEYS, SAMPLE_MODELS, type SampleKey } from './sample'
 
 const modelName = (slug: string): string => SAMPLE_MODELS.find((m) => m.slug === slug)?.name ?? slug
@@ -44,7 +45,7 @@ function ModelsCell({ k }: { k: SampleKey }) {
   const more = k.allowedModels.length - shown.length
   return (
     <div className="flex flex-wrap gap-1">
-      {shown.map((s) => <Badge key={s} variant="secondary">{modelName(s)}</Badge>)}
+      {shown.map((s) => <Badge key={s} variant="secondary"><span className="inline-flex items-center gap-1"><ModelLogo slug={s} size={12} />{modelName(s)}</span></Badge>)}
       {more > 0 && <Badge variant="neutral">{`+${more} lainnya`}</Badge>}
     </div>
   )
