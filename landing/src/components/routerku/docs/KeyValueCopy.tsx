@@ -1,6 +1,6 @@
 import CopyButton from './CopyButton'
 
-export type KeyValueRow = { label: string; value: string; /** nilai yang disalin bila beda dari yang tampil */ copy?: string }
+export type KeyValueRow = { label: string; value: string; /** nilai yang disalin bila beda dari yang tampil; null = tanpa tombol salin */ copy?: string | null }
 
 /** Kartu baris `label · nilai mono · salin` (base URL, autentikasi, model). */
 export default function KeyValueCopy({ rows }: { rows: KeyValueRow[] }) {
@@ -11,7 +11,7 @@ export default function KeyValueCopy({ rows }: { rows: KeyValueRow[] }) {
           <dt>{r.label}</dt>
           <dd>
             <code>{r.value}</code>
-            <CopyButton text={r.copy ?? r.value} label={`Salin ${r.label}`} />
+            {r.copy === null ? null : <CopyButton text={r.copy ?? r.value} label={`Salin ${r.label}`} />}
           </dd>
         </div>
       ))}

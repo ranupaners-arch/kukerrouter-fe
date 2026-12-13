@@ -6,7 +6,7 @@ const LOGIN = 'https://api.kukerjain.dev/login'
 const cols: { title: string; links: [string, string][] }[] = [
   { title: 'Produk', links: [['Model', '/#model'], ['Harga', '/pricing'], ['Docs', '/docs'], ['Katalog model', '/models'], ['Integrasi', '/#integrasi']] },
   { title: 'Mulai', links: [['Daftar', REGISTER], ['Masuk', LOGIN]] },
-  { title: 'Bantuan', links: [['Cara kerja', '/cara-kerja'], ['FAQ', '/faq'], ['Kontak', '/kontak'], ['support@kukerjain.dev', 'mailto:support@kukerjain.dev']] },
+  { title: 'Bantuan', links: [['Cara kerja', '/cara-kerja'], ['FAQ', '/faq'], ['Kontak', '/kontak'], ['Status', '/status'], ['support@kukerjain.dev', 'mailto:support@kukerjain.dev']] },
 ]
 
 export default function HomeFooter() {

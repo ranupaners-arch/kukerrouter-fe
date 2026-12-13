@@ -39,9 +39,9 @@ function Page() {
           [code('POST /v1/responses'), 'OpenAI Responses', '—'],
           [code('POST /v1/messages'), 'Anthropic Messages', link('/docs/api/messages', 'Messages')],
           [code('POST /v1/messages/count_tokens'), 'Anthropic', link('/docs/api/messages#count-tokens', 'Messages')],
-          [code('POST /v1/embeddings'), 'OpenAI Embeddings', '—'],
-          [code('POST /v1/decisions'), 'Decisions', '—'],
-          [code('POST /v1/systemone'), 'System One', '—'],
+          [code('POST /v1/embeddings'), 'OpenAI Embeddings', link('/docs/api/embeddings', 'Embeddings')],
+          [code('POST /v1/decisions'), 'Decisions', link('/docs/api/decisions', 'Decisions')],
+          [code('POST /v1/systemone'), 'System One', link('/docs/api/decisions#systemone', 'Decisions')],
           [code('GET /v1/models'), 'OpenAI Models (publik)', link('/docs/api/models', 'Models')],
         ]}
       />

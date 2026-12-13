@@ -7,6 +7,7 @@ import { createServerFn } from '@tanstack/react-start'
 import { loadModelCatalog } from '../models/catalogData'
 import { getBillingInfo, type BillingInfo } from '../pricing/billingInfo'
 import type { CatalogModel } from '../models/catalogRows'
+import { scheduleLinesTz } from '../models/schedule'
 
 export type DocsFacts = {
   total: number
@@ -29,6 +30,10 @@ export type DocsFacts = {
   embeddingIds: string[]
   decisionIds: string[]
   zdrSample: string[]
+  /** Kelompok batas per model yang sama, urut jumlah model terbanyak. */
+  limitGroups: { rpm: number | null; tpm: number | null; parallel: number | null; count: number; free: number }[]
+  longModels: { id: string; threshold: number }[]
+  offpeakModels: { id: string; wib: string[]; utc: string[] }[]
   live: boolean
   billing: BillingInfo
 }
@@ -36,6 +41,19 @@ export type DocsFacts = {
 const pick = (ms: CatalogModel[], prefs: string[], ok: (m: CatalogModel) => boolean): string => {
   for (const p of prefs) if (ms.some((m) => m.id === p && ok(m))) return p
   return ms.find(ok)?.id ?? prefs[0]
+}
+
+function limitGroups(ms: CatalogModel[]): DocsFacts['limitGroups'] {
+  const map = new Map<string, DocsFacts['limitGroups'][number]>()
+  for (const m of ms) {
+    if (!m.limits) continue
+    const k = `${m.limits.rpm}|${m.limits.tpm}|${m.limits.parallel}`
+    const g = map.get(k) ?? { ...m.limits, count: 0, free: 0 }
+    g.count++
+    if (m.free) g.free++
+    map.set(k, g)
+  }
+  return [...map.values()].sort((a, b) => b.count - a.count)
 }
 
 export function summarize(ms: CatalogModel[], live: boolean, billing: BillingInfo): DocsFacts {
@@ -67,6 +85,9 @@ export function summarize(ms: CatalogModel[], live: boolean, billing: BillingInf
     embeddingIds: ms.filter((m) => m.mode === 'embedding').map((m) => m.id),
     decisionIds: ms.filter((m) => m.mode === 'decision').map((m) => m.id),
     zdrSample: ms.filter((m) => m.zdr).slice(0, 6).map((m) => m.id),
+    limitGroups: limitGroups(ms),
+    longModels: ms.filter((m) => m.long).map((m) => ({ id: m.id, threshold: m.long!.threshold })).sort((a, b) => a.threshold - b.threshold || a.id.localeCompare(b.id)),
+    offpeakModels: ms.filter((m) => m.off && m.off.windows.length).map((m) => ({ id: m.id, wib: scheduleLinesTz(m.off!.windows, 420), utc: scheduleLinesTz(m.off!.windows, 0) })),
     live,
     billing,
   }
