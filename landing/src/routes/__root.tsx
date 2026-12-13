@@ -1,5 +1,6 @@
 import { HeadContent, Scripts, createRootRoute, useRouterState } from '@tanstack/react-router'
 import '#/styles/kukerjain.css'
+import { DOCS_STATIC_DATA } from '#/components/routerku/docs/docsMeta' // tema terang untuk rute tanpa staticData (404)
 
 // Landasan clone clerk.com: CSS + aset di public/clerk (hasil capture DOM)
 export const Route = createRootRoute({
@@ -63,7 +64,10 @@ function toStyle(s = ''): Record<string, string> {
 function RootDocument({ children }: { children: React.ReactNode }) {
   // tema per halaman (light/dark/neutral) disimpan di staticData tiap route
   const theme = useRouterState({
-    select: (s) => (s.matches[s.matches.length - 1]?.staticData ?? {}) as PageTheme,
+    select: (s) => {
+      const d = (s.matches[s.matches.length - 1]?.staticData ?? {}) as PageTheme
+      return d.htmlClass ? d : (DOCS_STATIC_DATA as PageTheme)
+    },
   })
   return (
     <html lang="id" className={theme.htmlClass} style={toStyle(theme.htmlStyle)} suppressHydrationWarning>
