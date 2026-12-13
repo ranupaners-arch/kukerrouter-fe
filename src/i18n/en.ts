@@ -39,6 +39,8 @@ export const en: Messages = {
   'auth.emailPlaceholder': 'you@example.com',
   'auth.password': 'Password',
   'auth.passwordHint': 'At least 8 characters',
+  'auth.continue': 'Continue',
+  'auth.securedBy': 'Secured by {name}',
   'auth.login': 'Sign in',
   'auth.register': 'Sign up',
   'auth.noAccount': "Don't have an account?",

@@ -1,0 +1,26 @@
+/*
+ * Halaman masuk/daftar: kartu bergaya Clerk (visual saja). Hanya memakai token tema yang ada,
+ * jadi light/dark dan perubahan warna tombol dari tema mengikuti otomatis.
+ */
+.rk-auth-card {
+  box-shadow:
+    0 0 0 0.5px rgb(19 19 22 / 0.06),
+    0 1px 1px rgb(0 0 0 / 0.04),
+    0 4px 12px rgb(34 42 53 / 0.06),
+    0 16px 40px -8px rgb(34 42 53 / 0.1);
+}
+:root[data-mode='dark'] .rk-auth-card {
+  box-shadow:
+    0 0 0 0.5px rgb(247 247 248 / 0.08) inset,
+    0 2px 3px rgb(0 0 0 / 0.3),
+    0 16px 40px -8px rgb(0 0 0 / 0.5);
+}
+/* Tombol di kartu: sudut 8px seperti Clerk, bukan pil. */
+.rk-auth [data-kumo-component='Button'] {
+  border-radius: 0.5rem;
+}
+.rk-auth h1 {
+  font-size: 1.25rem;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+}

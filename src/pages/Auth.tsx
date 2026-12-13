@@ -1,4 +1,5 @@
-import { Banner, Button, Input, LayerCard, Link, Loader, Text } from '@cloudflare/kumo'
+import { Banner, Button, Input, Link, Loader, Text } from '@cloudflare/kumo'
+import { AuthCard, AuthLogo } from '../components/AuthCard'
 import { WarningCircleIcon } from '@phosphor-icons/react'
 import { GoogleIcon } from '../components/GoogleIcon'
 import { useQuery } from '@tanstack/react-query'
@@ -9,7 +10,7 @@ import { Turnstile } from '../components/Turnstile'
 import { referralCode } from '../lib/referral'
 import { MfaStep, type MfaChallenge } from '../components/TwoFactor'
 import { ApprovalPending, CheckEmail } from './Account'
-import { ErrorBanner, Logo } from '../components/ui'
+import { ErrorBanner } from '../components/ui'
 import { useI18n, type MessageKey } from '../i18n'
 import { api, type AuthMethods } from '../lib/api'
 import { useAuth } from '../lib/auth'
@@ -127,23 +128,16 @@ function AuthForm({ mode }: { mode: 'login' | 'register' }) {
 
   if (challenge) {
     return (
-      <div className="space-y-6">
-        <div className="flex justify-center"><Logo compact /></div>
-        <LayerCard>
-          <LayerCard.Primary>
-            <MfaStep
-              challenge={challenge}
-              onSession={(token) => {
-                acceptToken(token)
-                navigate((location.state as { from?: string } | null)?.from ?? '/quickstart', { replace: true })
-              }}
-            />
-          </LayerCard.Primary>
-        </LayerCard>
-        <div className="flex justify-center">
-          <Button variant="ghost" size="sm" onClick={() => setChallenge(null)}>{t('mfa.back')}</Button>
-        </div>
-      </div>
+      <AuthCard footer={<Button variant="ghost" size="sm" onClick={() => setChallenge(null)}>{t('mfa.back')}</Button>}>
+        <div className="flex justify-center"><AuthLogo /></div>
+        <MfaStep
+          challenge={challenge}
+          onSession={(token) => {
+            acceptToken(token)
+            navigate((location.state as { from?: string } | null)?.from ?? '/quickstart', { replace: true })
+          }}
+        />
+      </AuthCard>
     )
   }
 
@@ -152,73 +146,65 @@ function AuthForm({ mode }: { mode: 'login' | 'register' }) {
   const showEmailForm = isLogin || (methods?.email_password ?? true)
   const showGoogle = !!methods?.google && !registrationClosed
 
+  const footer = isLogin
+    ? methods?.registration !== false && <Text variant="secondary" size="sm">{t('auth.noAccount')} <Link href="/register">{t('auth.register')}</Link></Text>
+    : <Text variant="secondary" size="sm">{t('auth.haveAccount')} <Link href="/login">{t('auth.login')}</Link></Text>
+
   return (
-    <div className="space-y-6">
-      <div className="flex flex-col items-center gap-3 text-center">
-        <Logo compact />
+    <AuthCard footer={footer || undefined}>
+      <div className="flex flex-col items-center gap-2 text-center">
+        <AuthLogo />
         <Text variant="heading" size="lg" as="h1">{t(isLogin ? 'auth.loginTitle' : 'auth.registerTitle', { name: site_name })}</Text>
-        <Text variant="secondary">{isLogin ? login_subtitle || t('auth.loginSubtitle') : t('auth.registerSubtitle')}</Text>
+        <Text variant="secondary" size="sm">{isLogin ? login_subtitle || t('auth.loginSubtitle') : t('auth.registerSubtitle')}</Text>
       </div>
 
       {oauthErrorText && <Banner variant="error" icon={<WarningCircleIcon weight="fill" />} description={oauthErrorText} />}
       {isLogin && params.get('verified') && <Banner variant="default" description={t('verify.doneSignIn')} />}
 
-      <LayerCard>
-        <LayerCard.Primary className="space-y-4">
-          {isLoading ? (
-            <div className="grid place-items-center py-6"><Loader /></div>
-          ) : registrationClosed ? (
-            <Text variant="secondary">{t('auth.registrationClosed')}</Text>
-          ) : (
-            <>
-              {showGoogle && <GoogleButton />}
-              {showGoogle && showEmailForm && (
-                <div className="flex items-center gap-3 text-xs uppercase text-kumo-subtle">
-                  <span className="h-px flex-1 bg-kumo-hairline" />
-                  {t('auth.or')}
-                  <span className="h-px flex-1 bg-kumo-hairline" />
-                </div>
-              )}
-              {showEmailForm && (
-                <form onSubmit={submit} className="space-y-4">
-                  {!isLogin && <Input label={t('auth.name')} value={name} onChange={(e) => setName(e.target.value)} required={false} />}
-                  <Input label={t('auth.email')} type="email" required value={email} onChange={(e) => setEmail(e.target.value)} placeholder={t('auth.emailPlaceholder')} />
-                  <PasswordInput
-                    label={t('auth.password')}
-                    autoComplete={isLogin ? 'current-password' : 'new-password'}
-                    minLength={8}
-                    value={password}
-                    onChange={setPassword}
-                    description={isLogin ? undefined : t('auth.passwordHint')}
-                  />
-                  {isLogin && (
-                    <div className="-mt-2 text-right text-sm">
-                      <Link href="/forgot-password">{t('auth.forgot')}</Link>
-                    </div>
-                  )}
-                  {siteKey && <Turnstile siteKey={siteKey} onToken={setCaptcha} resetKey={captchaReset} />}
-                  <ErrorBanner error={error} />
-                  <Button type="submit" variant="primary" loading={busy} disabled={!!siteKey && !captcha} className="w-full justify-center">
-                    {t(isLogin ? 'auth.login' : 'auth.register')}
-                  </Button>
-                </form>
-              )}
-            </>
-          )}
-          {!isLoading && !registrationClosed && (showGoogle || showEmailForm) && <LegalNotice isLogin={isLogin} />}
-        </LayerCard.Primary>
-      </LayerCard>
-
-      <div className="text-center">
-        <Text variant="secondary" size="sm">
-          {isLogin ? (
-            methods?.registration !== false && <>{t('auth.noAccount')} <Link href="/register">{t('auth.register')}</Link></>
-          ) : (
-            <>{t('auth.haveAccount')} <Link href="/login">{t('auth.login')}</Link></>
-          )}
-        </Text>
+      <div className="space-y-4">
+        {isLoading ? (
+          <div className="grid place-items-center py-6"><Loader /></div>
+        ) : registrationClosed ? (
+          <Text variant="secondary">{t('auth.registrationClosed')}</Text>
+        ) : (
+          <>
+            {showGoogle && <GoogleButton />}
+            {showGoogle && showEmailForm && (
+              <div className="flex items-center gap-3 text-xs uppercase text-kumo-subtle">
+                <span className="h-px flex-1 bg-kumo-hairline" />
+                {t('auth.or')}
+                <span className="h-px flex-1 bg-kumo-hairline" />
+              </div>
+            )}
+            {showEmailForm && (
+              <form onSubmit={submit} className="space-y-4">
+                {!isLogin && <Input label={t('auth.name')} value={name} onChange={(e) => setName(e.target.value)} required={false} />}
+                <Input label={t('auth.email')} type="email" required value={email} onChange={(e) => setEmail(e.target.value)} placeholder={t('auth.emailPlaceholder')} />
+                <PasswordInput
+                  label={t('auth.password')}
+                  autoComplete={isLogin ? 'current-password' : 'new-password'}
+                  minLength={8}
+                  value={password}
+                  onChange={setPassword}
+                  description={isLogin ? undefined : t('auth.passwordHint')}
+                />
+                {isLogin && (
+                  <div className="-mt-2 text-right text-sm">
+                    <Link href="/forgot-password">{t('auth.forgot')}</Link>
+                  </div>
+                )}
+                {siteKey && <Turnstile siteKey={siteKey} onToken={setCaptcha} resetKey={captchaReset} />}
+                <ErrorBanner error={error} />
+                <Button type="submit" variant="primary" loading={busy} disabled={!!siteKey && !captcha} className="w-full justify-center">
+                  {t('auth.continue')}
+                </Button>
+              </form>
+            )}
+          </>
+        )}
+        {!isLoading && !registrationClosed && (showGoogle || showEmailForm) && <LegalNotice isLogin={isLogin} />}
       </div>
-    </div>
+    </AuthCard>
   )
 }
 
@@ -253,14 +239,10 @@ export function AuthCallback() {
 
   if (challenge && !token) {
     return (
-      <div className="space-y-6">
-        <div className="flex justify-center"><Logo compact /></div>
-        <LayerCard>
-          <LayerCard.Primary>
-            <MfaStep challenge={challenge} onSession={setToken} />
-          </LayerCard.Primary>
-        </LayerCard>
-      </div>
+      <AuthCard>
+        <div className="flex justify-center"><AuthLogo /></div>
+        <MfaStep challenge={challenge} onSession={setToken} />
+      </AuthCard>
     )
   }
   if (!token) return <Navigate to="/login?error=google_failed" replace />

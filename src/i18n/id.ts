@@ -37,6 +37,8 @@ export const id = {
   'auth.emailPlaceholder': 'kamu@contoh.com',
   'auth.password': 'Password',
   'auth.passwordHint': 'Minimal 8 karakter',
+  'auth.continue': 'Lanjutkan',
+  'auth.securedBy': 'Diamankan oleh {name}',
   'auth.login': 'Masuk',
   'auth.register': 'Daftar',
   'auth.noAccount': 'Belum punya akun?',
