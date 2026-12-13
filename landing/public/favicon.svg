@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" fill="none">
+  <title>routerKu</title>
+  <style>
+    .s { stroke: #6B2BD9; }
+    .f { fill: #6B2BD9; }
+    @media (prefers-color-scheme: dark) { .s { stroke: #9B6DF2; } .f { fill: #9B6DF2; } }
+  </style>
+  <rect class="s" x="92" y="85" width="840" height="846" rx="135" stroke-width="74"/>
+  <g class="s" stroke-width="50" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M512 282V757"/>
+    <path d="M277 282V350C277 410 300 440 340 460L420 500C480 532 512 580 512 650"/>
+    <path d="M747 282V350C747 410 724 440 684 460L604 500C544 532 512 580 512 650"/>
+  </g>
+  <g class="f">
+    <circle cx="277" cy="282" r="63"/>
+    <circle cx="512" cy="282" r="63"/>
+    <circle cx="747" cy="282" r="63"/>
+    <circle cx="512" cy="757" r="63"/>
+  </g>
+</svg>

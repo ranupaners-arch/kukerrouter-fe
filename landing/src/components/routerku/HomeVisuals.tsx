@@ -1,8 +1,10 @@
-import { useEffect, useLayoutEffect, useRef, useState, type ReactElement } from "react";
+import { useEffect, useId, useLayoutEffect, useRef, useState, type KeyboardEvent, type ReactElement } from "react";
 
 // Kelas tombol primer dari src/components/clerk/ui/Button8.tsx
 const BUTTON_CLASS =
   "group relative isolate inline-flex items-center justify-center overflow-hidden text-left font-medium transition duration-300 ease-[cubic-bezier(0.4,0.36,0,1)] before:duration-300 before:ease-[cubic-bezier(0.4,0.36,0,1)] before:transition-opacity rounded-md shadow-[0_1px_--theme(--color-white/0.07)_inset,0_1px_3px_--theme(--color-gray-900/0.2)] before:pointer-events-none before:absolute before:inset-0 before:-z-10 before:rounded-md before:bg-linear-to-b before:from-white/20 before:opacity-50 hover:before:opacity-100 after:pointer-events-none after:absolute after:inset-0 after:-z-10 after:rounded-md after:bg-linear-to-b after:from-white/10 after:from-46% after:to-54% after:mix-blend-overlay text-sm h-[1.875rem] px-3 ring-[0.5px] bg-gray-700 text-white ring-gray-700";
+
+/* ---------- Contoh kode dengan tab bahasa ---------- */
 
 type Tok = { t: string; c?: string };
 
@@ -10,61 +12,110 @@ const CMD = "text-purple-300";
 const FLAG = "text-sky-300";
 const KEY = "text-sky-200";
 const STR = "text-emerald-400";
+const ENV = "text-amber-300";
 
-const CODE_LINES: Tok[][] = [
-  [
-    { t: "curl", c: CMD },
-    { t: " " },
-    { t: "https://api.kukerjain.dev/v1/chat/completions", c: STR },
-    { t: " \\" },
-  ],
-  [
-    { t: "  " },
-    { t: "-H", c: FLAG },
-    { t: " " },
-    { t: '"Authorization: Bearer sk-..."', c: STR },
-    { t: " \\" },
-  ],
-  [
-    { t: "  " },
-    { t: "-H", c: FLAG },
-    { t: " " },
-    { t: '"Content-Type: application/json"', c: STR },
-    { t: " \\" },
-  ],
-  [{ t: "  " }, { t: "-d", c: FLAG }, { t: " " }, { t: "'{", c: STR }],
-  [
-    { t: "    " },
-    { t: '"model"', c: KEY },
-    { t: ": " },
-    { t: '"claude-sonnet-5-5"', c: STR },
-    { t: "," },
-  ],
-  [
-    { t: "    " },
-    { t: '"messages"', c: KEY },
-    { t: ": [{" },
-    { t: '"role"', c: KEY },
-    { t: ": " },
-    { t: '"user"', c: STR },
-    { t: ", " },
-    { t: '"content"', c: KEY },
-    { t: ": " },
-    { t: '"Halo, routerKu!"', c: STR },
-    { t: "}]" },
-  ],
-  [{ t: "  }'", c: STR }],
+const BASE_URL = "https://api.kukerjain.dev/v1";
+const MODEL = "claude-sonnet-5-5";
+
+type LangId = "curl" | "python" | "ts";
+
+const CODE: Record<LangId, string> = {
+  curl: [
+    "curl " + BASE_URL + "/chat/completions \\",
+    '  -H "Authorization: Bearer $ROUTERKU_API_KEY" \\',
+    '  -H "Content-Type: application/json" \\',
+    "  -d '{",
+    '    "model": "' + MODEL + '",',
+    '    "messages": [{"role": "user", "content": "Halo!"}]',
+    "  }'",
+  ].join("\n"),
+  python: [
+    "import os",
+    "from openai import OpenAI",
+    "",
+    "client = OpenAI(",
+    '    base_url="' + BASE_URL + '",',
+    '    api_key=os.environ["ROUTERKU_API_KEY"],',
+    ")",
+    "",
+    "resp = client.chat.completions.create(",
+    '    model="' + MODEL + '",',
+    '    messages=[{"role": "user", "content": "Halo!"}],',
+    ")",
+    "print(resp.choices[0].message.content)",
+  ].join("\n"),
+  ts: [
+    'import OpenAI from "openai";',
+    "",
+    "const client = new OpenAI({",
+    '  baseURL: "' + BASE_URL + '",',
+    "  apiKey: process.env.ROUTERKU_API_KEY,",
+    "});",
+    "",
+    "const resp = await client.chat.completions.create({",
+    '  model: "' + MODEL + '",',
+    '  messages: [{ role: "user", content: "Halo!" }],',
+    "});",
+    "console.log(resp.choices[0].message.content);",
+  ].join("\n"),
+};
+
+const TABS: { id: LangId; label: string; sdk: string }[] = [
+  { id: "curl", label: "cURL", sdk: "tanpa SDK" },
+  { id: "python", label: "Python", sdk: "openai SDK" },
+  { id: "ts", label: "TypeScript", sdk: "openai SDK" },
 ];
 
-const CODE_TEXT = CODE_LINES.map((line) => line.map((tok) => tok.t).join("")).join("\n");
+// Pewarna sintaks kecil: cukup untuk tiga contoh ini, bukan highlighter umum.
+const TOKEN_RE = new RegExp(
+  [
+    "(\\$ROUTERKU_API_KEY|process\\.env\\.ROUTERKU_API_KEY|os\\.environ\\[\"ROUTERKU_API_KEY\"\\])", // 1 env
+    "(\"(?:[^\"\\\\]|\\\\.)*\"(?=:))", // 2 kunci JSON
+    "(\"(?:[^\"\\\\]|\\\\.)*\"|'(?:[^'\\\\]|\\\\.)*')", // 3 string
+    "(\\b(?:import|from|const|await|new|print|console)\\b|^curl\\b)", // 4 kata kunci
+    "(\\b(?:baseURL|apiKey|model|messages|role|content|base_url|api_key)\\b(?=[:=]))", // 5 properti
+    "((?<=\\s)-[Hd](?=\\s))", // 6 flag curl
+  ].join("|"),
+  "gm",
+);
 
-const CODE_TOTAL = CODE_TEXT.length;
+function highlight(code: string): Tok[][] {
+  const lines: Tok[][] = [[]];
+  const push = (text: string, c?: string) => {
+    const parts = text.split("\n");
+    parts.forEach((part, i) => {
+      if (i > 0) lines.push([]);
+      if (part) lines[lines.length - 1].push({ t: part, c });
+    });
+  };
+  let last = 0;
+  for (const m of code.matchAll(TOKEN_RE)) {
+    const i = m.index ?? 0;
+    if (i > last) push(code.slice(last, i));
+    const cls = m[1] ? ENV : m[2] ? KEY : m[3] ? STR : m[4] ? CMD : m[5] ? KEY : FLAG;
+    push(m[0], cls);
+    last = i + m[0].length;
+  }
+  if (last < code.length) push(code.slice(last));
+  return lines;
+}
+
+const LINES: Record<LangId, Tok[][]> = {
+  curl: highlight(CODE.curl),
+  python: highlight(CODE.python),
+  ts: highlight(CODE.ts),
+};
+
+// Tinggi blok mengikuti contoh terpanjang supaya halaman tidak melompat saat ganti tab.
+const MAX_LINES = Math.max(...Object.values(CODE).map((c) => c.split("\n").length));
+const CURL_TOTAL = CODE.curl.length;
 const TYPE_MS = 2600;
 
-// Kode mengetik sendiri saat terlihat. SSR dan reduced-motion menampilkan kode penuh.
+// Kode cURL mengetik sendiri saat pertama terlihat. SSR dan reduced-motion menampilkan kode penuh.
+// Setelah pengunjung pindah tab, kode langsung tampil penuh.
 function useTyping() {
   const ref = useRef<HTMLPreElement>(null);
-  const [shown, setShown] = useState(CODE_TOTAL);
+  const [shown, setShown] = useState(CURL_TOTAL);
 
   useLayoutEffect(() => {
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -79,7 +130,7 @@ function useTyping() {
         const t0 = performance.now();
         const tick = (now: number) => {
           const k = Math.min(1, (now - t0) / TYPE_MS);
-          setShown(Math.round(CODE_TOTAL * k));
+          setShown(Math.round(CURL_TOTAL * k));
           if (k < 1) raf = requestAnimationFrame(tick);
         };
         raf = requestAnimationFrame(tick);
@@ -93,12 +144,28 @@ function useTyping() {
     };
   }, []);
 
-  return { ref, shown };
+  return { ref, shown, finish: () => setShown(CURL_TOTAL) };
+}
+
+function CopyIcon({ done }: { done: boolean }) {
+  return done ? (
+    <svg viewBox="0 0 16 16" className="size-3.5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M3 8.5 6.5 12 13 4.5" />
+    </svg>
+  ) : (
+    <svg viewBox="0 0 16 16" className="size-3.5" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <rect x="5.5" y="5.5" width="8" height="8" rx="1.8" />
+      <path d="M10.5 5.5V4A1.5 1.5 0 0 0 9 2.5H4A1.5 1.5 0 0 0 2.5 4v5A1.5 1.5 0 0 0 4 10.5h1.5" />
+    </svg>
+  );
 }
 
 export function HeroCode() {
+  const [lang, setLang] = useState<LangId>("curl");
   const [copied, setCopied] = useState(false);
-  const { ref, shown } = useTyping();
+  const { ref, shown, finish } = useTyping();
+  const uid = useId();
+  const tabRefs = useRef<Record<LangId, HTMLButtonElement | null>>({ curl: null, python: null, ts: null });
 
   useEffect(() => {
     if (!copied) return;
@@ -106,22 +173,45 @@ export function HeroCode() {
     return () => window.clearTimeout(id);
   }, [copied]);
 
+  function pick(id: LangId, focus = false) {
+    finish();
+    setLang(id);
+    setCopied(false);
+    if (focus) tabRefs.current[id]?.focus();
+  }
+
+  // Pola tab WAI-ARIA: panah kiri/kanan berpindah dan memilih, Home/End ke ujung.
+  function onTabKey(e: KeyboardEvent<HTMLDivElement>) {
+    const i = TABS.findIndex((t) => t.id === lang);
+    let next = -1;
+    if (e.key === "ArrowRight") next = (i + 1) % TABS.length;
+    else if (e.key === "ArrowLeft") next = (i - 1 + TABS.length) % TABS.length;
+    else if (e.key === "Home") next = 0;
+    else if (e.key === "End") next = TABS.length - 1;
+    if (next < 0) return;
+    e.preventDefault();
+    pick(TABS[next].id, true);
+  }
+
   async function salin() {
     try {
-      await navigator.clipboard.writeText(CODE_TEXT);
+      await navigator.clipboard.writeText(CODE[lang]);
       setCopied(true);
     } catch {
       // Clipboard ditolak browser; tidak ada yang perlu diubah di UI.
     }
   }
 
+  const active = TABS.find((t) => t.id === lang)!;
+  const typing = lang === "curl" && shown < CURL_TOTAL;
+
   // Karakter yang belum diketik tetap memakan ruang (transparan), jadi tinggi blok tidak melompat.
   let offset = 0;
-  const lines = CODE_LINES.map((line, i) => {
+  const lines = LINES[lang].map((line, i) => {
     const row = line.map((tok, j) => {
       const start = offset;
       offset += tok.t.length;
-      const visible = Math.max(0, Math.min(tok.t.length, shown - start));
+      const visible = typing ? Math.max(0, Math.min(tok.t.length, shown - start)) : tok.t.length;
       return (
         <span key={j} className={tok.c}>
           {tok.t.slice(0, visible)}
@@ -131,7 +221,7 @@ export function HeroCode() {
     });
     offset += 1; // newline
     return (
-      <div key={i} className="whitespace-pre">
+      <div key={i} className="min-h-[1lh] whitespace-pre">
         {row}
       </div>
     );
@@ -140,23 +230,71 @@ export function HeroCode() {
   return (
     <div className="m-1 rounded-3xl bg-gray-950/4 p-1">
       <div className="overflow-hidden rounded-2xl bg-gray-950 shadow-xl ring-1 ring-white/10">
-        <div className="flex items-center gap-1.5 border-b border-white/5 px-4 py-3">
-          <span className="size-2.5 rounded-full bg-gray-700" />
-          <span className="size-2.5 rounded-full bg-gray-700" />
-          <span className="size-2.5 rounded-full bg-gray-700" />
-          <span className="ml-2 font-mono text-xs text-gray-500">terminal</span>
-          <button
-            type="button"
-            aria-label="Salin"
-            onClick={salin}
-            className={BUTTON_CLASS + " ml-auto"}
-          >
+        <div className="flex items-center gap-3 border-b border-white/5 px-4 py-2.5">
+          <div className="hidden gap-1.5 sm:flex" aria-hidden="true">
+            <span className="size-2.5 rounded-full bg-gray-700" />
+            <span className="size-2.5 rounded-full bg-gray-700" />
+            <span className="size-2.5 rounded-full bg-gray-700" />
+          </div>
+          <p className="min-w-0 flex-1 truncate font-mono text-xs text-gray-400">
+            <span className="text-purple-300">POST</span> /v1/chat/completions
+          </p>
+          <button type="button" onClick={salin} aria-label={"Salin kode " + active.label} className={BUTTON_CLASS + " gap-1.5"}>
+            <CopyIcon done={copied} />
             {copied ? "Tersalin" : "Salin"}
           </button>
+          <span className="sr-only" role="status">
+            {copied ? "Kode " + active.label + " tersalin ke clipboard" : ""}
+          </span>
         </div>
-        <pre ref={ref} className="overflow-x-auto p-4 font-mono text-[13px]/6 text-gray-300 sm:text-sm/7">
-          <code>{lines}</code>
-        </pre>
+
+        <div className="flex items-center justify-between gap-3 border-b border-white/5 px-2 sm:px-3">
+          <div role="tablist" aria-label="Bahasa contoh kode" onKeyDown={onTabKey} className="-mb-px flex">
+            {TABS.map((t) => {
+              const on = t.id === lang;
+              return (
+                <button
+                  key={t.id}
+                  ref={(el) => {
+                    tabRefs.current[t.id] = el;
+                  }}
+                  type="button"
+                  role="tab"
+                  id={uid + "-tab-" + t.id}
+                  aria-selected={on}
+                  aria-controls={uid + "-panel"}
+                  tabIndex={on ? 0 : -1}
+                  onClick={() => pick(t.id)}
+                  className={
+                    "border-b-2 px-3 py-2.5 font-mono text-xs transition-colors focus-visible:rounded-sm focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-purple-400 " +
+                    (on ? "border-purple-400 text-white" : "border-transparent text-gray-400 hover:text-gray-200")
+                  }
+                >
+                  {t.label}
+                </button>
+              );
+            })}
+          </div>
+          <span className="hidden pr-1 font-mono text-xs text-gray-500 sm:block">{active.sdk}</span>
+        </div>
+
+        <div role="tabpanel" id={uid + "-panel"} aria-labelledby={uid + "-tab-" + lang} tabIndex={0} className="focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-purple-400">
+          <pre
+            ref={ref}
+            className="overflow-x-auto p-4 font-mono text-[13px]/6 text-gray-300 sm:text-sm/7"
+            style={{ minHeight: "calc(" + MAX_LINES + "lh + 2rem)" }}
+          >
+            <code>{lines}</code>
+          </pre>
+        </div>
+
+        <div className="flex items-center gap-3 border-t border-white/5 px-4 py-2.5 font-mono text-xs text-gray-400">
+          <span className="rounded border border-white/10 px-1.5 py-0.5 text-gray-300">contoh</span>
+          <span className="min-w-0 truncate">
+            model <span className="text-gray-200">{MODEL}</span>
+          </span>
+          <span className="ml-auto hidden truncate sm:block">kompatibel OpenAI</span>
+        </div>
       </div>
     </div>
   );

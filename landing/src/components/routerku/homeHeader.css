@@ -1,0 +1,358 @@
+/* Header routerKu: bar penuh yang menempel di tepi atas, sticky. Awalan rk-hd- supaya tidak bentrok dengan CSS clone. */
+
+.rk-hd {
+  --hd-h: 3.5rem;
+  --hd-fg: #131316;
+  --hd-fg-2: #5e5f6e;
+  --hd-line: rgba(19, 19, 22, 0.1);
+  --hd-line-strong: rgba(19, 19, 22, 0.16);
+  --hd-hover: rgba(19, 19, 22, 0.05);
+  --hd-glass: rgba(247, 247, 248, 0.9);
+  --hd-solid: #f7f7f8;
+  --hd-accent: #6b2bd9;
+  --hd-ring: #6b2bd9;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  width: 100%;
+  margin-top: var(--header-mt, 0px);
+  color: var(--hd-fg);
+  border-bottom: 1px solid transparent;
+  background-color: transparent;
+  -webkit-backdrop-filter: blur(0px);
+  backdrop-filter: blur(0px);
+  transition: background-color 0.2s ease, border-color 0.2s ease, -webkit-backdrop-filter 0.2s ease, backdrop-filter 0.2s ease;
+}
+.rk-hd--dark {
+  --hd-fg: #f7f7f8;
+  --hd-fg-2: #a3a3b0;
+  --hd-line: rgba(255, 255, 255, 0.1);
+  --hd-line-strong: rgba(255, 255, 255, 0.16);
+  --hd-hover: rgba(255, 255, 255, 0.07);
+  --hd-glass: rgba(19, 19, 22, 0.78);
+  --hd-solid: #131316;
+  /* #6B2BD9 hanya 2,6:1 di atas #131316; versi terang ini 5,2:1 */
+  --hd-accent: #9b6df2;
+  --hd-ring: #b79bf7;
+}
+.rk-hd[data-stuck],
+.rk-hd[data-open] {
+  background-color: var(--hd-glass);
+  border-bottom-color: var(--hd-line);
+  -webkit-backdrop-filter: blur(14px) saturate(1.5);
+  backdrop-filter: blur(14px) saturate(1.5);
+}
+.rk-hd[data-open] {
+  background-color: var(--hd-solid);
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .rk-hd[data-stuck] {
+    background-color: var(--hd-solid);
+  }
+}
+
+/* lebar isi sama dengan section halaman supaya logo sejajar dengan konten */
+.rk-hd-bar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  height: var(--hd-h);
+  width: 100%;
+  margin-inline: auto;
+  padding-inline: 1.5rem;
+}
+@media (min-width: 640px) { .rk-hd-bar { max-width: 40rem; } }
+@media (min-width: 768px) { .rk-hd-bar { max-width: 48rem; padding-inline: 2rem; } }
+@media (min-width: 1024px) { .rk-hd-bar { max-width: 64rem; } }
+@media (min-width: 1280px) { .rk-hd-bar { max-width: 79rem; } }
+
+.rk-hd a,
+.rk-hd button {
+  -webkit-tap-highlight-color: transparent;
+}
+.rk-hd a:focus-visible,
+.rk-hd button:focus-visible {
+  outline: 2px solid var(--hd-ring);
+  outline-offset: 2px;
+}
+
+/* ---- merek ---- */
+.rk-hd-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  height: var(--hd-h);
+  flex: none;
+  color: var(--hd-fg);
+  text-decoration: none;
+  border-radius: 0.5rem;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+.rk-hd-mark {
+  width: 1.75rem;
+  height: 1.75rem;
+  flex: none;
+  color: var(--hd-accent);
+}
+.rk-hd-word {
+  font-size: 1.375rem;
+  line-height: 1;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+
+/* ---- nav tengah (md ke atas) ---- */
+.rk-hd-nav {
+  display: none;
+}
+@media (min-width: 768px) {
+  .rk-hd-nav {
+    display: block;
+    position: absolute;
+    top: 0;
+    left: 50%;
+    height: 100%;
+    transform: translateX(-50%);
+  }
+}
+.rk-hd-nav ul {
+  display: flex;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  gap: 0.125rem;
+}
+.rk-hd-nav li {
+  display: flex;
+}
+.rk-hd-nav a {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 100%;
+  padding-inline: 0.75rem;
+  font-size: 0.875rem;
+  line-height: 1;
+  font-weight: 500;
+  color: var(--hd-fg-2);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color 0.15s ease;
+}
+.rk-hd-nav a > span {
+  position: relative;
+}
+.rk-hd-nav a::before {
+  content: "";
+  position: absolute;
+  inset: 0.8125rem 0.125rem;
+  border-radius: 0.5rem;
+  background: var(--hd-hover);
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+.rk-hd-nav a:hover,
+.rk-hd-nav a:focus-visible,
+.rk-hd-nav a[aria-current="page"] {
+  color: var(--hd-fg);
+}
+.rk-hd-nav a:hover::before,
+.rk-hd-nav a:focus-visible::before {
+  opacity: 1;
+}
+.rk-hd-nav a:focus-visible {
+  outline-offset: -6px;
+  border-radius: 0.75rem;
+}
+/* halaman aktif: garis aksen duduk tepat di atas garis tipis bar */
+.rk-hd-nav a[aria-current="page"]::after {
+  content: "";
+  position: absolute;
+  left: 0.75rem;
+  right: 0.75rem;
+  bottom: -1px;
+  height: 2px;
+  border-radius: 2px 2px 0 0;
+  background: var(--hd-accent);
+}
+
+/* ---- aksi kanan ---- */
+.rk-hd-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.rk-hd-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  height: 2rem;
+  padding-inline: 0.75rem;
+  border-radius: 0.375rem;
+  font-size: 0.8125rem;
+  line-height: 1;
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease, color 0.15s ease;
+}
+.rk-hd-btn svg {
+  flex: none;
+  transition: transform 0.2s cubic-bezier(0.33, 1, 0.68, 1);
+}
+.rk-hd-btn:hover svg {
+  transform: translateX(2px);
+}
+.rk-hd-btn--line {
+  color: var(--hd-fg);
+  border: 1px solid var(--hd-line-strong);
+  background: transparent;
+}
+.rk-hd-btn--line:hover {
+  background: var(--hd-hover);
+}
+.rk-hd-btn--solid {
+  color: #fff;
+  background: linear-gradient(to bottom, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0) 60%), #42434d;
+  box-shadow: 0 0 0 0.5px #42434d, 0 1px 0 rgba(255, 255, 255, 0.1) inset, 0 1px 3px rgba(19, 19, 22, 0.2);
+}
+.rk-hd-btn--solid:hover {
+  background: linear-gradient(to bottom, rgba(255, 255, 255, 0.24), rgba(255, 255, 255, 0) 60%), #42434d;
+}
+.rk-hd--dark .rk-hd-btn--solid {
+  color: #131316;
+  background: linear-gradient(to bottom, #ffffff, #e9e9ee);
+  box-shadow: 0 0 0 0.5px rgba(255, 255, 255, 0.5), 0 1px 3px rgba(0, 0, 0, 0.3);
+}
+.rk-hd--dark .rk-hd-btn--solid:hover {
+  background: #ffffff;
+}
+.rk-hd-btn--lg {
+  height: 2.75rem;
+  font-size: 0.9375rem;
+  border-radius: 0.5rem;
+}
+/* layar sempit: Masuk pindah ke menu; di bawah 380px hanya Daftar + menu */
+.rk-hd-login {
+  display: none;
+}
+@media (min-width: 380px) {
+  .rk-hd-login { display: inline-flex; }
+}
+.rk-hd-actions .rk-hd-btn svg {
+  display: none;
+}
+@media (min-width: 768px) {
+  .rk-hd-actions .rk-hd-btn svg { display: block; }
+}
+
+/* ---- tombol menu (di bawah md) ---- */
+.rk-hd-burger {
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  width: 2.25rem;
+  height: 2.25rem;
+  padding: 0;
+  margin-left: 0.25rem;
+  color: var(--hd-fg);
+  background: transparent;
+  border: 1px solid var(--hd-line-strong);
+  border-radius: 0.5rem;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+.rk-hd-burger:hover {
+  background: var(--hd-hover);
+}
+.rk-hd-burger > span {
+  display: block;
+  width: 0.875rem;
+  height: 1.5px;
+  border-radius: 1px;
+  background: currentColor;
+  transition: transform 0.2s cubic-bezier(0.33, 1, 0.68, 1);
+}
+.rk-hd-burger[aria-expanded="true"] > span:first-child {
+  transform: translateY(2.75px) rotate(45deg);
+}
+.rk-hd-burger[aria-expanded="true"] > span:last-child {
+  transform: translateY(-2.75px) rotate(-45deg);
+}
+@media (min-width: 768px) {
+  .rk-hd-burger { display: none; }
+}
+
+/* ---- panel menu mobile ---- */
+.rk-hd-panel {
+  position: absolute;
+  inset-inline: 0;
+  top: 100%;
+  margin-top: 1px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--hd-solid);
+  border-top: 1px solid var(--hd-line);
+  padding: 0.5rem 1.5rem 2rem;
+  animation: rk-hd-in 0.18s cubic-bezier(0.33, 1, 0.68, 1);
+}
+@media (min-width: 768px) {
+  .rk-hd-panel { display: none; }
+}
+@keyframes rk-hd-in {
+  from { opacity: 0; transform: translateY(-6px); }
+  to { opacity: 1; transform: none; }
+}
+.rk-hd-plist {
+  margin: 0 0 1.5rem;
+  padding: 0;
+  list-style: none;
+}
+.rk-hd-plist li + li {
+  border-top: 1px solid var(--hd-line);
+}
+.rk-hd-plist a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 3.25rem;
+  font-size: 1.125rem;
+  font-weight: 500;
+  color: var(--hd-fg);
+  text-decoration: none;
+}
+.rk-hd-plist a svg {
+  color: var(--hd-fg-2);
+}
+.rk-hd-plist a[aria-current="page"] {
+  color: var(--hd-accent);
+}
+.rk-hd-plist a[aria-current="page"] svg {
+  color: currentColor;
+}
+.rk-hd-pcta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rk-hd,
+  .rk-hd-nav a,
+  .rk-hd-nav a::before,
+  .rk-hd-btn,
+  .rk-hd-btn svg,
+  .rk-hd-burger,
+  .rk-hd-burger > span {
+    transition: none;
+  }
+  .rk-hd-panel { animation: none; }
+}
