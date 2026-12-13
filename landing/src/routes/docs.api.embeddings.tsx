@@ -1,7 +1,6 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { DocsPageHeader } from '#/components/routerku/docs/DocsLayout'
 import { CodeBlock, CodeTabs } from '#/components/routerku/docs/CodeTabs'
-import Callout from '#/components/routerku/docs/Callout'
 import EndpointBadge from '#/components/routerku/docs/EndpointBadge'
 import { H2 } from '#/components/routerku/docs/HeadingAnchor'
 import ParamTable from '#/components/routerku/docs/ParamTable'
@@ -66,9 +65,6 @@ function Page() {
   "usage": { "prompt_tokens": 2, "total_tokens": 2 }
 }`}
       />
-      <Callout kind="untested">
-        <p>Isi halaman ini berasal dari dokumentasi dashboard dan belum diuji dengan key routerKu.</p>
-      </Callout>
     </>
   )
 }

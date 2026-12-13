@@ -1,7 +1,6 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { DocsPageHeader } from '#/components/routerku/docs/DocsLayout'
 import { CodeBlock } from '#/components/routerku/docs/CodeTabs'
-import Callout from '#/components/routerku/docs/Callout'
 import { H2 } from '#/components/routerku/docs/HeadingAnchor'
 import { DOCS_STATIC_DATA, docsHead } from '#/components/routerku/docs/docsMeta'
 import { getDocsFacts } from '#/components/routerku/docs/docsFacts'
@@ -18,19 +17,12 @@ export const Route = createFileRoute('/docs/integrations/codex-cli')({
   component: Page,
 })
 
-const Untested = () => (
-  <Callout kind="untested">
-    <p>Konfigurasi ini diambil dari dashboard dan belum diuji end-to-end dengan key routerKu.</p>
-  </Callout>
-)
-
 function Page() {
   const f = Route.useLoaderData()
   const model = f.examples.chat
   return (
     <>
       <DocsPageHeader title="Codex CLI" lead="Codex CLI terhubung ke routerKu lewat endpoint Responses." checked="13 Des 2026" />
-      <Untested />
       <H2 id="pasang">Pasang</H2>
       <CodeBlock title="Terminal" code="npm install -g @openai/codex" />
       <H2 id="konfigurasi">Konfigurasi</H2>
@@ -41,6 +33,7 @@ function Page() {
         title="~/.codex/config.toml"
         code={`model = "${model}"
 model_provider = "routerku"
+web_search = "disabled"
 
 [model_providers.routerku]
 name = "routerKu"
@@ -48,6 +41,9 @@ base_url = "${API_BASE}"
 env_key = "ROUTERKU_API_KEY"
 wire_api = "responses"`}
       />
+      <p>
+        Baris <code>web_search = "disabled"</code> wajib ada supaya Codex jalan dengan routerKu.
+      </p>
       <H2 id="jalankan">Jalankan</H2>
       <CodeBlock title="Terminal" code={`export ROUTERKU_API_KEY="isi-dengan-key-kamu"\ncodex`} />
     </>

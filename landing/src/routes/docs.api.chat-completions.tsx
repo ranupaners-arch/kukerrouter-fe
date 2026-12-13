@@ -1,7 +1,6 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { DocsPageHeader } from '#/components/routerku/docs/DocsLayout'
 import { CodeBlock, CodeTabs } from '#/components/routerku/docs/CodeTabs'
-import Callout from '#/components/routerku/docs/Callout'
 import EndpointBadge from '#/components/routerku/docs/EndpointBadge'
 import { H2 } from '#/components/routerku/docs/HeadingAnchor'
 import ParamTable from '#/components/routerku/docs/ParamTable'
@@ -48,10 +47,6 @@ function Page() {
           { name: 'reasoning_effort', type: 'string', children: <><code>low</code>, <code>medium</code>, atau <code>high</code> pada model reasoning ({f.reasoning} model saat ini).</> },
         ]}
       />
-      <Callout kind="untested">
-        <p>Daftar parameter ini diambil dari dokumentasi dashboard. Tool calling, gambar, JSON mode, dan reasoning belum diuji dengan key routerKu.</p>
-      </Callout>
-
       <H2 id="respons">Respons</H2>
       <p>Bentuk respons mengikuti OpenAI. Contoh di bawah dipersingkat dan belum diambil dari request nyata.</p>
       <CodeBlock

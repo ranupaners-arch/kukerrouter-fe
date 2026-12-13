@@ -63,10 +63,6 @@ function DocsIndex() {
         <code>{model}</code>, jadi tidak memotong saldo.
       </p>
       <CodeTabs tabs={chatSnippet(model)} />
-      <Callout kind="untested">
-        <p>Contoh ini belum dijalankan dengan key routerKu. Kalau hasilnya berbeda, hubungi support@kukerjain.dev.</p>
-      </Callout>
-
       <H2 id="endpoint">Endpoint yang didukung</H2>
       <div className="rk-dc-tablewrap">
         <table className="rk-dc-table">

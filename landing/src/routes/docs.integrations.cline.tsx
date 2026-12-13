@@ -1,6 +1,5 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { DocsPageHeader } from '#/components/routerku/docs/DocsLayout'
-import Callout from '#/components/routerku/docs/Callout'
 import KeyValueCopy from '#/components/routerku/docs/KeyValueCopy'
 import { H2 } from '#/components/routerku/docs/HeadingAnchor'
 import { DOCS_STATIC_DATA, docsHead } from '#/components/routerku/docs/docsMeta'
@@ -18,18 +17,11 @@ export const Route = createFileRoute('/docs/integrations/cline')({
   component: Page,
 })
 
-const Untested = () => (
-  <Callout kind="untested">
-    <p>Konfigurasi ini diambil dari dashboard dan belum diuji end-to-end dengan key routerKu.</p>
-  </Callout>
-)
-
 function Page() {
   const f = Route.useLoaderData()
   return (
     <>
       <DocsPageHeader title="Cline, Roo & Kilo" lead="Ketiga ekstensi agent VS Code ini memakai provider OpenAI Compatible." checked="13 Des 2026" />
-      <Untested />
       <H2 id="langkah">Langkah</H2>
       <ol>
         <li>

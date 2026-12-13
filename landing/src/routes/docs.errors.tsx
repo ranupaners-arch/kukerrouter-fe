@@ -1,7 +1,6 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { DocsPageHeader } from '#/components/routerku/docs/DocsLayout'
 import { CodeBlock } from '#/components/routerku/docs/CodeTabs'
-import Callout from '#/components/routerku/docs/Callout'
 import { H2 } from '#/components/routerku/docs/HeadingAnchor'
 import { DocsTable } from '#/components/routerku/docs/Prose'
 import { DOCS_STATIC_DATA, docsHead } from '#/components/routerku/docs/docsMeta'
@@ -44,10 +43,6 @@ function Page() {
 
       <H2 id="kode">Kode status</H2>
       <DocsTable head={['Kode', 'Arti', 'Yang dilakukan']} rows={ROWS.map(([c, a, b]) => [<code key={c}>{c}</code>, a, b])} />
-      <Callout kind="untested">
-        <p>Selain 401, kode di atas berasal dari dokumentasi dashboard dan belum diuji langsung di routerKu.</p>
-      </Callout>
-
       <H2 id="ulang">Mengulang request</H2>
       <p>
         Ulang hanya untuk 429 dan 5xx, dengan jeda yang makin panjang (mis. 1, 2, lalu 4 detik) dan batas jumlah percobaan. Kode 4xx lain tidak

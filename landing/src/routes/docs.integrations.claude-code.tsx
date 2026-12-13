@@ -30,10 +30,6 @@ function Page() {
         lead="Claude Code terhubung ke routerKu lewat endpoint Anthropic Messages."
         checked="13 Des 2026"
       />
-      <Callout kind="untested">
-        <p>Konfigurasi ini diambil dari dashboard dan belum diuji end-to-end dengan key routerKu.</p>
-      </Callout>
-
       <H2 id="pasang">Pasang Claude Code</H2>
       <CodeBlock title="Terminal" code="npm install -g @anthropic-ai/claude-code" />
 
