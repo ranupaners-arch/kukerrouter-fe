@@ -2,7 +2,7 @@
  * Tema halaman docs, katalog model, dan halaman informasi: terang, gelap, atau ikut sistem.
  * Pilihan disimpan di localStorage (routerku.theme). Tema yang berlaku ditulis ke <html data-rk-theme>,
  * dipasang lebih awal oleh THEME_BOOT_SCRIPT di <head> supaya tidak ada kedipan saat halaman dimuat.
- * Home dan /pricing punya desain sendiri dan tidak terpengaruh (CSS hanya berlaku di dalam .rk-dc).
+ * CSS tema berlaku di dalam .rk-dc (docs, model, informasi) dan .rk-theme (home, /pricing).
  */
 import { useEffect, useSyncExternalStore } from 'react'
 

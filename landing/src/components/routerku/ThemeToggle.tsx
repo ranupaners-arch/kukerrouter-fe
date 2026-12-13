@@ -67,21 +67,3 @@ export function ThemeMenu() {
     </div>
   )
 }
-
-/** Pilihan tema di menu mobile: tiga tombol berdampingan. */
-export function ThemeSegment() {
-  const pref = useThemePref()
-  return (
-    <div className="rk-th-seg" role="radiogroup" aria-label="Tema">
-      {THEME_OPTIONS.map((o) => {
-        const I = ICON[o.id]
-        return (
-          <button key={o.id} type="button" role="radio" aria-checked={pref === o.id} onClick={() => setThemePref(o.id)}>
-            <I size={16} aria-hidden="true" />
-            {o.label}
-          </button>
-        )
-      })}
-    </div>
-  )
-}

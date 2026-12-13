@@ -182,11 +182,11 @@
 .rk-hd-actions .kj-btn {
   white-space: nowrap;
 }
-/* layar sempit: Masuk pindah ke menu; di bawah 380px hanya Daftar + menu */
+/* layar sempit: Masuk pindah ke menu; di bawah 440px hanya tema + Daftar + menu */
 .rk-hd-actions .rk-hd-login {
   display: none;
 }
-@media (min-width: 380px) {
+@media (min-width: 440px) {
   .rk-hd-actions .rk-hd-login { display: inline-flex; }
 }
 .rk-hd-actions .kj-btn svg {
@@ -318,8 +318,7 @@
 .rk-th-btn:hover,
 .rk-th-btn[aria-expanded='true'] { background: var(--hd-hover); }
 .rk-th-btn:focus-visible,
-.rk-th-menu button:focus-visible,
-.rk-th-seg button:focus-visible { outline: 2px solid var(--hd-ring); outline-offset: 2px; }
+.rk-th-menu button:focus-visible { outline: 2px solid var(--hd-ring); outline-offset: 2px; }
 .rk-th-menu {
   position: absolute;
   right: 0;
@@ -352,32 +351,3 @@
 }
 .rk-th-menu button:hover { background: var(--hd-hover); color: var(--hd-fg); }
 .rk-th-menu button[aria-checked='true'] { color: var(--hd-accent); }
-.rk-hd-actions .rk-th { display: none; }
-@media (min-width: 768px) {
-  .rk-hd-actions .rk-th { display: block; }
-}
-.rk-th-seg {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 0.25rem;
-  margin: 0 0 1.5rem;
-  padding: 0.25rem;
-  border: 1px solid var(--hd-line);
-  border-radius: 999px;
-}
-.rk-th-seg button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.375rem;
-  min-height: 2.5rem;
-  color: var(--hd-fg-2);
-  background: transparent;
-  border: 0;
-  border-radius: 999px;
-  font: inherit;
-  font-size: 0.875rem;
-  font-weight: 500;
-  cursor: pointer;
-}
-.rk-th-seg button[aria-checked='true'] { background: var(--hd-hover); color: var(--hd-fg); }

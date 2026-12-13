@@ -52,7 +52,7 @@ function PricingPage() {
   return (
     <ClerkShell slug="routerku-pricing">
       <div hidden></div>
-      <div className="isolate flex flex-auto flex-col bg-(--root-bg)">
+      <div className="isolate flex flex-auto flex-col bg-(--root-bg) rk-theme">
         <Card77 />
         <HomeHeader theme="dark" />
         <main id="main" className="[--header-height:42px] [--header-offset:8px]">

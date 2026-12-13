@@ -1,6 +1,5 @@
 import type { CSSProperties } from 'react'
 import { DASHBOARD_URL } from './authStatus'
-import { ThemeSegment } from './ThemeToggle'
 
 export const REGISTER_URL = 'https://api.kukerjain.dev/register'
 export const LOGIN_URL = 'https://api.kukerjain.dev/login'
@@ -18,13 +17,11 @@ export default function HomeMobileNav({
   onNavigate,
   currentPath,
   signedIn = false,
-  themeToggle = false,
   style,
 }: {
   onNavigate?: () => void
   currentPath?: string
   signedIn?: boolean
-  themeToggle?: boolean
   style?: CSSProperties
 }) {
   return (
@@ -42,7 +39,6 @@ export default function HomeMobileNav({
             </li>
           ))}
         </ul>
-        {themeToggle ? <ThemeSegment /> : null}
         <div className="rk-hd-pcta">
           {signedIn ? (
             <a href={DASHBOARD_URL} className="kj-btn kj-btn--lg kj-btn--primary">
