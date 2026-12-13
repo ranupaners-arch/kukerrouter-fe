@@ -10,7 +10,10 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as CaraKerjaRouteImport } from './routes/cara-kerja'
 import { Route as DocsRouteImport } from './routes/docs'
+import { Route as FaqRouteImport } from './routes/faq'
+import { Route as KontakRouteImport } from './routes/kontak'
 import { Route as PricingRouteImport } from './routes/pricing'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as DocsIndexRouteImport } from './routes/docs.index'
@@ -37,9 +40,24 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CaraKerjaRoute = CaraKerjaRouteImport.update({
+  id: '/cara-kerja',
+  path: '/cara-kerja',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const DocsRoute = DocsRouteImport.update({
   id: '/docs',
   path: '/docs',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FaqRoute = FaqRouteImport.update({
+  id: '/faq',
+  path: '/faq',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const KontakRoute = KontakRouteImport.update({
+  id: '/kontak',
+  path: '/kontak',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PricingRoute = PricingRouteImport.update({
@@ -147,7 +165,10 @@ const DocsIntegrationsOpenaiSdkRoute =
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/cara-kerja': typeof CaraKerjaRoute
   '/docs': typeof DocsRouteWithChildren
+  '/faq': typeof FaqRoute
+  '/kontak': typeof KontakRoute
   '/pricing': typeof PricingRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/docs/api-keys': typeof DocsApiKeysRoute
@@ -171,6 +192,9 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/cara-kerja': typeof CaraKerjaRoute
+  '/faq': typeof FaqRoute
+  '/kontak': typeof KontakRoute
   '/pricing': typeof PricingRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/docs/api-keys': typeof DocsApiKeysRoute
@@ -195,7 +219,10 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/cara-kerja': typeof CaraKerjaRoute
   '/docs': typeof DocsRouteWithChildren
+  '/faq': typeof FaqRoute
+  '/kontak': typeof KontakRoute
   '/pricing': typeof PricingRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/docs/api-keys': typeof DocsApiKeysRoute
@@ -221,7 +248,10 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/cara-kerja'
     | '/docs'
+    | '/faq'
+    | '/kontak'
     | '/pricing'
     | '/sitemap.xml'
     | '/docs/api-keys'
@@ -245,6 +275,9 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/cara-kerja'
+    | '/faq'
+    | '/kontak'
     | '/pricing'
     | '/sitemap.xml'
     | '/docs/api-keys'
@@ -268,7 +301,10 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/'
+    | '/cara-kerja'
     | '/docs'
+    | '/faq'
+    | '/kontak'
     | '/pricing'
     | '/sitemap.xml'
     | '/docs/api-keys'
@@ -293,7 +329,10 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  CaraKerjaRoute: typeof CaraKerjaRoute
   DocsRoute: typeof DocsRouteWithChildren
+  FaqRoute: typeof FaqRoute
+  KontakRoute: typeof KontakRoute
   PricingRoute: typeof PricingRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   ModelsSplatRoute: typeof ModelsSplatRoute
@@ -309,11 +348,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/cara-kerja': {
+      id: '/cara-kerja'
+      path: '/cara-kerja'
+      fullPath: '/cara-kerja'
+      preLoaderRoute: typeof CaraKerjaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/docs': {
       id: '/docs'
       path: '/docs'
       fullPath: '/docs'
       preLoaderRoute: typeof DocsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/faq': {
+      id: '/faq'
+      path: '/faq'
+      fullPath: '/faq'
+      preLoaderRoute: typeof FaqRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/kontak': {
+      id: '/kontak'
+      path: '/kontak'
+      fullPath: '/kontak'
+      preLoaderRoute: typeof KontakRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/pricing': {
@@ -501,7 +561,10 @@ const DocsRouteWithChildren = DocsRoute._addFileChildren(DocsRouteChildren)
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  CaraKerjaRoute: CaraKerjaRoute,
   DocsRoute: DocsRouteWithChildren,
+  FaqRoute: FaqRoute,
+  KontakRoute: KontakRoute,
   PricingRoute: PricingRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   ModelsSplatRoute: ModelsSplatRoute,

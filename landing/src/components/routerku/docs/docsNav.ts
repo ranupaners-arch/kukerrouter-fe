@@ -119,7 +119,7 @@ export function prevNext(pathname: string): { prev: NavItem | null; next: NavIte
 }
 
 /** Rute statis non-docs yang masuk sitemap. */
-export const STATIC_SITEMAP_PATHS = ['/', '/pricing', '/models']
+export const STATIC_SITEMAP_PATHS = ['/', '/pricing', '/models', '/cara-kerja', '/faq', '/kontak']
 
 /** Tujuan tautan "daftar model" dari halaman docs. */
 export const CATALOG_HREF = '/models'
