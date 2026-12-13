@@ -1,4 +1,0 @@
-// Pola berulang dari clerk.com (dipakai 4x)
-export default function Block195() {
-  return (<div className={"flex items-center gap-1 md:gap-2"}><div className={"flex size-4 items-center justify-center md:size-5"}><svg viewBox={"0 0 16 16"} fill={"none"} xmlns={"http://www.w3.org/2000/svg"} className={"size-[0.8125rem] text-gray-500 md:size-4"}><path d={"M6.33349 7.26628L7.33349 8.26628L9.66682 5.93294M3.83349 1.59961H12.1668C12.9032 1.59961 13.5002 2.19656 13.5002 2.93294V10.1414C13.5002 10.6293 13.2336 11.0783 12.8053 11.3119L8.63862 13.5847C8.24069 13.8017 7.75969 13.8017 7.36169 13.5847L3.19502 11.3119C2.76667 11.0783 2.50015 10.6293 2.50015 10.1414V2.93294C2.50015 2.19656 3.09711 1.59961 3.83349 1.59961Z"} stroke={"currentColor"} strokeLinecap={"round"} strokeLinejoin={"round"}></path></svg></div><span className={"label-4 md:label-3 leading-[1.125rem] text-gray-600 md:leading-5"}>Fraud Protection</span></div>)
-}

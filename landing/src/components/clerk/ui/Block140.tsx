@@ -1,5 +1,0 @@
-// @ts-nocheck
-// Pola berulang dari clerk.com (dipakai 6x)
-export default function Block140() {
-  return (<div className={"p-4"}><div className={"space-y-2"}><div className={"mosaic-heading-2 mb-0"}>Pro</div><div className={"flex items-center gap-1.5"}><number-flow-react className={"mosaic-heading-1 inline-block font-semibold tabular-nums"}><span style={{"fontKerning":"none","display":"inline-block","lineHeight":"var(--number-flow-char-height, 1em) !important","padding":"var(--number-flow-mask-height, 0.25em) 0"}}>$20</span></number-flow-react><span className={"mosaic-caption text-gray-500"}>/ month</span></div><div className={"flex items-center gap-2"} style={{"opacity":"1","filter":"blur(0px)","transform":"none"}}><div className={"h-4 w-6 rounded-full p-[2px] shadow-[inset_0_0_0_1px_rgba(0_0_0/0.06)] transition-colors duration-200 bg-black/11"}><div className={"size-3 rounded-full bg-white shadow-[0_2px_2px_-1px_rgba(0,0,0,0.06),0_0_0_1px_rgba(0,0,0,0.06),0_4px_4px_-2px_rgba(0,0,0,0.06)] transition-transform duration-200"}></div></div><span className={"mosaic-caption text-gray-500"}>Billed annually</span></div></div></div>)
-}

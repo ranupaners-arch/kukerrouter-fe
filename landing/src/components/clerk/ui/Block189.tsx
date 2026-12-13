@@ -1,4 +1,0 @@
-// Pola berulang dari clerk.com (dipakai 3x)
-export default function Block189() {
-  return (<li className={"flex gap-2"}><svg viewBox={"0 0 16 16"} fill={"none"} aria-hidden={"true"} className={"[:where(&)]:size-4 mt-0.5 size-4 flex-none"}><rect width={"16"} height={"16"} rx={"8"} className={"fill-(--icon-color,var(--color-gray-400))"} fillOpacity={"0.1"}></rect><path className={"fill-(--icon-color,var(--color-gray-400))"} d={"M10.5213 5.32095C10.7122 5.10277 11.0442 5.08053 11.2624 5.27139C11.4806 5.4623 11.5028 5.79431 11.312 6.01252L7.22864 10.6792C7.133 10.7885 6.99611 10.8532 6.85095 10.8581C6.70573 10.8629 6.56462 10.8076 6.46187 10.7048L4.71187 8.95482C4.50685 8.7498 4.50685 8.41701 4.71187 8.21198C4.9169 8.00696 5.24969 8.00696 5.45471 8.21198L6.80766 9.56493L10.5213 5.32095Z"}></path></svg><div className={"space-y-[var(--subtext-gap,--spacing(1))]"}><div className={"body-3 text-pretty text-(--text-color)"}>Custom permissions</div></div></li>)
-}

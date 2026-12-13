@@ -1,5 +1,0 @@
-// @ts-nocheck
-// Pola berulang dari clerk.com (dipakai 8x)
-export default function Badge19() {
-  return (<span className={"absolute inset-0 rounded-full"} style={{"background":"linear-gradient(to bottom, #fff, #ededed)","boxShadow":"0 0.5px 0 0 rgba(255 255 255 / 0.7) inset, 0 0 0 0.5px rgba(0 0 0 / 0.18), 0 1px 1.5px -0.5px rgba(0 0 0 / 0.55), 0 4px 16px -4px rgba(0 0 0 / 0.6)","transform":"none"}}><svg viewBox={"0 0 32 32"} fill={"none"} className={"absolute inset-0 m-auto size-[0.6cap]"}><path d={"M30.865 3.448L24.282 0.281001C23.516 -0.0889988 22.605 0.0670012 22.006 0.666001L9.39698 12.171L3.90198 8.004C3.39198 7.613 2.67298 7.645 2.19898 8.077L0.438976 9.681C-0.144024 10.207 -0.144024 11.124 0.433976 11.65L5.19998 15.999L0.433976 20.348C-0.144024 20.874 -0.144024 21.791 0.438976 22.317L2.19898 23.921C2.67798 24.353 3.39198 24.385 3.90198 23.994L9.39698 19.822L22.012 31.332C22.606 31.931 23.517 32.087 24.283 31.717L30.872 28.545C31.565 28.212 32.002 27.514 32.002 26.743V5.248C32.002 4.482 31.559 3.779 30.867 3.446L30.865 3.448ZM24.005 23.266L14.432 16L24.005 8.734V23.266Z"} fill={"#5DC1FF"}></path></svg></span>)
-}

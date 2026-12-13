@@ -1,5 +1,0 @@
-// @ts-nocheck
-// Pola berulang dari clerk.com (dipakai 7x)
-export default function Block142() {
-  return (<div className={"relative"}><p className={"mosaic-subtitle opacity-10"} style={{"opacity":"1"}}><span>Didn't receive a code? Resend (<span>20</span>)</span></p><p className={"mosaic-subtitle absolute top-0 left-1/2 flex -translate-x-1/2 items-center gap-1 text-gray-500"} style={{"opacity":"0"}}><svg xmlns={"http://www.w3.org/2000/svg"} className={"size-4"} viewBox={"0 0 15 15"} fill={"none"}><path fillRule={"evenodd"} clipRule={"evenodd"} d={"M7.5 1.25C4.04822 1.25 1.25 4.04822 1.25 7.5C1.25 10.9517 4.04822 13.75 7.5 13.75C10.9517 13.75 13.75 10.9517 13.75 7.5C13.75 4.04822 10.9517 1.25 7.5 1.25ZM9.85875 6.33331C10.0773 6.06614 10.0379 5.67238 9.77075 5.45379C9.50362 5.23522 9.10987 5.27459 8.89125 5.54174L6.51613 8.44475L5.75444 7.68306C5.51036 7.439 5.11464 7.439 4.87056 7.68306C4.62648 7.92712 4.62648 8.32288 4.87056 8.56694L6.12056 9.81694C6.24542 9.94181 6.41725 10.0081 6.59363 9.99925C6.77 9.99044 6.93438 9.90744 7.04625 9.77081L9.85875 6.33331Z"} fill={"#22C543"}></path></svg><span>Success</span></p></div>)
-}

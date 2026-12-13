@@ -1,4 +1,0 @@
-// Pola berulang dari clerk.com (dipakai 8x)
-export default function Card87() {
-  return (<div className={"flex h-[2.25rem] items-center border-b border-gray-100 px-2.5"}><div className={"mr-2.5 size-2.5 rounded-[0.125rem] border border-gray-200 bg-white"}></div><div className={"flex h-fit w-[19.56rem] gap-2 px-2.5"}><div className={"h-[0.3125rem] w-[3rem] rounded-[0.0625rem] bg-gray-200"}></div><div className={"h-[0.3125rem] w-[6.1875rem] rounded-[0.0625rem] bg-gray-200"}></div></div><div className={"h-fit w-[6.5rem] px-2.5"}><div className={"flex w-fit items-center justify-center rounded-[2rem] border border-gray-100 p-2"}><div className={"h-[0.3125rem] w-[2rem] rounded-[0.0625rem] bg-gray-200"}></div></div></div><div className={"h-fit w-fit px-2.5"}><div className={"h-[0.3125rem] w-[3.8125rem] rounded-[0.0625rem] bg-gray-200"}></div></div></div>)
-}

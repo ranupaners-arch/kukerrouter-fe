@@ -1,4 +1,0 @@
-// Pola berulang dari clerk.com (dipakai 7x)
-export default function Block219() {
-  return (<div className={"[.group:not(:last-child)_&]:before:absolute [.group:not(:last-child)_&]:before:inset-x-0 [.group:not(:last-child)_&]:before:bottom-0 [.group:not(:last-child)_&]:before:left-0 [.group:not(:last-child)_&]:before:z-10 [.group:not(:last-child)_&]:before:h-px [.group:not(:last-child)_&]:before:bg-white [.group:not(:last-child)_&]:before:opacity-[0.30] group-last:after:absolute group-last:after:bottom-0 group-last:after:left-0 group-last:after:z-10 group-last:after:h-px group-last:after:w-[50vmax] group-last:after:bg-white group-last:after:from-white group-last:after:to-transparent group-last:after:to-70% group-last:after:opacity-[0.30] md:group-last:after:bg-transparent md:group-last:after:bg-linear-to-r"}></div>)
-}

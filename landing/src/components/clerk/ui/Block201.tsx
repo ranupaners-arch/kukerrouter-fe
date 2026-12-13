@@ -1,4 +1,0 @@
-// Pola berulang dari clerk.com (dipakai 8x)
-export default function Block201() {
-  return (<div className={"overflow-hidden"}><div className={"aspect-video w-full rounded-sm bg-white/3"}></div><div className={"flex items-center [--gap:0.5] [--py:0.625] [--gap-cqi:calc(var(--gap,0)/var(--base)*100cqi)] gap-(--gap-cqi) [--py-cqi:calc(var(--py,0)/var(--base)*100cqi)] py-(--py-cqi)"}><div className={"shrink-0 rounded-full bg-white/3 [--size:1.5] [--size-cqi:calc(var(--size,0)/var(--base)*100cqi)] size-(--size-cqi)"}></div><div className={"flex flex-1 flex-col [--gap:0.375] [--gap-cqi:calc(var(--gap,0)/var(--base)*100cqi)] gap-(--gap-cqi)"}><div className={"w-3/4 rounded-sm bg-white/3 [--h:0.625] [--h-cqi:calc(var(--h,0)/var(--base)*100cqi)] h-(--h-cqi)"}></div><div className={"w-1/2 rounded-sm bg-white/3 [--h:0.5] [--h-cqi:calc(var(--h,0)/var(--base)*100cqi)] h-(--h-cqi)"}></div></div></div></div>)
-}
