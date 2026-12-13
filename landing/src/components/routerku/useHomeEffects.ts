@@ -3,7 +3,6 @@ import { useEffect } from 'react'
 // Efek halaman home routerKu: CSS + IntersectionObserver saja, tanpa library animasi.
 // - kartu dan label baris muncul halus saat masuk viewport (kelas rk-pre -> rk-in)
 // - host Shadow DOM kartu diberi kelas rk-live saat terlihat, supaya animasi kecil di dalamnya mulai
-// - cahaya lembut mengikuti kursor di kartu fitur (var --mx / --my)
 // Semua dilewati saat prefers-reduced-motion: reduce; konten tetap tampil penuh tanpa JS.
 
 const REVEAL = 'main .rk-row-label, main .rk-card, main .group.relative.isolate.rounded-2xl'
@@ -40,24 +39,8 @@ export function useHomeEffects() {
       io.observe(el)
     }
 
-    let raf = 0
-    function onMove(e: PointerEvent) {
-      if (e.pointerType !== 'mouse') return
-      const card = (e.target as HTMLElement | null)?.closest?.<HTMLElement>('.rk-card')
-      if (!card) return
-      cancelAnimationFrame(raf)
-      raf = requestAnimationFrame(() => {
-        const r = card.getBoundingClientRect()
-        card.style.setProperty('--mx', e.clientX - r.left + 'px')
-        card.style.setProperty('--my', e.clientY - r.top + 'px')
-      })
-    }
-    document.addEventListener('pointermove', onMove, { passive: true })
-
     return () => {
       io.disconnect()
-      cancelAnimationFrame(raf)
-      document.removeEventListener('pointermove', onMove)
     }
   }, [])
 }
