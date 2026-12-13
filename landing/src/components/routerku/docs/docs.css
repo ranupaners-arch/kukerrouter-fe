@@ -17,7 +17,7 @@
 .rk-dc-article { min-width: 0; max-width: 48rem; width: 100%; padding-bottom: 1rem; }
 
 .rk-dc-mbar { display: flex; align-items: center; gap: 0.75rem; padding: 0.625rem 1.5rem; border-bottom: 1px solid var(--kj-border); font-size: 0.8125rem; color: var(--kj-text-secondary); }
-.rk-dc-menu { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 2.5rem; padding: 0 0.875rem; border: 1px solid var(--kj-border); border-radius: 0.5rem; background: var(--kj-card); color: var(--kj-fg); font: inherit; font-size: 0.8125rem; font-weight: 500; cursor: pointer; }
+.rk-dc-menu { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 2.5rem; padding: 0 1rem; border: 1px solid var(--kj-border); border-radius: 999px; background: var(--kj-card); color: var(--kj-fg); font: inherit; font-size: 0.8125rem; font-weight: 500; cursor: pointer; }
 .rk-dc-menu:hover { background: var(--kj-bg-secondary); }
 
 @media (min-width: 1024px) {
@@ -45,7 +45,7 @@
 .rk-dc-drawer-wrap { position: fixed; inset: 0; z-index: 70; }
 .rk-dc-scrim { position: absolute; inset: 0; background: rgb(0 0 0 / 45%); }
 .rk-dc-drawer { position: absolute; inset: 0 auto 0 0; width: min(20rem, 86vw); overflow-y: auto; padding: 3.5rem 1rem 2rem; background: var(--kj-bg); border-right: 1px solid var(--kj-border); }
-.rk-dc-drawer-x { position: absolute; top: 0.75rem; right: 0.75rem; display: grid; place-items: center; width: 2.5rem; height: 2.5rem; border: 1px solid var(--kj-border); border-radius: 0.5rem; background: var(--kj-card); color: var(--kj-fg); cursor: pointer; }
+.rk-dc-drawer-x { position: absolute; top: 0.75rem; right: 0.75rem; display: grid; place-items: center; width: 2.5rem; height: 2.5rem; border: 1px solid var(--kj-border); border-radius: 999px; background: var(--kj-card); color: var(--kj-fg); cursor: pointer; }
 
 /* ---------- breadcrumb, judul, prev/next ---------- */
 .rk-dc-article .rk-dc-crumb ol { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.25rem 0.5rem; margin: 0 0 1rem; padding: 0; list-style: none; }
@@ -96,7 +96,8 @@
 .rk-dc-h2, .rk-dc-h3 { position: relative; display: flex; align-items: center; gap: 0.5rem; scroll-margin-top: calc(var(--dc-top) + 0.5rem); color: var(--kj-fg); font-weight: 600; letter-spacing: -0.01em; }
 .rk-dc-h2 { margin: 2.5rem 0 1rem; padding-top: 1.5rem; border-top: 1px solid var(--kj-border); font-size: 1.375rem; line-height: 1.3; }
 .rk-dc-h3 { margin: 1.75rem 0 0.75rem; font-size: 1.0625rem; line-height: 1.4; }
-.rk-dc-anchor { display: inline-grid; place-items: center; width: 1.5rem; height: 1.5rem; border-radius: 0.375rem; color: var(--kj-text-muted); opacity: 0; transition: opacity 0.15s ease; }
+.rk-dc-anchor:hover { background: var(--kj-bg-secondary); color: var(--kj-fg); }
+.rk-dc-anchor { display: inline-grid; place-items: center; width: 1.75rem; height: 1.75rem; border-radius: 999px; color: var(--kj-text-muted); opacity: 0; transition: opacity 0.15s ease; }
 .rk-dc-h2:hover .rk-dc-anchor, .rk-dc-h3:hover .rk-dc-anchor, .rk-dc-anchor:focus-visible { opacity: 1; }
 @media (hover: none) { .rk-dc-anchor { opacity: 0.6; } }
 
@@ -112,16 +113,15 @@
 .rk-dc-kv-row { display: grid; grid-template-columns: 1fr; gap: 0.25rem; padding: 0.75rem 1rem; }
 .rk-dc-kv-row + .rk-dc-kv-row { border-top: 1px solid var(--kj-border); }
 .rk-dc-kv dt { font-size: 0.8125rem; color: var(--kj-text-muted); }
-.rk-dc-kv dd { margin: 0; display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; min-width: 0; }
+.rk-dc-kv dd { margin: 0; display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; min-width: 0; min-height: 2rem; }
 .rk-dc-kv code { min-width: 0; overflow-x: auto; white-space: nowrap; font-size: 0.8125rem; color: var(--kj-fg); }
 @media (min-width: 640px) { .rk-dc-kv-row { grid-template-columns: 11rem minmax(0, 1fr); align-items: center; } }
 
 /* ---------- tombol salin ---------- */
-.rk-dc-copy { position: relative; display: inline-flex; flex: none; align-items: center; justify-content: center; gap: 0.375rem; min-width: 2.5rem; min-height: 2.5rem; padding: 0 0.5rem; border: 0; border-radius: 0.5rem; background: transparent; color: var(--kj-text-secondary); font: inherit; font-size: 0.75rem; cursor: pointer; }
-.rk-dc-copy:hover { background: var(--kj-bg-secondary); color: var(--kj-fg); }
+.rk-dc-copy { flex: none; }
 
 /* ---------- pill endpoint ---------- */
-.rk-dc-ep { display: flex; align-items: center; gap: 0.625rem; margin: 0 0 1rem; padding: 0.25rem 0.25rem 0.25rem 0.75rem; border: 1px solid var(--kj-border); border-radius: 0.75rem; background: var(--kj-card); }
+.rk-dc-ep { display: flex; align-items: center; gap: 0.625rem; margin: 0 0 1rem; padding: 0.375rem 0.375rem 0.375rem 0.75rem; border: 1px solid var(--kj-border); border-radius: 0.75rem; background: var(--kj-card); }
 .rk-dc-ep code { flex: 1 1 auto; min-width: 0; overflow-x: auto; white-space: nowrap; font-size: 0.8125rem; color: var(--kj-fg); }
 .rk-dc-method { flex: none; padding: 0.125rem 0.5rem; border-radius: 0.375rem; font-size: 0.6875rem; font-weight: 700; letter-spacing: 0.04em; }
 .rk-dc-method--post { background: var(--kj-surface-accent); color: var(--kj-brand); }
@@ -151,13 +151,11 @@
 
 /* ---------- blok kode ---------- */
 .rk-dc-code { margin: 0 0 1.5rem; border: 1px solid var(--kj-d-border); border-radius: 0.75rem; background: var(--kj-d-card); color: var(--kj-d-fg); overflow: hidden; }
-.rk-dc-code-bar { display: flex; align-items: center; gap: 0.5rem; padding: 0 0.25rem 0 0.875rem; min-height: 2.75rem; border-bottom: 1px solid var(--kj-d-border); }
+.rk-dc-code-bar { display: flex; align-items: center; gap: 0.5rem; padding: 0 0.5rem 0 0.875rem; min-height: 2.75rem; border-bottom: 1px solid var(--kj-d-border); }
 .rk-dc-code-title { flex: 1 1 auto; font-size: 0.75rem; color: var(--kj-d-text-muted); }
 .rk-dc-tabs { display: flex; gap: 0.25rem; margin-right: auto; overflow-x: auto; }
-.rk-dc-tabs button { min-height: 2rem; padding: 0 0.625rem; border: 0; border-radius: 0.375rem; background: transparent; color: var(--kj-d-text-secondary); font: inherit; font-size: 0.75rem; font-weight: 500; cursor: pointer; white-space: nowrap; }
+.rk-dc-tabs button { min-height: 2rem; padding: 0 0.75rem; border: 0; border-radius: 999px; background: transparent; color: var(--kj-d-text-secondary); font: inherit; font-size: 0.75rem; font-weight: 500; cursor: pointer; white-space: nowrap; }
 .rk-dc-tabs button[aria-selected='true'] { background: rgb(255 255 255 / 10%); color: var(--kj-d-fg); }
-.rk-dc-code-bar .rk-dc-copy { color: var(--kj-d-text-secondary); }
-.rk-dc-code-bar .rk-dc-copy:hover { background: rgb(255 255 255 / 10%); color: var(--kj-d-fg); }
 .rk-dc-code pre { margin: 0; padding: 1rem; overflow-x: auto; font-size: 0.8125rem; line-height: 1.65; tab-size: 2; }
 .rk-dc-code code { color: inherit; background: none; border: 0; padding: 0; font-size: inherit; overflow-wrap: normal; }
 

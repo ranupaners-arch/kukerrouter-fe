@@ -146,7 +146,7 @@ function useTyping() {
   return { ref, shown, finish: () => setShown(CURL_TOTAL) };
 }
 
-function CopyIcon({ done }: { done: boolean }) {
+export function CopyIcon({ done }: { done: boolean }) {
   return done ? (
     <svg viewBox="0 0 16 16" className="size-3.5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
       <path d="M3 8.5 6.5 12 13 4.5" />
