@@ -19,7 +19,7 @@ import Block226 from '#/components/clerk/ui/Block226'
 import ClerkShell from '#/components/clerk/ClerkShell'
 
 export const Route = createFileRoute('/')({
-  head: () => ({ meta: [{ title: "routerKu | Satu API Key untuk 70+ Model AI" }], links: [{"rel":"stylesheet","href":"/clerk/css/2hlgekfp619hd-d5286d685377.css"},{"rel":"stylesheet","href":"/clerk/css/27ppyhgh8tqcn-ded861c22c91.css"},{"rel":"stylesheet","href":"/clerk/css/2ylmq-mj70ubd-8d47df755b6c.css"}] }),
+  head: () => ({ meta: [{ title: "routerKu | Satu API Key untuk 70+ Model AI" }], links: [{"rel":"canonical","href":"https://router.kukerjain.dev/"},{"rel":"stylesheet","href":"/clerk/css/2hlgekfp619hd-d5286d685377.css"},{"rel":"stylesheet","href":"/clerk/css/27ppyhgh8tqcn-ded861c22c91.css"},{"rel":"stylesheet","href":"/clerk/css/2ylmq-mj70ubd-8d47df755b6c.css"}] }),
   staticData: { htmlClass: "WpjB7a_variable _0kru0G_variable FMl8Nq_variable bH8fPa_variable h-full scroll-pt-(--root-scroll-pt,4rem) bg-(--root-bg) antialiased [--root-bg:var(--light,var(--color-gray-50))_var(--dark,var(--color-gray-950))] [font-synthesis-weight:none] signed-out neutral", htmlStyle: "--root-pr:0px", bodyClass: "flex min-h-full flex-col bg-(--root-bg)" },
   loader: () => getModelStats(),
   component: HomePage,
