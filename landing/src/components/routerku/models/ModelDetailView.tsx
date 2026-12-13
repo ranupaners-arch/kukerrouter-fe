@@ -1,6 +1,5 @@
 import type { ReactNode } from 'react'
 import { CodeTabs } from '../docs/CodeTabs'
-import Callout from '../docs/Callout'
 import KeyValueCopy from '../docs/KeyValueCopy'
 import { DocsTable } from '../docs/Prose'
 import { API_BASE, chatSnippet, decisionSnippet, embeddingSnippet } from '../docs/snippets'
@@ -274,9 +273,6 @@ export default function ModelDetailView({ data }: { data: ModelDetail }) {
 
       <Sec n={++n} id="konfigurasi" title="Konfigurasi">
         <CodeTabs tabs={snippetsFor(m)} />
-        <Callout kind="untested">
-          <p>Contoh ini belum dijalankan dengan key routerKu untuk model ini.</p>
-        </Callout>
       </Sec>
 
       {related.length ? (
