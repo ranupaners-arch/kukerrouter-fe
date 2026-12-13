@@ -1,4 +1,4 @@
-import { useEffect, useState, type ReactElement } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type ReactElement } from "react";
 
 // Kelas tombol primer dari src/components/clerk/ui/Button8.tsx
 const BUTTON_CLASS =
@@ -58,8 +58,47 @@ const CODE_LINES: Tok[][] = [
 
 const CODE_TEXT = CODE_LINES.map((line) => line.map((tok) => tok.t).join("")).join("\n");
 
+const CODE_TOTAL = CODE_TEXT.length;
+const TYPE_MS = 2600;
+
+// Kode mengetik sendiri saat terlihat. SSR dan reduced-motion menampilkan kode penuh.
+function useTyping() {
+  const ref = useRef<HTMLPreElement>(null);
+  const [shown, setShown] = useState(CODE_TOTAL);
+
+  useLayoutEffect(() => {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const el = ref.current;
+    if (!el) return;
+    setShown(0);
+    let raf = 0;
+    const io = new IntersectionObserver(
+      ([en]) => {
+        if (!en.isIntersecting) return;
+        io.disconnect();
+        const t0 = performance.now();
+        const tick = (now: number) => {
+          const k = Math.min(1, (now - t0) / TYPE_MS);
+          setShown(Math.round(CODE_TOTAL * k));
+          if (k < 1) raf = requestAnimationFrame(tick);
+        };
+        raf = requestAnimationFrame(tick);
+      },
+      { threshold: 0.4 },
+    );
+    io.observe(el);
+    return () => {
+      io.disconnect();
+      cancelAnimationFrame(raf);
+    };
+  }, []);
+
+  return { ref, shown };
+}
+
 export function HeroCode() {
   const [copied, setCopied] = useState(false);
+  const { ref, shown } = useTyping();
 
   useEffect(() => {
     if (!copied) return;
@@ -76,6 +115,28 @@ export function HeroCode() {
     }
   }
 
+  // Karakter yang belum diketik tetap memakan ruang (transparan), jadi tinggi blok tidak melompat.
+  let offset = 0;
+  const lines = CODE_LINES.map((line, i) => {
+    const row = line.map((tok, j) => {
+      const start = offset;
+      offset += tok.t.length;
+      const visible = Math.max(0, Math.min(tok.t.length, shown - start));
+      return (
+        <span key={j} className={tok.c}>
+          {tok.t.slice(0, visible)}
+          {visible < tok.t.length && <span className="opacity-0">{tok.t.slice(visible)}</span>}
+        </span>
+      );
+    });
+    offset += 1; // newline
+    return (
+      <div key={i} className="whitespace-pre">
+        {row}
+      </div>
+    );
+  });
+
   return (
     <div className="m-1 rounded-3xl bg-gray-950/4 p-1">
       <div className="overflow-hidden rounded-2xl bg-gray-950 shadow-xl ring-1 ring-white/10">
@@ -88,23 +149,13 @@ export function HeroCode() {
             type="button"
             aria-label="Salin"
             onClick={salin}
-            className={`${BUTTON_CLASS} ml-auto`}
+            className={BUTTON_CLASS + " ml-auto"}
           >
             {copied ? "Tersalin" : "Salin"}
           </button>
         </div>
-        <pre className="overflow-x-auto p-4 font-mono text-[13px]/6 text-gray-300 sm:text-sm/7">
-          <code>
-            {CODE_LINES.map((line, i) => (
-              <div key={i} className="whitespace-pre">
-                {line.map((tok, j) => (
-                  <span key={j} className={tok.c}>
-                    {tok.t}
-                  </span>
-                ))}
-              </div>
-            ))}
-          </code>
+        <pre ref={ref} className="overflow-x-auto p-4 font-mono text-[13px]/6 text-gray-300 sm:text-sm/7">
+          <code>{lines}</code>
         </pre>
       </div>
     </div>

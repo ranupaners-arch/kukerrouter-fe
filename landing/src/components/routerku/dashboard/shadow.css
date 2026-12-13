@@ -18,3 +18,45 @@
   color: var(--text-color-kumo-default);
   -webkit-font-smoothing: antialiased;
 }
+
+/* ---- animasi kecil kartu fitur (stage 4); mulai saat host mendapat kelas rk-live ---- */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes rk-draw { from { stroke-dashoffset: 90; } to { stroke-dashoffset: 0; } }
+  @keyframes rk-in-x { from { opacity: 0; transform: translateX(-6px); } to { opacity: 1; transform: none; } }
+  @keyframes rk-in-y { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+  @keyframes rk-pop { from { opacity: 0; transform: scale(0.85); } to { opacity: 1; transform: none; } }
+  @keyframes rk-grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  @keyframes rk-blink { 50% { opacity: 0; } }
+  [data-rk] { animation-play-state: paused; animation-fill-mode: both; animation-timing-function: cubic-bezier(0.33, 1, 0.68, 1); animation-duration: 0.6s; }
+  :host(.rk-live) [data-rk] { animation-play-state: running; }
+  [data-rk="route"] { stroke-dasharray: 90; animation-name: rk-draw; animation-duration: 0.9s; }
+  [data-rk="provider"] { animation-name: rk-in-x; }
+  [data-rk="chunk"] { animation-name: rk-in-y; }
+  [data-rk="chip"] { animation-name: rk-pop; }
+  [data-rk="bar"] { transform-origin: left center; animation-name: rk-grow; animation-duration: 1s; animation-delay: 0.2s; }
+  [data-rk="route"]:nth-child(1) { animation-delay: 0.05s; }
+  [data-rk="route"]:nth-child(2) { animation-delay: 0.13s; }
+  [data-rk="route"]:nth-child(3) { animation-delay: 0.21s; }
+  [data-rk="route"]:nth-child(4) { animation-delay: 0.29s; }
+  [data-rk="route"]:nth-child(5) { animation-delay: 0.37s; }
+  [data-rk="route"]:nth-child(6) { animation-delay: 0.45s; }
+  [data-rk="provider"]:nth-child(1) { animation-delay: 0.30s; }
+  [data-rk="provider"]:nth-child(2) { animation-delay: 0.38s; }
+  [data-rk="provider"]:nth-child(3) { animation-delay: 0.46s; }
+  [data-rk="provider"]:nth-child(4) { animation-delay: 0.54s; }
+  [data-rk="provider"]:nth-child(5) { animation-delay: 0.62s; }
+  [data-rk="provider"]:nth-child(6) { animation-delay: 0.70s; }
+  [data-rk="chunk"]:nth-child(1) { animation-delay: 0.20s; }
+  [data-rk="chunk"]:nth-child(2) { animation-delay: 0.55s; }
+  [data-rk="chunk"]:nth-child(3) { animation-delay: 0.90s; }
+  [data-rk="chip"]:nth-child(1) { animation-delay: 0.30s; }
+  [data-rk="chip"]:nth-child(2) { animation-delay: 0.37s; }
+  [data-rk="chip"]:nth-child(3) { animation-delay: 0.44s; }
+  [data-rk="chip"]:nth-child(4) { animation-delay: 0.51s; }
+  [data-rk="chip"]:nth-child(5) { animation-delay: 0.58s; }
+  [data-rk="chip"]:nth-child(6) { animation-delay: 0.65s; }
+  [data-rk="chip"]:nth-child(7) { animation-delay: 0.72s; }
+  [data-rk="chip"]:nth-child(8) { animation-delay: 0.79s; }
+  .rk-caret { animation: rk-blink 1s steps(1) infinite; }
+}
+
