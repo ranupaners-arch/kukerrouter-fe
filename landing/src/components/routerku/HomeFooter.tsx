@@ -4,7 +4,7 @@ const REGISTER = 'https://api.kukerjain.dev/register'
 const LOGIN = 'https://api.kukerjain.dev/login'
 
 const cols: { title: string; links: [string, string][] }[] = [
-  { title: 'Produk', links: [['Model', '#model'], ['Harga', '#harga'], ['Docs', '#docs'], ['Integrasi', '#integrasi']] },
+  { title: 'Produk', links: [['Model', '/#model'], ['Harga', '/pricing'], ['Docs', '/#docs'], ['Integrasi', '/#integrasi']] },
   { title: 'Mulai', links: [['Daftar', REGISTER], ['Masuk', LOGIN]] },
   { title: 'Bantuan', links: [['support@kukerjain.dev', 'mailto:support@kukerjain.dev']] },
 ]
