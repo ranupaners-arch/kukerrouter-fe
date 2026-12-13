@@ -59,14 +59,14 @@ function Inner({ name }: { name: DashName }) {
   }
 }
 
-export function DashVisual({ name, dark = false, fill = false }: { name: DashName; dark?: boolean; fill?: boolean }) {
+export function DashVisual({ name, dark = false, fill = false, natural = false }: { name: DashName; dark?: boolean; fill?: boolean; natural?: boolean }) {
   return (
     <ShadowScope
       dark={dark}
       className={fill ? 'pointer-events-auto absolute inset-0 z-30' : 'pointer-events-auto relative z-30 w-full max-w-full'}
       rootClassName={
         'w-full max-w-full overflow-y-auto overflow-x-auto rounded-xl p-3 text-left text-sm [scrollbar-width:thin] ' +
-        (fill ? 'h-full' : CAP[name])
+        (fill ? 'h-full' : natural ? '' : CAP[name])
       }
     >
       <Inner name={name} />
