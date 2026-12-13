@@ -14,8 +14,10 @@ import { Route as CaraKerjaRouteImport } from './routes/cara-kerja'
 import { Route as DocsRouteImport } from './routes/docs'
 import { Route as FaqRouteImport } from './routes/faq'
 import { Route as KontakRouteImport } from './routes/kontak'
+import { Route as LlmsDottxtRouteImport } from './routes/llms[.]txt'
 import { Route as PricingRouteImport } from './routes/pricing'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
+import { Route as StatusRouteImport } from './routes/status'
 import { Route as DocsIndexRouteImport } from './routes/docs.index'
 import { Route as DocsApiKeysRouteImport } from './routes/docs.api-keys'
 import { Route as DocsAuthenticationRouteImport } from './routes/docs.authentication'
@@ -23,17 +25,27 @@ import { Route as DocsBillingRouteImport } from './routes/docs.billing'
 import { Route as DocsErrorsRouteImport } from './routes/docs.errors'
 import { Route as DocsModelsRouteImport } from './routes/docs.models'
 import { Route as DocsQuickstartRouteImport } from './routes/docs.quickstart'
+import { Route as DocsRateLimitsRouteImport } from './routes/docs.rate-limits'
 import { Route as ModelsIndexRouteImport } from './routes/models.index'
 import { Route as ModelsSplatRouteImport } from './routes/models.$'
 import { Route as DocsApiIndexRouteImport } from './routes/docs.api.index'
 import { Route as DocsApiChatCompletionsRouteImport } from './routes/docs.api.chat-completions'
+import { Route as DocsApiDecisionsRouteImport } from './routes/docs.api.decisions'
+import { Route as DocsApiEmbeddingsRouteImport } from './routes/docs.api.embeddings'
 import { Route as DocsApiMessagesRouteImport } from './routes/docs.api.messages'
 import { Route as DocsApiModelsRouteImport } from './routes/docs.api.models'
+import { Route as DocsGuidesCachingRouteImport } from './routes/docs.guides.caching'
+import { Route as DocsGuidesLongContextOffpeakRouteImport } from './routes/docs.guides.long-context-offpeak'
 import { Route as DocsGuidesStreamingRouteImport } from './routes/docs.guides.streaming'
 import { Route as DocsGuidesZdrRouteImport } from './routes/docs.guides.zdr'
 import { Route as DocsIntegrationsIndexRouteImport } from './routes/docs.integrations.index'
+import { Route as DocsIntegrationsAnthropicSdkRouteImport } from './routes/docs.integrations.anthropic-sdk'
 import { Route as DocsIntegrationsClaudeCodeRouteImport } from './routes/docs.integrations.claude-code'
+import { Route as DocsIntegrationsClineRouteImport } from './routes/docs.integrations.cline'
+import { Route as DocsIntegrationsCodexCliRouteImport } from './routes/docs.integrations.codex-cli'
+import { Route as DocsIntegrationsCursorRouteImport } from './routes/docs.integrations.cursor'
 import { Route as DocsIntegrationsOpenaiSdkRouteImport } from './routes/docs.integrations.openai-sdk'
+import { Route as DocsIntegrationsOpencodeRouteImport } from './routes/docs.integrations.opencode'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -60,6 +72,11 @@ const KontakRoute = KontakRouteImport.update({
   path: '/kontak',
   getParentRoute: () => rootRouteImport,
 } as any)
+const LlmsDottxtRoute = LlmsDottxtRouteImport.update({
+  id: '/llms.txt',
+  path: '/llms.txt',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PricingRoute = PricingRouteImport.update({
   id: '/pricing',
   path: '/pricing',
@@ -68,6 +85,11 @@ const PricingRoute = PricingRouteImport.update({
 const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
   id: '/sitemap.xml',
   path: '/sitemap.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const StatusRoute = StatusRouteImport.update({
+  id: '/status',
+  path: '/status',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DocsIndexRoute = DocsIndexRouteImport.update({
@@ -105,6 +127,11 @@ const DocsQuickstartRoute = DocsQuickstartRouteImport.update({
   path: '/quickstart',
   getParentRoute: () => DocsRoute,
 } as any)
+const DocsRateLimitsRoute = DocsRateLimitsRouteImport.update({
+  id: '/rate-limits',
+  path: '/rate-limits',
+  getParentRoute: () => DocsRoute,
+} as any)
 const ModelsIndexRoute = ModelsIndexRouteImport.update({
   id: '/models/',
   path: '/models/',
@@ -125,6 +152,16 @@ const DocsApiChatCompletionsRoute = DocsApiChatCompletionsRouteImport.update({
   path: '/api/chat-completions',
   getParentRoute: () => DocsRoute,
 } as any)
+const DocsApiDecisionsRoute = DocsApiDecisionsRouteImport.update({
+  id: '/api/decisions',
+  path: '/api/decisions',
+  getParentRoute: () => DocsRoute,
+} as any)
+const DocsApiEmbeddingsRoute = DocsApiEmbeddingsRouteImport.update({
+  id: '/api/embeddings',
+  path: '/api/embeddings',
+  getParentRoute: () => DocsRoute,
+} as any)
 const DocsApiMessagesRoute = DocsApiMessagesRouteImport.update({
   id: '/api/messages',
   path: '/api/messages',
@@ -135,6 +172,17 @@ const DocsApiModelsRoute = DocsApiModelsRouteImport.update({
   path: '/api/models',
   getParentRoute: () => DocsRoute,
 } as any)
+const DocsGuidesCachingRoute = DocsGuidesCachingRouteImport.update({
+  id: '/guides/caching',
+  path: '/guides/caching',
+  getParentRoute: () => DocsRoute,
+} as any)
+const DocsGuidesLongContextOffpeakRoute =
+  DocsGuidesLongContextOffpeakRouteImport.update({
+    id: '/guides/long-context-offpeak',
+    path: '/guides/long-context-offpeak',
+    getParentRoute: () => DocsRoute,
+  } as any)
 const DocsGuidesStreamingRoute = DocsGuidesStreamingRouteImport.update({
   id: '/guides/streaming',
   path: '/guides/streaming',
@@ -150,16 +198,44 @@ const DocsIntegrationsIndexRoute = DocsIntegrationsIndexRouteImport.update({
   path: '/integrations/',
   getParentRoute: () => DocsRoute,
 } as any)
+const DocsIntegrationsAnthropicSdkRoute =
+  DocsIntegrationsAnthropicSdkRouteImport.update({
+    id: '/integrations/anthropic-sdk',
+    path: '/integrations/anthropic-sdk',
+    getParentRoute: () => DocsRoute,
+  } as any)
 const DocsIntegrationsClaudeCodeRoute =
   DocsIntegrationsClaudeCodeRouteImport.update({
     id: '/integrations/claude-code',
     path: '/integrations/claude-code',
     getParentRoute: () => DocsRoute,
   } as any)
+const DocsIntegrationsClineRoute = DocsIntegrationsClineRouteImport.update({
+  id: '/integrations/cline',
+  path: '/integrations/cline',
+  getParentRoute: () => DocsRoute,
+} as any)
+const DocsIntegrationsCodexCliRoute =
+  DocsIntegrationsCodexCliRouteImport.update({
+    id: '/integrations/codex-cli',
+    path: '/integrations/codex-cli',
+    getParentRoute: () => DocsRoute,
+  } as any)
+const DocsIntegrationsCursorRoute = DocsIntegrationsCursorRouteImport.update({
+  id: '/integrations/cursor',
+  path: '/integrations/cursor',
+  getParentRoute: () => DocsRoute,
+} as any)
 const DocsIntegrationsOpenaiSdkRoute =
   DocsIntegrationsOpenaiSdkRouteImport.update({
     id: '/integrations/openai-sdk',
     path: '/integrations/openai-sdk',
+    getParentRoute: () => DocsRoute,
+  } as any)
+const DocsIntegrationsOpencodeRoute =
+  DocsIntegrationsOpencodeRouteImport.update({
+    id: '/integrations/opencode',
+    path: '/integrations/opencode',
     getParentRoute: () => DocsRoute,
   } as any)
 
@@ -169,24 +245,36 @@ export interface FileRoutesByFullPath {
   '/docs': typeof DocsRouteWithChildren
   '/faq': typeof FaqRoute
   '/kontak': typeof KontakRoute
+  '/llms.txt': typeof LlmsDottxtRoute
   '/pricing': typeof PricingRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/status': typeof StatusRoute
   '/docs/api-keys': typeof DocsApiKeysRoute
   '/docs/authentication': typeof DocsAuthenticationRoute
   '/docs/billing': typeof DocsBillingRoute
   '/docs/errors': typeof DocsErrorsRoute
   '/docs/models': typeof DocsModelsRoute
   '/docs/quickstart': typeof DocsQuickstartRoute
+  '/docs/rate-limits': typeof DocsRateLimitsRoute
   '/models/$': typeof ModelsSplatRoute
   '/docs/': typeof DocsIndexRoute
   '/models/': typeof ModelsIndexRoute
   '/docs/api/chat-completions': typeof DocsApiChatCompletionsRoute
+  '/docs/api/decisions': typeof DocsApiDecisionsRoute
+  '/docs/api/embeddings': typeof DocsApiEmbeddingsRoute
   '/docs/api/messages': typeof DocsApiMessagesRoute
   '/docs/api/models': typeof DocsApiModelsRoute
+  '/docs/guides/caching': typeof DocsGuidesCachingRoute
+  '/docs/guides/long-context-offpeak': typeof DocsGuidesLongContextOffpeakRoute
   '/docs/guides/streaming': typeof DocsGuidesStreamingRoute
   '/docs/guides/zdr': typeof DocsGuidesZdrRoute
+  '/docs/integrations/anthropic-sdk': typeof DocsIntegrationsAnthropicSdkRoute
   '/docs/integrations/claude-code': typeof DocsIntegrationsClaudeCodeRoute
+  '/docs/integrations/cline': typeof DocsIntegrationsClineRoute
+  '/docs/integrations/codex-cli': typeof DocsIntegrationsCodexCliRoute
+  '/docs/integrations/cursor': typeof DocsIntegrationsCursorRoute
   '/docs/integrations/openai-sdk': typeof DocsIntegrationsOpenaiSdkRoute
+  '/docs/integrations/opencode': typeof DocsIntegrationsOpencodeRoute
   '/docs/api/': typeof DocsApiIndexRoute
   '/docs/integrations/': typeof DocsIntegrationsIndexRoute
 }
@@ -195,24 +283,36 @@ export interface FileRoutesByTo {
   '/cara-kerja': typeof CaraKerjaRoute
   '/faq': typeof FaqRoute
   '/kontak': typeof KontakRoute
+  '/llms.txt': typeof LlmsDottxtRoute
   '/pricing': typeof PricingRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/status': typeof StatusRoute
   '/docs/api-keys': typeof DocsApiKeysRoute
   '/docs/authentication': typeof DocsAuthenticationRoute
   '/docs/billing': typeof DocsBillingRoute
   '/docs/errors': typeof DocsErrorsRoute
   '/docs/models': typeof DocsModelsRoute
   '/docs/quickstart': typeof DocsQuickstartRoute
+  '/docs/rate-limits': typeof DocsRateLimitsRoute
   '/models/$': typeof ModelsSplatRoute
   '/docs': typeof DocsIndexRoute
   '/models': typeof ModelsIndexRoute
   '/docs/api/chat-completions': typeof DocsApiChatCompletionsRoute
+  '/docs/api/decisions': typeof DocsApiDecisionsRoute
+  '/docs/api/embeddings': typeof DocsApiEmbeddingsRoute
   '/docs/api/messages': typeof DocsApiMessagesRoute
   '/docs/api/models': typeof DocsApiModelsRoute
+  '/docs/guides/caching': typeof DocsGuidesCachingRoute
+  '/docs/guides/long-context-offpeak': typeof DocsGuidesLongContextOffpeakRoute
   '/docs/guides/streaming': typeof DocsGuidesStreamingRoute
   '/docs/guides/zdr': typeof DocsGuidesZdrRoute
+  '/docs/integrations/anthropic-sdk': typeof DocsIntegrationsAnthropicSdkRoute
   '/docs/integrations/claude-code': typeof DocsIntegrationsClaudeCodeRoute
+  '/docs/integrations/cline': typeof DocsIntegrationsClineRoute
+  '/docs/integrations/codex-cli': typeof DocsIntegrationsCodexCliRoute
+  '/docs/integrations/cursor': typeof DocsIntegrationsCursorRoute
   '/docs/integrations/openai-sdk': typeof DocsIntegrationsOpenaiSdkRoute
+  '/docs/integrations/opencode': typeof DocsIntegrationsOpencodeRoute
   '/docs/api': typeof DocsApiIndexRoute
   '/docs/integrations': typeof DocsIntegrationsIndexRoute
 }
@@ -223,24 +323,36 @@ export interface FileRoutesById {
   '/docs': typeof DocsRouteWithChildren
   '/faq': typeof FaqRoute
   '/kontak': typeof KontakRoute
+  '/llms.txt': typeof LlmsDottxtRoute
   '/pricing': typeof PricingRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/status': typeof StatusRoute
   '/docs/api-keys': typeof DocsApiKeysRoute
   '/docs/authentication': typeof DocsAuthenticationRoute
   '/docs/billing': typeof DocsBillingRoute
   '/docs/errors': typeof DocsErrorsRoute
   '/docs/models': typeof DocsModelsRoute
   '/docs/quickstart': typeof DocsQuickstartRoute
+  '/docs/rate-limits': typeof DocsRateLimitsRoute
   '/models/$': typeof ModelsSplatRoute
   '/docs/': typeof DocsIndexRoute
   '/models/': typeof ModelsIndexRoute
   '/docs/api/chat-completions': typeof DocsApiChatCompletionsRoute
+  '/docs/api/decisions': typeof DocsApiDecisionsRoute
+  '/docs/api/embeddings': typeof DocsApiEmbeddingsRoute
   '/docs/api/messages': typeof DocsApiMessagesRoute
   '/docs/api/models': typeof DocsApiModelsRoute
+  '/docs/guides/caching': typeof DocsGuidesCachingRoute
+  '/docs/guides/long-context-offpeak': typeof DocsGuidesLongContextOffpeakRoute
   '/docs/guides/streaming': typeof DocsGuidesStreamingRoute
   '/docs/guides/zdr': typeof DocsGuidesZdrRoute
+  '/docs/integrations/anthropic-sdk': typeof DocsIntegrationsAnthropicSdkRoute
   '/docs/integrations/claude-code': typeof DocsIntegrationsClaudeCodeRoute
+  '/docs/integrations/cline': typeof DocsIntegrationsClineRoute
+  '/docs/integrations/codex-cli': typeof DocsIntegrationsCodexCliRoute
+  '/docs/integrations/cursor': typeof DocsIntegrationsCursorRoute
   '/docs/integrations/openai-sdk': typeof DocsIntegrationsOpenaiSdkRoute
+  '/docs/integrations/opencode': typeof DocsIntegrationsOpencodeRoute
   '/docs/api/': typeof DocsApiIndexRoute
   '/docs/integrations/': typeof DocsIntegrationsIndexRoute
 }
@@ -252,24 +364,36 @@ export interface FileRouteTypes {
     | '/docs'
     | '/faq'
     | '/kontak'
+    | '/llms.txt'
     | '/pricing'
     | '/sitemap.xml'
+    | '/status'
     | '/docs/api-keys'
     | '/docs/authentication'
     | '/docs/billing'
     | '/docs/errors'
     | '/docs/models'
     | '/docs/quickstart'
+    | '/docs/rate-limits'
     | '/models/$'
     | '/docs/'
     | '/models/'
     | '/docs/api/chat-completions'
+    | '/docs/api/decisions'
+    | '/docs/api/embeddings'
     | '/docs/api/messages'
     | '/docs/api/models'
+    | '/docs/guides/caching'
+    | '/docs/guides/long-context-offpeak'
     | '/docs/guides/streaming'
     | '/docs/guides/zdr'
+    | '/docs/integrations/anthropic-sdk'
     | '/docs/integrations/claude-code'
+    | '/docs/integrations/cline'
+    | '/docs/integrations/codex-cli'
+    | '/docs/integrations/cursor'
     | '/docs/integrations/openai-sdk'
+    | '/docs/integrations/opencode'
     | '/docs/api/'
     | '/docs/integrations/'
   fileRoutesByTo: FileRoutesByTo
@@ -278,24 +402,36 @@ export interface FileRouteTypes {
     | '/cara-kerja'
     | '/faq'
     | '/kontak'
+    | '/llms.txt'
     | '/pricing'
     | '/sitemap.xml'
+    | '/status'
     | '/docs/api-keys'
     | '/docs/authentication'
     | '/docs/billing'
     | '/docs/errors'
     | '/docs/models'
     | '/docs/quickstart'
+    | '/docs/rate-limits'
     | '/models/$'
     | '/docs'
     | '/models'
     | '/docs/api/chat-completions'
+    | '/docs/api/decisions'
+    | '/docs/api/embeddings'
     | '/docs/api/messages'
     | '/docs/api/models'
+    | '/docs/guides/caching'
+    | '/docs/guides/long-context-offpeak'
     | '/docs/guides/streaming'
     | '/docs/guides/zdr'
+    | '/docs/integrations/anthropic-sdk'
     | '/docs/integrations/claude-code'
+    | '/docs/integrations/cline'
+    | '/docs/integrations/codex-cli'
+    | '/docs/integrations/cursor'
     | '/docs/integrations/openai-sdk'
+    | '/docs/integrations/opencode'
     | '/docs/api'
     | '/docs/integrations'
   id:
@@ -305,24 +441,36 @@ export interface FileRouteTypes {
     | '/docs'
     | '/faq'
     | '/kontak'
+    | '/llms.txt'
     | '/pricing'
     | '/sitemap.xml'
+    | '/status'
     | '/docs/api-keys'
     | '/docs/authentication'
     | '/docs/billing'
     | '/docs/errors'
     | '/docs/models'
     | '/docs/quickstart'
+    | '/docs/rate-limits'
     | '/models/$'
     | '/docs/'
     | '/models/'
     | '/docs/api/chat-completions'
+    | '/docs/api/decisions'
+    | '/docs/api/embeddings'
     | '/docs/api/messages'
     | '/docs/api/models'
+    | '/docs/guides/caching'
+    | '/docs/guides/long-context-offpeak'
     | '/docs/guides/streaming'
     | '/docs/guides/zdr'
+    | '/docs/integrations/anthropic-sdk'
     | '/docs/integrations/claude-code'
+    | '/docs/integrations/cline'
+    | '/docs/integrations/codex-cli'
+    | '/docs/integrations/cursor'
     | '/docs/integrations/openai-sdk'
+    | '/docs/integrations/opencode'
     | '/docs/api/'
     | '/docs/integrations/'
   fileRoutesById: FileRoutesById
@@ -333,8 +481,10 @@ export interface RootRouteChildren {
   DocsRoute: typeof DocsRouteWithChildren
   FaqRoute: typeof FaqRoute
   KontakRoute: typeof KontakRoute
+  LlmsDottxtRoute: typeof LlmsDottxtRoute
   PricingRoute: typeof PricingRoute
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
+  StatusRoute: typeof StatusRoute
   ModelsSplatRoute: typeof ModelsSplatRoute
   ModelsIndexRoute: typeof ModelsIndexRoute
 }
@@ -376,6 +526,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof KontakRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/llms.txt': {
+      id: '/llms.txt'
+      path: '/llms.txt'
+      fullPath: '/llms.txt'
+      preLoaderRoute: typeof LlmsDottxtRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/pricing': {
       id: '/pricing'
       path: '/pricing'
@@ -388,6 +545,13 @@ declare module '@tanstack/react-router' {
       path: '/sitemap.xml'
       fullPath: '/sitemap.xml'
       preLoaderRoute: typeof SitemapDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/status': {
+      id: '/status'
+      path: '/status'
+      fullPath: '/status'
+      preLoaderRoute: typeof StatusRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/docs/': {
@@ -439,6 +603,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DocsQuickstartRouteImport
       parentRoute: typeof DocsRoute
     }
+    '/docs/rate-limits': {
+      id: '/docs/rate-limits'
+      path: '/rate-limits'
+      fullPath: '/docs/rate-limits'
+      preLoaderRoute: typeof DocsRateLimitsRouteImport
+      parentRoute: typeof DocsRoute
+    }
     '/models/': {
       id: '/models/'
       path: '/models'
@@ -467,6 +638,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DocsApiChatCompletionsRouteImport
       parentRoute: typeof DocsRoute
     }
+    '/docs/api/decisions': {
+      id: '/docs/api/decisions'
+      path: '/api/decisions'
+      fullPath: '/docs/api/decisions'
+      preLoaderRoute: typeof DocsApiDecisionsRouteImport
+      parentRoute: typeof DocsRoute
+    }
+    '/docs/api/embeddings': {
+      id: '/docs/api/embeddings'
+      path: '/api/embeddings'
+      fullPath: '/docs/api/embeddings'
+      preLoaderRoute: typeof DocsApiEmbeddingsRouteImport
+      parentRoute: typeof DocsRoute
+    }
     '/docs/api/messages': {
       id: '/docs/api/messages'
       path: '/api/messages'
@@ -479,6 +664,20 @@ declare module '@tanstack/react-router' {
       path: '/api/models'
       fullPath: '/docs/api/models'
       preLoaderRoute: typeof DocsApiModelsRouteImport
+      parentRoute: typeof DocsRoute
+    }
+    '/docs/guides/caching': {
+      id: '/docs/guides/caching'
+      path: '/guides/caching'
+      fullPath: '/docs/guides/caching'
+      preLoaderRoute: typeof DocsGuidesCachingRouteImport
+      parentRoute: typeof DocsRoute
+    }
+    '/docs/guides/long-context-offpeak': {
+      id: '/docs/guides/long-context-offpeak'
+      path: '/guides/long-context-offpeak'
+      fullPath: '/docs/guides/long-context-offpeak'
+      preLoaderRoute: typeof DocsGuidesLongContextOffpeakRouteImport
       parentRoute: typeof DocsRoute
     }
     '/docs/guides/streaming': {
@@ -502,6 +701,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DocsIntegrationsIndexRouteImport
       parentRoute: typeof DocsRoute
     }
+    '/docs/integrations/anthropic-sdk': {
+      id: '/docs/integrations/anthropic-sdk'
+      path: '/integrations/anthropic-sdk'
+      fullPath: '/docs/integrations/anthropic-sdk'
+      preLoaderRoute: typeof DocsIntegrationsAnthropicSdkRouteImport
+      parentRoute: typeof DocsRoute
+    }
     '/docs/integrations/claude-code': {
       id: '/docs/integrations/claude-code'
       path: '/integrations/claude-code'
@@ -509,11 +715,39 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DocsIntegrationsClaudeCodeRouteImport
       parentRoute: typeof DocsRoute
     }
+    '/docs/integrations/cline': {
+      id: '/docs/integrations/cline'
+      path: '/integrations/cline'
+      fullPath: '/docs/integrations/cline'
+      preLoaderRoute: typeof DocsIntegrationsClineRouteImport
+      parentRoute: typeof DocsRoute
+    }
+    '/docs/integrations/codex-cli': {
+      id: '/docs/integrations/codex-cli'
+      path: '/integrations/codex-cli'
+      fullPath: '/docs/integrations/codex-cli'
+      preLoaderRoute: typeof DocsIntegrationsCodexCliRouteImport
+      parentRoute: typeof DocsRoute
+    }
+    '/docs/integrations/cursor': {
+      id: '/docs/integrations/cursor'
+      path: '/integrations/cursor'
+      fullPath: '/docs/integrations/cursor'
+      preLoaderRoute: typeof DocsIntegrationsCursorRouteImport
+      parentRoute: typeof DocsRoute
+    }
     '/docs/integrations/openai-sdk': {
       id: '/docs/integrations/openai-sdk'
       path: '/integrations/openai-sdk'
       fullPath: '/docs/integrations/openai-sdk'
       preLoaderRoute: typeof DocsIntegrationsOpenaiSdkRouteImport
+      parentRoute: typeof DocsRoute
+    }
+    '/docs/integrations/opencode': {
+      id: '/docs/integrations/opencode'
+      path: '/integrations/opencode'
+      fullPath: '/docs/integrations/opencode'
+      preLoaderRoute: typeof DocsIntegrationsOpencodeRouteImport
       parentRoute: typeof DocsRoute
     }
   }
@@ -526,14 +760,24 @@ interface DocsRouteChildren {
   DocsErrorsRoute: typeof DocsErrorsRoute
   DocsModelsRoute: typeof DocsModelsRoute
   DocsQuickstartRoute: typeof DocsQuickstartRoute
+  DocsRateLimitsRoute: typeof DocsRateLimitsRoute
   DocsIndexRoute: typeof DocsIndexRoute
   DocsApiChatCompletionsRoute: typeof DocsApiChatCompletionsRoute
+  DocsApiDecisionsRoute: typeof DocsApiDecisionsRoute
+  DocsApiEmbeddingsRoute: typeof DocsApiEmbeddingsRoute
   DocsApiMessagesRoute: typeof DocsApiMessagesRoute
   DocsApiModelsRoute: typeof DocsApiModelsRoute
+  DocsGuidesCachingRoute: typeof DocsGuidesCachingRoute
+  DocsGuidesLongContextOffpeakRoute: typeof DocsGuidesLongContextOffpeakRoute
   DocsGuidesStreamingRoute: typeof DocsGuidesStreamingRoute
   DocsGuidesZdrRoute: typeof DocsGuidesZdrRoute
+  DocsIntegrationsAnthropicSdkRoute: typeof DocsIntegrationsAnthropicSdkRoute
   DocsIntegrationsClaudeCodeRoute: typeof DocsIntegrationsClaudeCodeRoute
+  DocsIntegrationsClineRoute: typeof DocsIntegrationsClineRoute
+  DocsIntegrationsCodexCliRoute: typeof DocsIntegrationsCodexCliRoute
+  DocsIntegrationsCursorRoute: typeof DocsIntegrationsCursorRoute
   DocsIntegrationsOpenaiSdkRoute: typeof DocsIntegrationsOpenaiSdkRoute
+  DocsIntegrationsOpencodeRoute: typeof DocsIntegrationsOpencodeRoute
   DocsApiIndexRoute: typeof DocsApiIndexRoute
   DocsIntegrationsIndexRoute: typeof DocsIntegrationsIndexRoute
 }
@@ -545,14 +789,24 @@ const DocsRouteChildren: DocsRouteChildren = {
   DocsErrorsRoute: DocsErrorsRoute,
   DocsModelsRoute: DocsModelsRoute,
   DocsQuickstartRoute: DocsQuickstartRoute,
+  DocsRateLimitsRoute: DocsRateLimitsRoute,
   DocsIndexRoute: DocsIndexRoute,
   DocsApiChatCompletionsRoute: DocsApiChatCompletionsRoute,
+  DocsApiDecisionsRoute: DocsApiDecisionsRoute,
+  DocsApiEmbeddingsRoute: DocsApiEmbeddingsRoute,
   DocsApiMessagesRoute: DocsApiMessagesRoute,
   DocsApiModelsRoute: DocsApiModelsRoute,
+  DocsGuidesCachingRoute: DocsGuidesCachingRoute,
+  DocsGuidesLongContextOffpeakRoute: DocsGuidesLongContextOffpeakRoute,
   DocsGuidesStreamingRoute: DocsGuidesStreamingRoute,
   DocsGuidesZdrRoute: DocsGuidesZdrRoute,
+  DocsIntegrationsAnthropicSdkRoute: DocsIntegrationsAnthropicSdkRoute,
   DocsIntegrationsClaudeCodeRoute: DocsIntegrationsClaudeCodeRoute,
+  DocsIntegrationsClineRoute: DocsIntegrationsClineRoute,
+  DocsIntegrationsCodexCliRoute: DocsIntegrationsCodexCliRoute,
+  DocsIntegrationsCursorRoute: DocsIntegrationsCursorRoute,
   DocsIntegrationsOpenaiSdkRoute: DocsIntegrationsOpenaiSdkRoute,
+  DocsIntegrationsOpencodeRoute: DocsIntegrationsOpencodeRoute,
   DocsApiIndexRoute: DocsApiIndexRoute,
   DocsIntegrationsIndexRoute: DocsIntegrationsIndexRoute,
 }
@@ -565,8 +819,10 @@ const rootRouteChildren: RootRouteChildren = {
   DocsRoute: DocsRouteWithChildren,
   FaqRoute: FaqRoute,
   KontakRoute: KontakRoute,
+  LlmsDottxtRoute: LlmsDottxtRoute,
   PricingRoute: PricingRoute,
   SitemapDotxmlRoute: SitemapDotxmlRoute,
+  StatusRoute: StatusRoute,
   ModelsSplatRoute: ModelsSplatRoute,
   ModelsIndexRoute: ModelsIndexRoute,
 }

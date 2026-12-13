@@ -22,6 +22,11 @@ function Page() {
         cards={[
           { href: '/docs/integrations/claude-code', title: 'Claude Code', desc: 'Agent coding di terminal, lewat endpoint Anthropic Messages.' },
           { href: '/docs/integrations/openai-sdk', title: 'OpenAI SDK', desc: 'Python dan JavaScript/TypeScript, cukup ganti base URL dan key.' },
+          { href: '/docs/integrations/anthropic-sdk', title: 'Anthropic SDK', desc: 'Python dan TypeScript, base URL tanpa /v1.' },
+          { href: '/docs/integrations/codex-cli', title: 'Codex CLI', desc: 'Agent coding di terminal dari OpenAI, lewat endpoint Responses.' },
+          { href: '/docs/integrations/opencode', title: 'OpenCode', desc: 'Agent coding di terminal, sebagai provider OpenAI-compatible.' },
+          { href: '/docs/integrations/cursor', title: 'Cursor', desc: 'Editor AI, lewat override OpenAI Base URL.' },
+          { href: '/docs/integrations/cline', title: 'Cline, Roo & Kilo', desc: 'Ekstensi agent VS Code dengan provider OpenAI Compatible.' },
         ]}
       />
       <H2 id="protokol">Protokol per jenis tool</H2>
@@ -32,10 +37,7 @@ function Page() {
           ['Format Anthropic (Messages)', <code key="a">https://api.kukerjain.dev</code>, <a key="b" href="/docs/api/messages">Messages</a>],
         ]}
       />
-      <p>
-        Panduan untuk Codex CLI, OpenCode, Cursor, Cline, dan Anthropic SDK menyusul setelah diuji. Sementara itu, tool OpenAI-compatible
-        biasanya cukup diisi base URL, API key, dan Model ID.
-      </p>
+      <p>Tool lain yang mendukung provider OpenAI-compatible biasanya cukup diisi base URL, API key, dan Model ID.</p>
     </>
   )
 }

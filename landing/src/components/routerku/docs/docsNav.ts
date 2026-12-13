@@ -48,11 +48,11 @@ export const DOCS_NAV: NavGroup[] = [
       { title: 'Semua integrasi', href: '/docs/integrations', icon: 'plug', ready: true },
       { title: 'Claude Code', href: '/docs/integrations/claude-code', icon: 'terminal', ready: true },
       { title: 'OpenAI SDK', href: '/docs/integrations/openai-sdk', icon: 'plug', ready: true },
-      { title: 'Codex CLI', href: '/docs/integrations/codex-cli', icon: 'terminal', ready: false },
-      { title: 'OpenCode', href: '/docs/integrations/opencode', icon: 'terminal', ready: false },
-      { title: 'Cursor', href: '/docs/integrations/cursor', icon: 'plug', ready: false },
-      { title: 'Cline, Roo & Kilo', href: '/docs/integrations/cline', icon: 'plug', ready: false },
-      { title: 'Anthropic SDK', href: '/docs/integrations/anthropic-sdk', icon: 'plug', ready: false },
+      { title: 'Codex CLI', href: '/docs/integrations/codex-cli', icon: 'terminal', ready: true },
+      { title: 'OpenCode', href: '/docs/integrations/opencode', icon: 'terminal', ready: true },
+      { title: 'Cursor', href: '/docs/integrations/cursor', icon: 'plug', ready: true },
+      { title: 'Cline, Roo & Kilo', href: '/docs/integrations/cline', icon: 'plug', ready: true },
+      { title: 'Anthropic SDK', href: '/docs/integrations/anthropic-sdk', icon: 'plug', ready: true },
     ],
   },
   {
@@ -65,8 +65,8 @@ export const DOCS_NAV: NavGroup[] = [
       { title: 'Streaming', href: '/docs/guides/streaming', icon: 'stream', ready: true },
       { title: 'Error', href: '/docs/errors', icon: 'warning', ready: true },
       { title: 'Responses', href: '/docs/api/responses', icon: 'code', ready: false },
-      { title: 'Embeddings', href: '/docs/api/embeddings', icon: 'code', ready: false },
-      { title: 'Decisions', href: '/docs/api/decisions', icon: 'code', ready: false },
+      { title: 'Embeddings', href: '/docs/api/embeddings', icon: 'code', ready: true },
+      { title: 'Decisions', href: '/docs/api/decisions', icon: 'code', ready: true },
     ],
   },
   {
@@ -74,9 +74,9 @@ export const DOCS_NAV: NavGroup[] = [
     items: [
       { title: 'Saldo & top-up', href: '/docs/billing', icon: 'wallet', ready: true },
       { title: 'ZDR', href: '/docs/guides/zdr', icon: 'shield', ready: true },
-      { title: 'Batas laju', href: '/docs/rate-limits', icon: 'gauge', ready: false },
-      { title: 'Prompt caching', href: '/docs/guides/caching', icon: 'database', ready: false },
-      { title: 'Konteks panjang & off-peak', href: '/docs/guides/long-context-offpeak', icon: 'database', ready: false },
+      { title: 'Batas laju', href: '/docs/rate-limits', icon: 'gauge', ready: true },
+      { title: 'Prompt caching', href: '/docs/guides/caching', icon: 'database', ready: true },
+      { title: 'Konteks panjang & off-peak', href: '/docs/guides/long-context-offpeak', icon: 'database', ready: true },
     ],
   },
   {
@@ -119,7 +119,7 @@ export function prevNext(pathname: string): { prev: NavItem | null; next: NavIte
 }
 
 /** Rute statis non-docs yang masuk sitemap. */
-export const STATIC_SITEMAP_PATHS = ['/', '/pricing', '/models', '/cara-kerja', '/faq', '/kontak']
+export const STATIC_SITEMAP_PATHS = ['/', '/pricing', '/models', '/cara-kerja', '/faq', '/kontak', '/status']
 
 /** Tujuan tautan "daftar model" dari halaman docs. */
 export const CATALOG_HREF = '/models'
