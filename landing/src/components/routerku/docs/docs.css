@@ -179,3 +179,13 @@
 .rk-dc-nf-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; justify-content: center; }
 
 @media (prefers-reduced-motion: reduce) { .rk-dc * { transition: none !important; } }
+
+/* ---------- langkah bernomor ---------- */
+.rk-dc-article .rk-dc-steps { counter-reset: step; list-style: none; padding: 0; margin: 0 0 1.5rem; }
+.rk-dc-article .rk-dc-steps > li { position: relative; counter-increment: step; padding: 0 0 1.25rem 2.75rem; margin: 0; }
+.rk-dc-article .rk-dc-steps > li::before { content: counter(step); position: absolute; left: 0; top: 0; display: grid; place-items: center; width: 1.875rem; height: 1.875rem; border-radius: 999px; background: var(--kj-surface-accent); color: var(--kj-brand); font-size: 0.8125rem; font-weight: 600; }
+.rk-dc-article .rk-dc-steps > li::after { content: ''; position: absolute; left: 0.9rem; top: 2.25rem; bottom: 0.25rem; width: 1px; background: var(--kj-border); }
+.rk-dc-article .rk-dc-steps > li:last-child::after { display: none; }
+.rk-dc-article .rk-dc-steps > li > strong:first-child { display: block; margin-bottom: 0.25rem; font-size: 1rem; color: var(--kj-fg); }
+.rk-dc-article .rk-dc-steps .rk-dc-code, .rk-dc-article .rk-dc-steps .rk-dc-callout { margin-top: 0.75rem; }
+.rk-dc-article .rk-dc-help { margin: 2.5rem 0 0; font-size: 0.875rem; color: var(--kj-text-muted); }

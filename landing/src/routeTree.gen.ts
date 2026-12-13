@@ -14,6 +14,21 @@ import { Route as DocsRouteImport } from './routes/docs'
 import { Route as PricingRouteImport } from './routes/pricing'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as DocsIndexRouteImport } from './routes/docs.index'
+import { Route as DocsApiKeysRouteImport } from './routes/docs.api-keys'
+import { Route as DocsAuthenticationRouteImport } from './routes/docs.authentication'
+import { Route as DocsBillingRouteImport } from './routes/docs.billing'
+import { Route as DocsErrorsRouteImport } from './routes/docs.errors'
+import { Route as DocsModelsRouteImport } from './routes/docs.models'
+import { Route as DocsQuickstartRouteImport } from './routes/docs.quickstart'
+import { Route as DocsApiIndexRouteImport } from './routes/docs.api.index'
+import { Route as DocsApiChatCompletionsRouteImport } from './routes/docs.api.chat-completions'
+import { Route as DocsApiMessagesRouteImport } from './routes/docs.api.messages'
+import { Route as DocsApiModelsRouteImport } from './routes/docs.api.models'
+import { Route as DocsGuidesStreamingRouteImport } from './routes/docs.guides.streaming'
+import { Route as DocsGuidesZdrRouteImport } from './routes/docs.guides.zdr'
+import { Route as DocsIntegrationsIndexRouteImport } from './routes/docs.integrations.index'
+import { Route as DocsIntegrationsClaudeCodeRouteImport } from './routes/docs.integrations.claude-code'
+import { Route as DocsIntegrationsOpenaiSdkRouteImport } from './routes/docs.integrations.openai-sdk'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -40,19 +55,126 @@ const DocsIndexRoute = DocsIndexRouteImport.update({
   path: '/',
   getParentRoute: () => DocsRoute,
 } as any)
+const DocsApiKeysRoute = DocsApiKeysRouteImport.update({
+  id: '/api-keys',
+  path: '/api-keys',
+  getParentRoute: () => DocsRoute,
+} as any)
+const DocsAuthenticationRoute = DocsAuthenticationRouteImport.update({
+  id: '/authentication',
+  path: '/authentication',
+  getParentRoute: () => DocsRoute,
+} as any)
+const DocsBillingRoute = DocsBillingRouteImport.update({
+  id: '/billing',
+  path: '/billing',
+  getParentRoute: () => DocsRoute,
+} as any)
+const DocsErrorsRoute = DocsErrorsRouteImport.update({
+  id: '/errors',
+  path: '/errors',
+  getParentRoute: () => DocsRoute,
+} as any)
+const DocsModelsRoute = DocsModelsRouteImport.update({
+  id: '/models',
+  path: '/models',
+  getParentRoute: () => DocsRoute,
+} as any)
+const DocsQuickstartRoute = DocsQuickstartRouteImport.update({
+  id: '/quickstart',
+  path: '/quickstart',
+  getParentRoute: () => DocsRoute,
+} as any)
+const DocsApiIndexRoute = DocsApiIndexRouteImport.update({
+  id: '/api/',
+  path: '/api/',
+  getParentRoute: () => DocsRoute,
+} as any)
+const DocsApiChatCompletionsRoute = DocsApiChatCompletionsRouteImport.update({
+  id: '/api/chat-completions',
+  path: '/api/chat-completions',
+  getParentRoute: () => DocsRoute,
+} as any)
+const DocsApiMessagesRoute = DocsApiMessagesRouteImport.update({
+  id: '/api/messages',
+  path: '/api/messages',
+  getParentRoute: () => DocsRoute,
+} as any)
+const DocsApiModelsRoute = DocsApiModelsRouteImport.update({
+  id: '/api/models',
+  path: '/api/models',
+  getParentRoute: () => DocsRoute,
+} as any)
+const DocsGuidesStreamingRoute = DocsGuidesStreamingRouteImport.update({
+  id: '/guides/streaming',
+  path: '/guides/streaming',
+  getParentRoute: () => DocsRoute,
+} as any)
+const DocsGuidesZdrRoute = DocsGuidesZdrRouteImport.update({
+  id: '/guides/zdr',
+  path: '/guides/zdr',
+  getParentRoute: () => DocsRoute,
+} as any)
+const DocsIntegrationsIndexRoute = DocsIntegrationsIndexRouteImport.update({
+  id: '/integrations/',
+  path: '/integrations/',
+  getParentRoute: () => DocsRoute,
+} as any)
+const DocsIntegrationsClaudeCodeRoute =
+  DocsIntegrationsClaudeCodeRouteImport.update({
+    id: '/integrations/claude-code',
+    path: '/integrations/claude-code',
+    getParentRoute: () => DocsRoute,
+  } as any)
+const DocsIntegrationsOpenaiSdkRoute =
+  DocsIntegrationsOpenaiSdkRouteImport.update({
+    id: '/integrations/openai-sdk',
+    path: '/integrations/openai-sdk',
+    getParentRoute: () => DocsRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/docs': typeof DocsRouteWithChildren
   '/pricing': typeof PricingRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/docs/api-keys': typeof DocsApiKeysRoute
+  '/docs/authentication': typeof DocsAuthenticationRoute
+  '/docs/billing': typeof DocsBillingRoute
+  '/docs/errors': typeof DocsErrorsRoute
+  '/docs/models': typeof DocsModelsRoute
+  '/docs/quickstart': typeof DocsQuickstartRoute
   '/docs/': typeof DocsIndexRoute
+  '/docs/api/chat-completions': typeof DocsApiChatCompletionsRoute
+  '/docs/api/messages': typeof DocsApiMessagesRoute
+  '/docs/api/models': typeof DocsApiModelsRoute
+  '/docs/guides/streaming': typeof DocsGuidesStreamingRoute
+  '/docs/guides/zdr': typeof DocsGuidesZdrRoute
+  '/docs/integrations/claude-code': typeof DocsIntegrationsClaudeCodeRoute
+  '/docs/integrations/openai-sdk': typeof DocsIntegrationsOpenaiSdkRoute
+  '/docs/api/': typeof DocsApiIndexRoute
+  '/docs/integrations/': typeof DocsIntegrationsIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/pricing': typeof PricingRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/docs/api-keys': typeof DocsApiKeysRoute
+  '/docs/authentication': typeof DocsAuthenticationRoute
+  '/docs/billing': typeof DocsBillingRoute
+  '/docs/errors': typeof DocsErrorsRoute
+  '/docs/models': typeof DocsModelsRoute
+  '/docs/quickstart': typeof DocsQuickstartRoute
   '/docs': typeof DocsIndexRoute
+  '/docs/api/chat-completions': typeof DocsApiChatCompletionsRoute
+  '/docs/api/messages': typeof DocsApiMessagesRoute
+  '/docs/api/models': typeof DocsApiModelsRoute
+  '/docs/guides/streaming': typeof DocsGuidesStreamingRoute
+  '/docs/guides/zdr': typeof DocsGuidesZdrRoute
+  '/docs/integrations/claude-code': typeof DocsIntegrationsClaudeCodeRoute
+  '/docs/integrations/openai-sdk': typeof DocsIntegrationsOpenaiSdkRoute
+  '/docs/api': typeof DocsApiIndexRoute
+  '/docs/integrations': typeof DocsIntegrationsIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -60,14 +182,89 @@ export interface FileRoutesById {
   '/docs': typeof DocsRouteWithChildren
   '/pricing': typeof PricingRoute
   '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/docs/api-keys': typeof DocsApiKeysRoute
+  '/docs/authentication': typeof DocsAuthenticationRoute
+  '/docs/billing': typeof DocsBillingRoute
+  '/docs/errors': typeof DocsErrorsRoute
+  '/docs/models': typeof DocsModelsRoute
+  '/docs/quickstart': typeof DocsQuickstartRoute
   '/docs/': typeof DocsIndexRoute
+  '/docs/api/chat-completions': typeof DocsApiChatCompletionsRoute
+  '/docs/api/messages': typeof DocsApiMessagesRoute
+  '/docs/api/models': typeof DocsApiModelsRoute
+  '/docs/guides/streaming': typeof DocsGuidesStreamingRoute
+  '/docs/guides/zdr': typeof DocsGuidesZdrRoute
+  '/docs/integrations/claude-code': typeof DocsIntegrationsClaudeCodeRoute
+  '/docs/integrations/openai-sdk': typeof DocsIntegrationsOpenaiSdkRoute
+  '/docs/api/': typeof DocsApiIndexRoute
+  '/docs/integrations/': typeof DocsIntegrationsIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/docs' | '/pricing' | '/sitemap.xml' | '/docs/'
+  fullPaths:
+    | '/'
+    | '/docs'
+    | '/pricing'
+    | '/sitemap.xml'
+    | '/docs/api-keys'
+    | '/docs/authentication'
+    | '/docs/billing'
+    | '/docs/errors'
+    | '/docs/models'
+    | '/docs/quickstart'
+    | '/docs/'
+    | '/docs/api/chat-completions'
+    | '/docs/api/messages'
+    | '/docs/api/models'
+    | '/docs/guides/streaming'
+    | '/docs/guides/zdr'
+    | '/docs/integrations/claude-code'
+    | '/docs/integrations/openai-sdk'
+    | '/docs/api/'
+    | '/docs/integrations/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/pricing' | '/sitemap.xml' | '/docs'
-  id: '__root__' | '/' | '/docs' | '/pricing' | '/sitemap.xml' | '/docs/'
+  to:
+    | '/'
+    | '/pricing'
+    | '/sitemap.xml'
+    | '/docs/api-keys'
+    | '/docs/authentication'
+    | '/docs/billing'
+    | '/docs/errors'
+    | '/docs/models'
+    | '/docs/quickstart'
+    | '/docs'
+    | '/docs/api/chat-completions'
+    | '/docs/api/messages'
+    | '/docs/api/models'
+    | '/docs/guides/streaming'
+    | '/docs/guides/zdr'
+    | '/docs/integrations/claude-code'
+    | '/docs/integrations/openai-sdk'
+    | '/docs/api'
+    | '/docs/integrations'
+  id:
+    | '__root__'
+    | '/'
+    | '/docs'
+    | '/pricing'
+    | '/sitemap.xml'
+    | '/docs/api-keys'
+    | '/docs/authentication'
+    | '/docs/billing'
+    | '/docs/errors'
+    | '/docs/models'
+    | '/docs/quickstart'
+    | '/docs/'
+    | '/docs/api/chat-completions'
+    | '/docs/api/messages'
+    | '/docs/api/models'
+    | '/docs/guides/streaming'
+    | '/docs/guides/zdr'
+    | '/docs/integrations/claude-code'
+    | '/docs/integrations/openai-sdk'
+    | '/docs/api/'
+    | '/docs/integrations/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -114,15 +311,150 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DocsIndexRouteImport
       parentRoute: typeof DocsRoute
     }
+    '/docs/api-keys': {
+      id: '/docs/api-keys'
+      path: '/api-keys'
+      fullPath: '/docs/api-keys'
+      preLoaderRoute: typeof DocsApiKeysRouteImport
+      parentRoute: typeof DocsRoute
+    }
+    '/docs/authentication': {
+      id: '/docs/authentication'
+      path: '/authentication'
+      fullPath: '/docs/authentication'
+      preLoaderRoute: typeof DocsAuthenticationRouteImport
+      parentRoute: typeof DocsRoute
+    }
+    '/docs/billing': {
+      id: '/docs/billing'
+      path: '/billing'
+      fullPath: '/docs/billing'
+      preLoaderRoute: typeof DocsBillingRouteImport
+      parentRoute: typeof DocsRoute
+    }
+    '/docs/errors': {
+      id: '/docs/errors'
+      path: '/errors'
+      fullPath: '/docs/errors'
+      preLoaderRoute: typeof DocsErrorsRouteImport
+      parentRoute: typeof DocsRoute
+    }
+    '/docs/models': {
+      id: '/docs/models'
+      path: '/models'
+      fullPath: '/docs/models'
+      preLoaderRoute: typeof DocsModelsRouteImport
+      parentRoute: typeof DocsRoute
+    }
+    '/docs/quickstart': {
+      id: '/docs/quickstart'
+      path: '/quickstart'
+      fullPath: '/docs/quickstart'
+      preLoaderRoute: typeof DocsQuickstartRouteImport
+      parentRoute: typeof DocsRoute
+    }
+    '/docs/api/': {
+      id: '/docs/api/'
+      path: '/api'
+      fullPath: '/docs/api/'
+      preLoaderRoute: typeof DocsApiIndexRouteImport
+      parentRoute: typeof DocsRoute
+    }
+    '/docs/api/chat-completions': {
+      id: '/docs/api/chat-completions'
+      path: '/api/chat-completions'
+      fullPath: '/docs/api/chat-completions'
+      preLoaderRoute: typeof DocsApiChatCompletionsRouteImport
+      parentRoute: typeof DocsRoute
+    }
+    '/docs/api/messages': {
+      id: '/docs/api/messages'
+      path: '/api/messages'
+      fullPath: '/docs/api/messages'
+      preLoaderRoute: typeof DocsApiMessagesRouteImport
+      parentRoute: typeof DocsRoute
+    }
+    '/docs/api/models': {
+      id: '/docs/api/models'
+      path: '/api/models'
+      fullPath: '/docs/api/models'
+      preLoaderRoute: typeof DocsApiModelsRouteImport
+      parentRoute: typeof DocsRoute
+    }
+    '/docs/guides/streaming': {
+      id: '/docs/guides/streaming'
+      path: '/guides/streaming'
+      fullPath: '/docs/guides/streaming'
+      preLoaderRoute: typeof DocsGuidesStreamingRouteImport
+      parentRoute: typeof DocsRoute
+    }
+    '/docs/guides/zdr': {
+      id: '/docs/guides/zdr'
+      path: '/guides/zdr'
+      fullPath: '/docs/guides/zdr'
+      preLoaderRoute: typeof DocsGuidesZdrRouteImport
+      parentRoute: typeof DocsRoute
+    }
+    '/docs/integrations/': {
+      id: '/docs/integrations/'
+      path: '/integrations'
+      fullPath: '/docs/integrations/'
+      preLoaderRoute: typeof DocsIntegrationsIndexRouteImport
+      parentRoute: typeof DocsRoute
+    }
+    '/docs/integrations/claude-code': {
+      id: '/docs/integrations/claude-code'
+      path: '/integrations/claude-code'
+      fullPath: '/docs/integrations/claude-code'
+      preLoaderRoute: typeof DocsIntegrationsClaudeCodeRouteImport
+      parentRoute: typeof DocsRoute
+    }
+    '/docs/integrations/openai-sdk': {
+      id: '/docs/integrations/openai-sdk'
+      path: '/integrations/openai-sdk'
+      fullPath: '/docs/integrations/openai-sdk'
+      preLoaderRoute: typeof DocsIntegrationsOpenaiSdkRouteImport
+      parentRoute: typeof DocsRoute
+    }
   }
 }
 
 interface DocsRouteChildren {
+  DocsApiKeysRoute: typeof DocsApiKeysRoute
+  DocsAuthenticationRoute: typeof DocsAuthenticationRoute
+  DocsBillingRoute: typeof DocsBillingRoute
+  DocsErrorsRoute: typeof DocsErrorsRoute
+  DocsModelsRoute: typeof DocsModelsRoute
+  DocsQuickstartRoute: typeof DocsQuickstartRoute
   DocsIndexRoute: typeof DocsIndexRoute
+  DocsApiChatCompletionsRoute: typeof DocsApiChatCompletionsRoute
+  DocsApiMessagesRoute: typeof DocsApiMessagesRoute
+  DocsApiModelsRoute: typeof DocsApiModelsRoute
+  DocsGuidesStreamingRoute: typeof DocsGuidesStreamingRoute
+  DocsGuidesZdrRoute: typeof DocsGuidesZdrRoute
+  DocsIntegrationsClaudeCodeRoute: typeof DocsIntegrationsClaudeCodeRoute
+  DocsIntegrationsOpenaiSdkRoute: typeof DocsIntegrationsOpenaiSdkRoute
+  DocsApiIndexRoute: typeof DocsApiIndexRoute
+  DocsIntegrationsIndexRoute: typeof DocsIntegrationsIndexRoute
 }
 
 const DocsRouteChildren: DocsRouteChildren = {
+  DocsApiKeysRoute: DocsApiKeysRoute,
+  DocsAuthenticationRoute: DocsAuthenticationRoute,
+  DocsBillingRoute: DocsBillingRoute,
+  DocsErrorsRoute: DocsErrorsRoute,
+  DocsModelsRoute: DocsModelsRoute,
+  DocsQuickstartRoute: DocsQuickstartRoute,
   DocsIndexRoute: DocsIndexRoute,
+  DocsApiChatCompletionsRoute: DocsApiChatCompletionsRoute,
+  DocsApiMessagesRoute: DocsApiMessagesRoute,
+  DocsApiModelsRoute: DocsApiModelsRoute,
+  DocsGuidesStreamingRoute: DocsGuidesStreamingRoute,
+  DocsGuidesZdrRoute: DocsGuidesZdrRoute,
+  DocsIntegrationsClaudeCodeRoute: DocsIntegrationsClaudeCodeRoute,
+  DocsIntegrationsOpenaiSdkRoute: DocsIntegrationsOpenaiSdkRoute,
+  DocsApiIndexRoute: DocsApiIndexRoute,
+  DocsIntegrationsIndexRoute: DocsIntegrationsIndexRoute,
 }
 
 const DocsRouteWithChildren = DocsRoute._addFileChildren(DocsRouteChildren)

@@ -36,17 +36,18 @@ export const DOCS_NAV: NavGroup[] = [
     title: 'Mulai',
     items: [
       { title: 'Dasar API', href: '/docs', icon: 'book', ready: true },
-      { title: 'Quickstart', href: '/docs/quickstart', icon: 'rocket', ready: false },
-      { title: 'Model & Model ID', href: '/docs/models', icon: 'cube', ready: false },
-      { title: 'Autentikasi', href: '/docs/authentication', icon: 'lock', ready: false },
-      { title: 'API key', href: '/docs/api-keys', icon: 'key', ready: false },
+      { title: 'Quickstart', href: '/docs/quickstart', icon: 'rocket', ready: true },
+      { title: 'Model & Model ID', href: '/docs/models', icon: 'cube', ready: true },
+      { title: 'Autentikasi', href: '/docs/authentication', icon: 'lock', ready: true },
+      { title: 'API key', href: '/docs/api-keys', icon: 'key', ready: true },
     ],
   },
   {
     title: 'Setup per aplikasi',
     items: [
-      { title: 'Claude Code', href: '/docs/integrations/claude-code', icon: 'terminal', ready: false },
-      { title: 'OpenAI SDK', href: '/docs/integrations/openai-sdk', icon: 'plug', ready: false },
+      { title: 'Semua integrasi', href: '/docs/integrations', icon: 'plug', ready: true },
+      { title: 'Claude Code', href: '/docs/integrations/claude-code', icon: 'terminal', ready: true },
+      { title: 'OpenAI SDK', href: '/docs/integrations/openai-sdk', icon: 'plug', ready: true },
       { title: 'Codex CLI', href: '/docs/integrations/codex-cli', icon: 'terminal', ready: false },
       { title: 'OpenCode', href: '/docs/integrations/opencode', icon: 'terminal', ready: false },
       { title: 'Cursor', href: '/docs/integrations/cursor', icon: 'plug', ready: false },
@@ -57,12 +58,12 @@ export const DOCS_NAV: NavGroup[] = [
   {
     title: 'Referensi API',
     items: [
-      { title: 'Gambaran API', href: '/docs/api', icon: 'code', ready: false },
-      { title: 'Chat Completions', href: '/docs/api/chat-completions', icon: 'code', ready: false },
-      { title: 'Messages', href: '/docs/api/messages', icon: 'code', ready: false },
-      { title: 'Models', href: '/docs/api/models', icon: 'list', ready: false },
-      { title: 'Streaming', href: '/docs/guides/streaming', icon: 'stream', ready: false },
-      { title: 'Error', href: '/docs/errors', icon: 'warning', ready: false },
+      { title: 'Gambaran API', href: '/docs/api', icon: 'code', ready: true },
+      { title: 'Chat Completions', href: '/docs/api/chat-completions', icon: 'code', ready: true },
+      { title: 'Messages', href: '/docs/api/messages', icon: 'code', ready: true },
+      { title: 'Models', href: '/docs/api/models', icon: 'list', ready: true },
+      { title: 'Streaming', href: '/docs/guides/streaming', icon: 'stream', ready: true },
+      { title: 'Error', href: '/docs/errors', icon: 'warning', ready: true },
       { title: 'Responses', href: '/docs/api/responses', icon: 'code', ready: false },
       { title: 'Embeddings', href: '/docs/api/embeddings', icon: 'code', ready: false },
       { title: 'Decisions', href: '/docs/api/decisions', icon: 'code', ready: false },
@@ -71,8 +72,8 @@ export const DOCS_NAV: NavGroup[] = [
   {
     title: 'Pemakaian & tagihan',
     items: [
-      { title: 'Saldo & top-up', href: '/docs/billing', icon: 'wallet', ready: false },
-      { title: 'ZDR', href: '/docs/guides/zdr', icon: 'shield', ready: false },
+      { title: 'Saldo & top-up', href: '/docs/billing', icon: 'wallet', ready: true },
+      { title: 'ZDR', href: '/docs/guides/zdr', icon: 'shield', ready: true },
       { title: 'Batas laju', href: '/docs/rate-limits', icon: 'gauge', ready: false },
       { title: 'Prompt caching', href: '/docs/guides/caching', icon: 'database', ready: false },
       { title: 'Konteks panjang & off-peak', href: '/docs/guides/long-context-offpeak', icon: 'database', ready: false },
@@ -119,3 +120,6 @@ export function prevNext(pathname: string): { prev: NavItem | null; next: NavIte
 
 /** Rute statis non-docs yang masuk sitemap. */
 export const STATIC_SITEMAP_PATHS = ['/', '/pricing']
+
+/** Tujuan tautan "daftar model" dari halaman docs. */
+export const CATALOG_HREF = '/pricing'

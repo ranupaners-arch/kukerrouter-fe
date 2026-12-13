@@ -7,6 +7,7 @@ import Breadcrumb from './Breadcrumb'
 import DocsSidebar from './DocsSidebar'
 import DocsToc from './DocsToc'
 import PrevNext from './PrevNext'
+import PageFooter from './PageFooter'
 import { findNav } from './docsNav'
 import './docs.css'
 
@@ -117,6 +118,7 @@ export default function DocsLayout({ children }: { children: ReactNode }) {
           <article className="rk-dc-article" data-docs-article>
             <Breadcrumb pathname={pathname} />
             {children}
+            <PageFooter />
             <PrevNext pathname={pathname} />
           </article>
         </main>
