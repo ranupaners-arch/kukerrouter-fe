@@ -8,6 +8,9 @@ import './homeHeader.css'
 // Header routerKu: bar penuh yang menempel di tepi atas (tidak mengambang), sticky.
 // Garis tipis dan blur latar baru muncul setelah halaman digulir.
 // theme: 'light' untuk hero terang (home), 'dark' untuk hero gelap (pricing).
+// Menu aktif: halaman persis, atau sub-halaman untuk menu yang punya bagian (mis. /docs/...)
+const isCurrent = (href: string, path: string) => href === path || (href.startsWith('/') && !href.includes('#') && href !== '/' && path.startsWith(href + '/'))
+
 export default function HomeHeader({ theme = 'light' }: { theme?: 'light' | 'dark' }) {
   const ref = useRef<HTMLElement>(null)
   const toggleRef = useRef<HTMLButtonElement>(null)
@@ -87,7 +90,7 @@ export default function HomeHeader({ theme = 'light' }: { theme?: 'light' | 'dar
           <ul role="list">
             {NAV_ITEMS.map(([label, href]) => (
               <li key={label}>
-                <a href={href} aria-current={href === pathname ? 'page' : undefined}>
+                <a href={href} aria-current={isCurrent(href, pathname) ? 'page' : undefined}>
                   <span>{label}</span>
                 </a>
               </li>
