@@ -1,12 +1,122 @@
-// @ts-nocheck
-/* eslint-disable */
-import { useState } from 'react'
-import HomeMobileNav from '../routerku/HomeMobileNav'
+import { useEffect, useRef, useState } from 'react'
+import { useRouterState } from '@tanstack/react-router'
+import HomeMobileNav, { LOGIN_URL, NAV_ITEMS, REGISTER_URL } from './HomeMobileNav'
+import './homeHeader.css'
 
-// Header home routerKu (bentuk header Clerk, nav disederhanakan)
-// theme: 'light' untuk hero terang (home), 'dark' untuk hero gelap (pricing)
+// Header routerKu: bar penuh yang menempel di tepi atas (tidak mengambang), sticky.
+// Garis tipis dan blur latar baru muncul setelah halaman digulir.
+// theme: 'light' untuk hero terang (home), 'dark' untuk hero gelap (pricing).
 export default function HomeHeader({ theme = 'light' }: { theme?: 'light' | 'dark' }) {
-  const [open, setOpen] = useState<string | null>(null)
-  const [mobile, setMobile] = useState(false)
-  return (<header id={"header"} className={"sticky top-2 isolate mt-(--header-mt-mobile,var(--header-mt,0)) h-fit w-full md:mt-(--header-mt,0)! " + theme} style={{"--header-mt-mobile":"var(--header-mt, 0)","zIndex":"50"}}><div className={"header-background relative z-40"}><div className={"pointer-events-none absolute inset-0 top-[-0.5rem] -z-10"} style={{"height":"3.15rem","--mask-opacity":"1"}} data-clerk-reveal={"height:3.15rem;--mask-opacity:0"}><div className={""} style={{"position":"relative","width":"100%","height":"100%"}}><div className={"pointer-events-none absolute inset-0"} style={{"backdropFilter":"blur(1px)","WebkitBackdropFilter":"blur(1px)","maskImage":"linear-gradient(to bottom, rgba(0, 0, 0, var(--mask-opacity, 1)) 40%, rgba(0, 0, 0, 0) 100%)","WebkitMaskImage":"linear-gradient(to bottom, rgba(0, 0, 0, var(--mask-opacity, 1)) 40%, rgba(0, 0, 0, 0) 100%)"}} aria-hidden={"true"}></div><div className={"pointer-events-none absolute inset-0"} style={{"backdropFilter":"blur(1px)","WebkitBackdropFilter":"blur(1px)","maskImage":"linear-gradient(to bottom, rgba(0, 0, 0, var(--mask-opacity, 1)) 40%, rgba(0, 0, 0, 0) 95%)","WebkitMaskImage":"linear-gradient(to bottom, rgba(0, 0, 0, var(--mask-opacity, 1)) 40%, rgba(0, 0, 0, 0) 95%)"}} aria-hidden={"true"}></div><div className={"pointer-events-none absolute inset-0"} style={{"backdropFilter":"blur(2px)","WebkitBackdropFilter":"blur(2px)","maskImage":"linear-gradient(to bottom, rgba(0, 0, 0, var(--mask-opacity, 1)) 40%, rgba(0, 0, 0, 0) 90%)","WebkitMaskImage":"linear-gradient(to bottom, rgba(0, 0, 0, var(--mask-opacity, 1)) 40%, rgba(0, 0, 0, 0) 90%)"}} aria-hidden={"true"}></div><div className={"pointer-events-none absolute inset-0"} style={{"backdropFilter":"blur(2px)","WebkitBackdropFilter":"blur(2px)","maskImage":"linear-gradient(to bottom, rgba(0, 0, 0, var(--mask-opacity, 1)) 40%, rgba(0, 0, 0, 0) 85%)","WebkitMaskImage":"linear-gradient(to bottom, rgba(0, 0, 0, var(--mask-opacity, 1)) 40%, rgba(0, 0, 0, 0) 85%)"}} aria-hidden={"true"}></div><div className={"pointer-events-none absolute inset-0"} style={{"backdropFilter":"blur(3px)","WebkitBackdropFilter":"blur(3px)","maskImage":"linear-gradient(to bottom, rgba(0, 0, 0, var(--mask-opacity, 1)) 40%, rgba(0, 0, 0, 0) 80%)","WebkitMaskImage":"linear-gradient(to bottom, rgba(0, 0, 0, var(--mask-opacity, 1)) 40%, rgba(0, 0, 0, 0) 80%)"}} aria-hidden={"true"}></div><div className={"pointer-events-none absolute inset-0"} style={{"backdropFilter":"blur(4px)","WebkitBackdropFilter":"blur(4px)","maskImage":"linear-gradient(to bottom, rgba(0, 0, 0, var(--mask-opacity, 1)) 40%, rgba(0, 0, 0, 0) 75%)","WebkitMaskImage":"linear-gradient(to bottom, rgba(0, 0, 0, var(--mask-opacity, 1)) 40%, rgba(0, 0, 0, 0) 75%)"}} aria-hidden={"true"}></div><div className={"pointer-events-none absolute inset-0"} style={{"backdropFilter":"blur(5px)","WebkitBackdropFilter":"blur(5px)","maskImage":"linear-gradient(to bottom, rgba(0, 0, 0, var(--mask-opacity, 1)) 40%, rgba(0, 0, 0, 0) 70%)","WebkitMaskImage":"linear-gradient(to bottom, rgba(0, 0, 0, var(--mask-opacity, 1)) 40%, rgba(0, 0, 0, 0) 70%)"}} aria-hidden={"true"}></div><div className={"pointer-events-none absolute inset-0"} style={{"backdropFilter":"blur(6px)","WebkitBackdropFilter":"blur(6px)","maskImage":"linear-gradient(to bottom, rgba(0, 0, 0, var(--mask-opacity, 1)) 40%, rgba(0, 0, 0, 0) 65%)","WebkitMaskImage":"linear-gradient(to bottom, rgba(0, 0, 0, var(--mask-opacity, 1)) 40%, rgba(0, 0, 0, 0) 65%)"}} aria-hidden={"true"}></div><div className={"pointer-events-none absolute inset-0"} style={{"backdropFilter":"blur(8px)","WebkitBackdropFilter":"blur(8px)","maskImage":"linear-gradient(to bottom, rgba(0, 0, 0, var(--mask-opacity, 1)) 40%, rgba(0, 0, 0, 0) 60%)","WebkitMaskImage":"linear-gradient(to bottom, rgba(0, 0, 0, var(--mask-opacity, 1)) 40%, rgba(0, 0, 0, 0) 60%)"}} aria-hidden={"true"}></div><div className={"pointer-events-none absolute inset-0"} style={{"backdropFilter":"blur(10px)","WebkitBackdropFilter":"blur(10px)","maskImage":"linear-gradient(to bottom, rgba(0, 0, 0, var(--mask-opacity, 1)) 40%, rgba(0, 0, 0, 0) 55%)","WebkitMaskImage":"linear-gradient(to bottom, rgba(0, 0, 0, var(--mask-opacity, 1)) 40%, rgba(0, 0, 0, 0) 55%)"}} aria-hidden={"true"}></div><div className={"pointer-events-none absolute inset-0"} style={{"backdropFilter":"blur(12px)","WebkitBackdropFilter":"blur(12px)","maskImage":"linear-gradient(to bottom, rgba(0, 0, 0, var(--mask-opacity, 1)) 40%, rgba(0, 0, 0, 0) 50%)","WebkitMaskImage":"linear-gradient(to bottom, rgba(0, 0, 0, var(--mask-opacity, 1)) 40%, rgba(0, 0, 0, 0) 50%)"}} aria-hidden={"true"}></div><div className={"pointer-events-none absolute inset-0"} style={{"backdropFilter":"blur(16px)","WebkitBackdropFilter":"blur(16px)","maskImage":"linear-gradient(to bottom, rgba(0, 0, 0, var(--mask-opacity, 1)) 40%, rgba(0, 0, 0, 0) 45%)","WebkitMaskImage":"linear-gradient(to bottom, rgba(0, 0, 0, var(--mask-opacity, 1)) 40%, rgba(0, 0, 0, 0) 45%)"}} aria-hidden={"true"}></div></div></div><div className={"transition-[color,background-color,border-color,text-decoration-color,fill,stroke,box-shadow,background] duration-450 ease-[cubic-bezier(0.33,1,0.68,1)] hover:duration-200 relative m-auto w-[76.75rem] max-w-[calc(100vw-1rem)] rounded-xl md:max-w-[calc(100vw-2rem)]"}><div className={"transition-[color,background-color,border-color,text-decoration-color,fill,stroke,box-shadow,background] duration-450 ease-[cubic-bezier(0.33,1,0.68,1)] hover:duration-200 pointer-events-auto relative z-30 mx-auto flex h-fit w-full items-center rounded-xl bg-[rgba(248,248,248,0.9)] px-2 py-0 pr-0 pl-3 [box-shadow:0_0_0_0.5px_rgba(255,255,255,0.9)_inset,0_0_0_0.5px_rgba(19,19,22,0.15),0_2px_3px_0_rgba(0,0,0,0.04),0_4px_6px_0_rgba(34,42,53,0.04),0_1px_1px_0_rgba(0,0,0,0.05)] md:py-2 md:pr-2 dark:bg-[rgba(19,19,22,0.90)] dark:[box-shadow:0_0_0_0.5px_rgba(247,247,248,0.15)_inset,0_0_0_0.5px_rgba(19,19,22,0.8),0_2px_3px_0_rgba(0,0,0,0.16),0_4px_6px_0_rgba(34,42,53,0.16),0_1px_1px_0_rgba(0,0,0,0.16)] [@media(width<22.5rem)]:h-[2.626rem]"}><a aria-label={"routerKu"} className={"flex items-center gap-x-3 select-none"} data-state={"closed"} style={{"WebkitTouchCallout":"none"}} href={"/"}><span className={"text-[1.375rem] leading-none font-semibold tracking-tight text-gray-950"} style={theme === "dark" ? { color: "#ffffff" } : undefined}>routerKu</span><div aria-hidden={"true"} className={"transition-[color,background-color,border-color,text-decoration-color,fill,stroke,box-shadow,background] duration-450 ease-[cubic-bezier(0.33,1,0.68,1)] hover:duration-200 box-content hidden h-[1.625rem] w-[0.5px] border-r-[0.5px] border-solid border-[rgba(255,255,255,1)] bg-[rgba(19,19,22,0.15)] md:block dark:border-[rgba(255,255,255,0)] dark:bg-[rgba(247,247,248,0.15)]"}></div></a><nav aria-label={"Main"} data-orientation={"horizontal"} dir={"ltr"} className={"ml-3 hidden md:block"}><div style={{"position":"relative"}}><ul data-orientation={"horizontal"} className={"group/nav flex items-center text-gray-950"} dir={"ltr"} onMouseLeave={()=>setOpen(null)}><li data-navitem={"true"} className={"flex"}><a className={"group relative flex px-2 before:absolute before:inset-x-0 before:-inset-y-3"} data-radix-collection-item={""} href={"/#model"}><span className={"transition-[color,background-color,border-color,text-decoration-color,fill,stroke,box-shadow,background] duration-450 ease-[cubic-bezier(0.33,1,0.68,1)] hover:duration-200 group-has-[[data-navitem]:hover]/nav:text-gray-500 dark:group-has-[[data-navitem]:hover]/nav:text-gray-300 label-3 text-gray-950 group-hover:text-gray-950! group-has-data-[state=open]/nav:text-gray-500 dark:text-gray-50 dark:group-hover:text-gray-50! dark:group-has-data-[state=open]/nav:text-gray-300"}>Model</span></a></li><li data-navitem={"true"} className={"flex"}><a className={"group relative flex px-2 before:absolute before:inset-x-0 before:-inset-y-3"} data-radix-collection-item={""} href={"/pricing"}><span className={"transition-[color,background-color,border-color,text-decoration-color,fill,stroke,box-shadow,background] duration-450 ease-[cubic-bezier(0.33,1,0.68,1)] hover:duration-200 group-has-[[data-navitem]:hover]/nav:text-gray-500 dark:group-has-[[data-navitem]:hover]/nav:text-gray-300 label-3 text-gray-950 group-hover:text-gray-950! group-has-data-[state=open]/nav:text-gray-500 dark:text-gray-50 dark:group-hover:text-gray-50! dark:group-has-data-[state=open]/nav:text-gray-300"}>Harga</span></a></li><li data-navitem={"true"} className={"flex"}><a className={"group relative flex px-2 before:absolute before:inset-x-0 before:-inset-y-3"} data-radix-collection-item={""} href={"/#docs"}><span className={"transition-[color,background-color,border-color,text-decoration-color,fill,stroke,box-shadow,background] duration-450 ease-[cubic-bezier(0.33,1,0.68,1)] hover:duration-200 group-has-[[data-navitem]:hover]/nav:text-gray-500 dark:group-has-[[data-navitem]:hover]/nav:text-gray-300 label-3 text-gray-950 group-hover:text-gray-950! group-has-data-[state=open]/nav:text-gray-500 dark:text-gray-50 dark:group-hover:text-gray-50! dark:group-has-data-[state=open]/nav:text-gray-300"}>Docs</span></a></li><li data-navitem={"true"} className={"flex"}><a className={"group relative flex px-2 before:absolute before:inset-x-0 before:-inset-y-3"} data-radix-collection-item={""} href={"/#integrasi"}><span className={"transition-[color,background-color,border-color,text-decoration-color,fill,stroke,box-shadow,background] duration-450 ease-[cubic-bezier(0.33,1,0.68,1)] hover:duration-200 group-has-[[data-navitem]:hover]/nav:text-gray-500 dark:group-has-[[data-navitem]:hover]/nav:text-gray-300 label-3 text-gray-950 group-hover:text-gray-950! group-has-data-[state=open]/nav:text-gray-500 dark:text-gray-50 dark:group-hover:text-gray-50! dark:group-has-data-[state=open]/nav:text-gray-300"}>Integrasi</span></a></li></ul></div></nav><div className={"ml-auto flex items-center gap-6 font-medium [@media(width<22.5rem)]:hidden"}><div data-auth={""} data-signed-out={""} className={"contents"} data-visible={""}><div className={"flex items-center"}><a href={"https://api.kukerjain.dev/login"} className={"group label-3 relative flex h-[1.625rem] items-center justify-center rounded-md border-[0.5px] border-solid px-2.5 text-gray-950 dark:text-gray-50 transition-[color,background-color,border-color,box-shadow] duration-150 ease-[cubic-bezier(0.33,1,0.68,1)] hover:duration-100 border-[rgba(19,19,22,0)] bg-[rgba(19,19,22,0)] hover:border-[rgba(19,19,22,0.12)] hover:bg-[rgba(19,19,22,0.02)] dark:border-[rgba(255,255,255,0)] dark:bg-[rgba(255,255,255,0)] dark:hover:border-[rgba(255,255,255,0.14)] dark:hover:bg-[rgba(255,255,255,0.05)]"}><span className={"pointer-events-none"}>Masuk</span></a><div aria-hidden={"true"} className={"mx-1 box-content h-3.5 w-[0.5px] border-r-[0.5px] border-solid border-white bg-[rgba(19,19,22,0.15)] dark:border-[rgba(247,247,248,0.15)] dark:bg-[rgba(247,247,248,0.15)]"}></div><a className={"group label-3 relative flex h-[1.625rem] items-center justify-center rounded-md border-[0.5px] border-solid px-2.5 text-gray-950 dark:text-gray-50 transition-[color,background-color,border-color,box-shadow] duration-150 ease-[cubic-bezier(0.33,1,0.68,1)] hover:duration-100 border-[rgba(19,19,22,0)] bg-[rgba(19,19,22,0)] hover:border-[rgba(19,19,22,0.12)] hover:bg-[rgba(19,19,22,0.02)] dark:border-[rgba(255,255,255,0)] dark:bg-[rgba(255,255,255,0)] dark:hover:border-[rgba(255,255,255,0.14)] dark:hover:bg-[rgba(255,255,255,0.05)]"} href={"https://api.kukerjain.dev/register"}>Daftar</a></div></div></div><button className={"transition-[color,background-color,border-color,text-decoration-color,fill,stroke,box-shadow,background] duration-450 ease-[cubic-bezier(0.33,1,0.68,1)] hover:duration-200 data-[focus-visible]:outline-focus relative ml-0 flex size-[2.625rem] items-center justify-center text-gray-500 outline-none [--focus-outline-offset:-0.5rem] hover:text-gray-950 md:hidden dark:text-gray-50 dark:hover:text-gray-50 [@media(width<22.5rem)]:ml-auto"} type={"button"} tabIndex={"0"} aria-controls={"mobile-navigation"} id={"react-aria-_R_5mb5tabdb_"} aria-label={mobile?'Tutup navigasi':'Buka navigasi'} aria-expanded={mobile} onClick={()=>setMobile((m)=>!m)}>{mobile ? (<svg xmlns={"http://www.w3.org/2000/svg"} viewBox={"0 0 16 16"} fill={"none"} className={"size-4"}><path stroke={"currentColor"} strokeWidth={"1.2"} strokeLinecap={"round"} d={"M4.5 4.5L11.5 11.5M11.5 4.5L4.5 11.5"}></path></svg>) : (<><svg xmlns={"http://www.w3.org/2000/svg"} viewBox={"0 0 16 16"} fill={"none"} className={"size-4"}><path stroke={"currentColor"} strokeWidth={"1.2"} strokeLinecap={"round"} d={"M4 4.667L12 4.667"}></path><path stroke={"currentColor"} strokeWidth={"1.2"} strokeLinecap={"round"} d={"M4 11.333L12 11.333"}></path></svg></>)}</button></div></div></div>{mobile && <HomeMobileNav onNavigate={()=>setMobile(false)} />}</header>)
+  const ref = useRef<HTMLElement>(null)
+  const toggleRef = useRef<HTMLButtonElement>(null)
+  const [stuck, setStuck] = useState(false)
+  const [open, setOpen] = useState(false)
+  const [panelH, setPanelH] = useState<number | undefined>(undefined)
+  const pathname = useRouterState({ select: (s) => s.location.pathname })
+
+  // "stuck" = bar sudah menempel di atas dan halaman sudah digulir
+  useEffect(() => {
+    const el = ref.current
+    if (!el) return
+    let raf = 0
+    const update = () => {
+      raf = 0
+      setStuck(window.scrollY > 0 && el.getBoundingClientRect().top <= 0.5)
+    }
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(update)
+    }
+    update()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    window.addEventListener('resize', onScroll)
+    return () => {
+      window.removeEventListener('scroll', onScroll)
+      window.removeEventListener('resize', onScroll)
+      if (raf) cancelAnimationFrame(raf)
+    }
+  }, [])
+
+  // menu mobile terbuka: kunci scroll, Escape menutup, otomatis tutup saat layar melebar
+  useEffect(() => {
+    if (!open) return
+    const el = ref.current
+    const fit = () => {
+      if (el) setPanelH(Math.max(0, window.innerHeight - el.getBoundingClientRect().bottom))
+    }
+    fit()
+    const root = document.documentElement
+    const prev = root.style.overflow
+    root.style.overflow = 'hidden'
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setOpen(false)
+        toggleRef.current?.focus()
+      }
+    }
+    const mq = window.matchMedia('(min-width: 768px)')
+    const onMq = () => mq.matches && setOpen(false)
+    document.addEventListener('keydown', onKey)
+    mq.addEventListener('change', onMq)
+    window.addEventListener('resize', fit)
+    return () => {
+      root.style.overflow = prev
+      document.removeEventListener('keydown', onKey)
+      mq.removeEventListener('change', onMq)
+      window.removeEventListener('resize', fit)
+    }
+  }, [open])
+
+  return (
+    <header
+      ref={ref}
+      id="header"
+      className={'rk-hd rk-hd--' + theme}
+      data-stuck={stuck || undefined}
+      data-open={open || undefined}
+    >
+      <div className="rk-hd-bar">
+        <a className="rk-hd-brand" href="/" aria-label="routerKu">
+          <span className="rk-hd-word">routerKu</span>
+        </a>
+
+        <nav className="rk-hd-nav" aria-label="Main">
+          <ul role="list">
+            {NAV_ITEMS.map(([label, href]) => (
+              <li key={label}>
+                <a href={href} aria-current={href === pathname ? 'page' : undefined}>
+                  <span>{label}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
+        <div className="rk-hd-actions">
+          <a className="rk-hd-btn rk-hd-btn--line rk-hd-login" href={LOGIN_URL}>
+            Masuk
+          </a>
+          <a className="rk-hd-btn rk-hd-btn--solid" href={REGISTER_URL}>
+            Daftar
+            <svg viewBox="0 0 12 12" width="12" height="12" fill="none" aria-hidden="true">
+              <path d="M2.5 6h7M6.5 3 9.5 6l-3 3" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+          </a>
+          <button
+            ref={toggleRef}
+            type="button"
+            className="rk-hd-burger"
+            aria-controls="mobile-navigation"
+            aria-expanded={open}
+            aria-label={open ? 'Tutup navigasi' : 'Buka navigasi'}
+            onClick={() => setOpen((v) => !v)}
+          >
+            <span aria-hidden="true" />
+            <span aria-hidden="true" />
+          </button>
+        </div>
+      </div>
+
+      {open && <HomeMobileNav onNavigate={() => setOpen(false)} currentPath={pathname} style={panelH ? { height: panelH } : undefined} />}
+    </header>
+  )
 }
