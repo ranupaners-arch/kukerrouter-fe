@@ -161,6 +161,10 @@ export function EndpointFlow() {
 /* ================= 2. Alur top-up QRIS ================= */
 
 // Pola QR 11x11: tiga finder di sudut, sisanya deterministik (bukan kode QR sungguhan).
+// Saldo user dalam Rupiah: top-up Rp 50.000 jadi saldo Rp 50.000.
+const TOPUP_RP = 50_000
+const rp = (n: number) => 'Rp ' + Math.round(n).toLocaleString('id-ID')
+
 const QR_N = 11
 function qrCells(): [number, number][] {
   const out: [number, number][] = []
@@ -198,7 +202,7 @@ export function QrisFlow() {
       const cl = ck.getTotalLength()
       ck.style.strokeDasharray = String(cl)
       ck.style.strokeDashoffset = String(cl)
-      root.querySelector<SVGTextElement>('text[data-saldo]')!.textContent = '$0.00'
+      root.querySelector<SVGTextElement>('text[data-saldo]')!.textContent = 'Rp 0'
     },
     async (root, alive, track) => {
       const scan = root.querySelector<SVGRectElement>('rect[data-scan]')!
@@ -216,7 +220,7 @@ export function QrisFlow() {
 
       while (alive()) {
         // 1. pindai
-        saldo.textContent = '$0.00'
+        saldo.textContent = 'Rp 0'
         paid.style.opacity = '0'
         flow.style.strokeDashoffset = String(fl)
         check.style.strokeDashoffset = String(cl)
@@ -236,11 +240,11 @@ export function QrisFlow() {
           track,
           1.1,
           (v) => {
-            saldo.textContent = '$' + (v * 2.75).toFixed(2)
+            saldo.textContent = rp(v * TOPUP_RP)
           },
           'easeOut',
         )
-        saldo.textContent = '$2.75'
+        saldo.textContent = rp(TOPUP_RP)
         track(animate(check, { strokeDashoffset: 0 }, { duration: 0.5, ease: 'easeOut' }))
         track(animate(card, { scale: [1, 1.04, 1] }, { duration: 0.5 }))
         await wait(track, 2.6)
@@ -274,19 +278,18 @@ export function QrisFlow() {
 
           <path data-flow d={FLOW_PATH} className="rk-fl-line rk-fl-line-hi" />
           <g data-paid>
-            <text x={193} y={112} textAnchor="middle" className="rk-fl-small">Rp 50.350</text>
+            <text x={193} y={112} textAnchor="middle" className="rk-fl-small">{rp(TOPUP_RP)}</text>
           </g>
 
           <g data-card data-node style={{ transformBox: 'fill-box', transformOrigin: 'center' }}>
-            <rect x={232} y={82} width={144} height={92} rx={12} className="rk-fl-card" />
-            <text x={248} y={106} className="rk-fl-label">Saldo kredit</text>
-            <text data-saldo x={248} y={144} className="rk-fl-saldo">$2.75</text>
-            <path data-check d="M 340 100 L 346 106 L 358 92" className="rk-fl-check" />
-            <text x={248} y={162} className="rk-fl-small">kurs 1 USD = Rp 18.200</text>
+            <rect x={224} y={82} width={160} height={92} rx={12} className="rk-fl-card" />
+            <text x={240} y={106} className="rk-fl-label">Saldo kredit</text>
+            <text data-saldo x={240} y={144} className="rk-fl-saldo rk-fl-saldo-rp">{rp(TOPUP_RP)}</text>
+            <path data-check d="M 352 100 L 358 106 L 370 92" className="rk-fl-check" />
           </g>
         </svg>
       </div>
-      <p className="rk-fl-cap">top-up Rp 50.000 jadi kredit $2.75, tanpa kartu kredit</p>
+      <p className="rk-fl-cap">top-up Rp 50.000 jadi saldo Rp 50.000, tanpa kartu kredit</p>
     </div>
   )
 }
