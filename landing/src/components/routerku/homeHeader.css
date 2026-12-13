@@ -211,7 +211,7 @@
   color: var(--hd-fg);
   background: transparent;
   border: 1px solid var(--hd-line-strong);
-  border-radius: 0.5rem;
+  border-radius: 999px;
   cursor: pointer;
   transition: background-color 0.15s ease;
 }
@@ -299,3 +299,4 @@
   }
   .rk-hd-panel { animation: none; }
 }
+
