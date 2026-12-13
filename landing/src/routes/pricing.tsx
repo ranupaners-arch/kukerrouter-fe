@@ -36,7 +36,7 @@ export const Route = createFileRoute('/pricing')({
   }),
   staticData: {
     htmlClass:
-      'WpjB7a_variable _0kru0G_variable FMl8Nq_variable bH8fPa_variable h-full scroll-pt-(--root-scroll-pt,4rem) bg-(--root-bg) antialiased [--root-bg:var(--light,var(--color-gray-50))_var(--dark,var(--color-gray-950))] [font-synthesis-weight:none] signed-out dark',
+      'WpjB7a_variable _0kru0G_variable FMl8Nq_variable bH8fPa_variable h-full scroll-pt-(--root-scroll-pt,4rem) bg-(--root-bg) antialiased [--root-bg:var(--light,var(--color-gray-50))_var(--dark,var(--color-gray-950))] [font-synthesis-weight:none] signed-out dark rk-kj',
     htmlStyle: '--root-pr:0px;color-scheme:dark',
     bodyClass: 'flex min-h-full flex-col bg-(--root-bg)',
   },
