@@ -53,7 +53,7 @@ export default function PayAsYouGoCard({ stats, billing }: { stats: ModelStats; 
             <div className="mt-6 flex flex-col gap-3">
               <a
                 href={REGISTER}
-                className="group relative isolate inline-flex h-9 w-full items-center justify-center overflow-hidden rounded-md bg-purple-500 px-3 text-sm font-medium text-white shadow-[0_1px_--theme(--color-white/0.07)_inset,0_1px_3px_--theme(--color-gray-900/0.2)] ring-[0.5px] ring-purple-500 transition duration-300 before:pointer-events-none before:absolute before:inset-0 before:-z-10 before:rounded-md before:bg-linear-to-b before:from-white/20 before:opacity-50 before:transition-opacity before:duration-300 hover:before:opacity-100 after:pointer-events-none after:absolute after:inset-0 after:-z-10 after:rounded-md after:bg-linear-to-b after:from-white/10 after:from-46% after:to-54% after:mix-blend-overlay"
+                className="kj-btn kj-btn--md kj-btn--primary w-full"
               >
                 Daftar dan top-up
               </a>

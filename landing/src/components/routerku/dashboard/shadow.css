@@ -6,6 +6,7 @@
 @source "../*.tsx";
 @import "@cloudflare/kumo/styles/tailwind";
 @import "./tokens.css";
+@import "../../../styles/kukerjain.css"; /* token dan tombol kj-btn, dipakai juga di luar Shadow DOM */
 @custom-variant dark (&:where([data-mode="dark"], [data-mode="dark"] *));
 
 @theme {

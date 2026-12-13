@@ -1,4 +1,5 @@
 import { HeadContent, Scripts, createRootRoute, useRouterState } from '@tanstack/react-router'
+import '#/styles/kukerjain.css'
 
 // Landasan clone clerk.com: CSS + aset di public/clerk (hasil capture DOM)
 export const Route = createRootRoute({

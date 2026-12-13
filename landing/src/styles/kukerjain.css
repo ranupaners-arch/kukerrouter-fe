@@ -1,0 +1,225 @@
+/* Palet dan tombol routerKu, mengikuti kukerjain.dev.
+ *
+ * Sumber nilai (repo ranupaners-arch/kukerjain, dibaca saja):
+ *   token warna  -> src/styles/tokens.css   (:root,.dark baris 5-45 = gelap; .light baris 46-68 = terang)
+ *   tombol       -> src/styles/chrome.css   (.button 257-277, .button-primary 282-292, .button-outline 293-303,
+ *                                            .button-text 304-313, .header-cta 130-164, .button:active/:disabled 329-336)
+ *   fokus        -> src/styles/base.css     (:focus-visible baris 82-85)
+ *   tombol kecil -> src/components/ui/button.tsx (ukuran h-6/h-8/h-9/h-10, varian ghost)
+ * Nilai ini sudah dicocokkan dengan computed style di https://kukerjain.dev (terang dan gelap).
+ *
+ * Cara pakai:
+ *   - terang: html.rk-kj (default), .light, .kj-light
+ *   - gelap : html.rk-kj.dark, .dark, .kj-dark, [data-mode='dark'] (Shadow DOM)
+ *   - tombol: class kj-btn + kj-btn--primary | --outline | --ghost | --text, ukuran --lg | --md | --sm | --xs
+ */
+
+/* ---------- 1. Token terang (default) ---------- */
+html.rk-kj,
+.rk-kj .light,
+.kj-light,
+:host {
+  --kj-bg: #fafaf9;
+  --kj-bg-secondary: #f0f0ee;
+  --kj-bg-elevated: #fff;
+  --kj-card: #fff;
+  --kj-fg: #101010;
+  --kj-text-secondary: #525252;
+  --kj-text-muted: #737373;
+  --kj-border: #e5e5e5;
+  --kj-brand: #6d28d9;
+  --kj-brand-hover: #5b21b6;
+  --kj-brand-ink: #fff;
+  --kj-fill-start: #7c3aed;
+  --kj-fill-end: #5b21b6;
+  --kj-fill-hover-start: #6d28d9;
+  --kj-fill-hover-end: #4c1d95;
+  --kj-button-shadow: rgb(76 29 149 / 18%);
+  --kj-surface-accent: #f0eaf9;
+  --kj-error: #b42318;
+  --kj-nav-bg: rgba(250, 250, 249, 0.93);
+}
+
+/* ---------- 2. Token gelap ---------- */
+html.rk-kj.dark,
+.rk-kj .dark,
+.kj-dark,
+[data-mode='dark'] {
+  --kj-bg: #090909;
+  --kj-bg-secondary: #111111;
+  --kj-bg-elevated: #191919;
+  --kj-card: #161616;
+  --kj-fg: #f5f5f5;
+  --kj-text-secondary: #a3a3a3;
+  --kj-text-muted: #737373;
+  --kj-border: #292929;
+  --kj-brand: #a78bfa;
+  --kj-brand-hover: #c4b5fd;
+  --kj-brand-ink: #090909;
+  --kj-fill-start: #7c3aed;
+  --kj-fill-end: #5b21b6;
+  --kj-fill-hover-start: #6d28d9;
+  --kj-fill-hover-end: #4c1d95;
+  --kj-button-shadow: rgb(86 33 182 / 24%);
+  --kj-surface-accent: #20192c;
+  --kj-error: #ffb2b2;
+  --kj-nav-bg: rgba(9, 9, 9, 0.93);
+}
+
+/* Token gelap tetap (selalu gelap): untuk kartu visual yang gelap di halaman terang. */
+html.rk-kj,
+:host {
+  --kj-d-fg: #f5f5f5;
+  --kj-d-text-secondary: #a3a3a3;
+  --kj-d-text-muted: #737373;
+  --kj-d-border: #292929;
+  --kj-d-card: #161616;
+  --kj-d-brand: #a78bfa;
+  --kj-d-brand-hover: #c4b5fd;
+}
+
+/* ---------- 3. Skala abu-abu dan ungu bawaan clone Clerk dipetakan ke token ----------
+ * Halaman home dan pricing memakai utilitas gray-* dan purple-* dari CSS clone. Variabelnya
+ * diganti (tanpa @layer, jadi menang) supaya semua latar, teks, dan garis ikut palet kukerjain.
+ * Langkah yang ada di kukerjain dipakai persis; langkah yang tidak ada diisi nilai antara
+ * (ditandai "antara"). Hanya aktif di halaman yang memakai html.rk-kj dan di dalam Shadow DOM (:host) yang memuat file ini. */
+html.rk-kj,
+:host {
+  --color-gray-25: #fafaf9; /* kj --bg terang */
+  --color-gray-50: #fafaf9; /* kj --bg terang */
+  --color-gray-100: #f0f0ee; /* kj --bg-secondary terang */
+  --color-gray-150: #ebebe9; /* antara 100 dan 200 */
+  --color-gray-200: #e5e5e5; /* kj --border terang */
+  --color-gray-300: #c4c4c4; /* antara 200 dan 400 */
+  --color-gray-400: #a3a3a3; /* kj --text-secondary gelap */
+  --color-gray-500: #737373; /* kj --text-muted */
+  --color-gray-600: #525252; /* kj --text-secondary terang */
+  --color-gray-700: #292929; /* kj --border gelap */
+  --color-gray-750: #222222; /* antara 700 dan 800 */
+  --color-gray-800: #191919; /* kj --bg-elevated gelap */
+  --color-gray-850: #161616; /* kj --card gelap */
+  --color-gray-900: #111111; /* kj --bg-secondary gelap */
+  --color-gray-950: #090909; /* kj --bg gelap */
+
+  --color-purple-50: #f0eaf9; /* kj --surface-accent terang */
+  --color-purple-100: #ede9fe; /* violet-100 (antara) */
+  --color-purple-200: #ddd6fe; /* violet-200 (antara) */
+  --color-purple-300: #c4b5fd; /* kj --brand-hover gelap */
+  --color-purple-400: #a78bfa; /* kj --brand gelap */
+  --color-purple-500: #8b5cf6; /* violet-500 (antara) */
+  --color-purple-600: #7c3aed; /* kj --button-fill-start */
+  --color-purple-700: #6d28d9; /* kj --brand terang */
+  --color-purple-800: #5b21b6; /* kj --button-fill-end */
+  --color-purple-900: #4c1d95; /* kj --button-fill-hover-end */
+  --color-purple-950: #2e1065; /* violet-950 (antara) */
+}
+
+/* Bagian .light di dalam html.dark (FAQ dan CTA di /pricing): variabel tipografi Clerk didefinisikan di html,
+ * jadi blok terang ikut mewarisi teks abu-abu terang (kontras 2,4:1). Setel ulang ke nilai terang. */
+html.rk-kj.dark .light {
+  --typography-color: var(--color-gray-700);
+  --typography-heavy: var(--color-gray-950);
+  --typography-heading: var(--color-gray-950);
+  --typography-link: var(--color-gray-950);
+  --typography-link-hover: var(--color-gray-950);
+}
+
+/* ---------- 4. Tombol ---------- */
+.kj-btn {
+  --kj-btn-h: 3.5rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625rem;
+  box-sizing: border-box;
+  min-height: var(--kj-btn-h);
+  padding: 0.5rem 1.25rem;
+  border: 1px solid transparent;
+  border-radius: 40px;
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: background 0.25s, border-color 0.25s, box-shadow 0.25s, transform 0.25s, color 0.25s;
+}
+.kj-btn:focus-visible {
+  outline: 2px solid var(--kj-brand);
+  outline-offset: 3px;
+}
+.kj-btn svg {
+  flex: none;
+  transition: transform 0.25s;
+}
+.kj-btn:hover svg {
+  transform: translate(2px, 0);
+}
+.kj-btn--lg { --kj-btn-h: 3.5rem; } /* .button di kukerjain: 56px */
+.kj-btn--md { --kj-btn-h: 2.875rem; padding-inline: 1.125rem; font-size: 0.8125rem; } /* .header-cta: 46px, 13px */
+.kj-btn--sm { --kj-btn-h: 2.25rem; padding: 0 0.875rem; font-size: 0.8125rem; } /* button.tsx size default: h-9 */
+.kj-btn--xs { --kj-btn-h: 2rem; padding: 0 0.75rem; font-size: 0.75rem; } /* button.tsx size sm: h-8 */
+
+.kj-btn--primary {
+  background: linear-gradient(145deg, var(--kj-fill-start), var(--kj-fill-end));
+  color: #fff;
+  border-color: rgb(255 255 255 / 22%);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 24%), 0 6px 16px var(--kj-button-shadow);
+}
+.kj-btn--primary:hover {
+  background: linear-gradient(145deg, var(--kj-fill-hover-start), var(--kj-fill-hover-end));
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 22%), 0 9px 20px var(--kj-button-shadow);
+  transform: translateY(-2px);
+}
+.kj-btn--outline {
+  background: color-mix(in srgb, var(--kj-brand) 7%, var(--kj-bg-elevated));
+  color: var(--kj-fg);
+  border-color: color-mix(in srgb, var(--kj-brand) 32%, var(--kj-border));
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 12%), 0 4px 12px rgb(0 0 0 / 5%);
+}
+.kj-btn--outline:hover {
+  background: color-mix(in srgb, var(--kj-brand) 12%, var(--kj-bg-elevated));
+  border-color: var(--kj-brand);
+  transform: translateY(-2px);
+}
+/* ghost: hover:bg-accent dari button.tsx (accent = --bg-elevated) */
+.kj-btn--ghost {
+  background: transparent;
+  color: var(--kj-fg);
+}
+.kj-btn--ghost:hover {
+  background: var(--kj-bg-elevated);
+}
+.kj-btn--text {
+  background: transparent;
+  color: var(--kj-fg);
+  border: 0;
+  padding-inline: 0;
+  box-shadow: none;
+}
+.kj-btn--text:hover {
+  color: var(--kj-brand);
+}
+.kj-btn:active {
+  transform: translateY(0);
+}
+.kj-btn:disabled,
+.kj-btn[aria-disabled='true'] {
+  opacity: 0.45;
+  cursor: not-allowed;
+  box-shadow: none;
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .kj-btn,
+  .kj-btn svg {
+    transition: none;
+  }
+  .kj-btn:hover,
+  .kj-btn:hover svg {
+    transform: none;
+  }
+}
