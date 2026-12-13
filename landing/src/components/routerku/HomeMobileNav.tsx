@@ -2,10 +2,10 @@ const REGISTER = 'https://api.kukerjain.dev/register'
 const LOGIN = 'https://api.kukerjain.dev/login'
 
 const items: [string, string][] = [
-  ['Model', '#model'],
-  ['Harga', '#harga'],
-  ['Docs', '#docs'],
-  ['Integrasi', '#integrasi'],
+  ['Model', '/#model'],
+  ['Harga', '/pricing'],
+  ['Docs', '/#docs'],
+  ['Integrasi', '/#integrasi'],
 ]
 
 // Menu mobile routerKu: daftar link + tombol masuk/daftar

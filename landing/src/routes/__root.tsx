@@ -36,7 +36,6 @@ export const Route = createRootRoute({
     ],
     links: [
       { rel: 'icon', href: 'https://kukerjain.dev/icon.png' },
-      { rel: 'canonical', href: 'https://router.kukerjain.dev/' },
     ],
   }),
   shellComponent: RootDocument,
