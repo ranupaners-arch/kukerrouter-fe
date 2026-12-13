@@ -191,3 +191,16 @@
 .rk-dc-article .rk-dc-steps .rk-dc-code, .rk-dc-article .rk-dc-steps .rk-dc-callout { margin-top: 0.75rem; }
 .rk-dc-article .rk-dc-help { margin: 2.5rem 0 0; font-size: 0.875rem; color: var(--kj-text-muted); }
 
+/* petunjuk geser: bayangan di tepi kanan/kiri saat isi blok kode lebih lebar dari wadahnya */
+.rk-dc-code pre {
+  background:
+    linear-gradient(to right, var(--kj-d-card) 30%, transparent) left / 2.5rem 100% no-repeat local,
+    linear-gradient(to left, var(--kj-d-card) 30%, transparent) right / 2.5rem 100% no-repeat local,
+    linear-gradient(to right, rgb(0 0 0 / 55%), transparent) left / 1rem 100% no-repeat scroll,
+    linear-gradient(to left, rgb(0 0 0 / 55%), transparent) right / 1rem 100% no-repeat scroll;
+  background-color: var(--kj-d-card);
+  scrollbar-width: thin;
+  scrollbar-color: rgb(255 255 255 / 25%) transparent;
+}
+.rk-dc-code pre::-webkit-scrollbar { height: 8px; }
+.rk-dc-code pre::-webkit-scrollbar-thumb { background: rgb(255 255 255 / 25%); border-radius: 999px; }
