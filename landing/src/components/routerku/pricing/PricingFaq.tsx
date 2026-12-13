@@ -7,10 +7,10 @@ function Item({ n, q, children }: { n: number; q: string; children: React.ReactN
   const btn = `pricing-faq-btn-${n}`
   const panel = `pricing-faq-panel-${n}`
   return (
-    <div data-analytics={`pricing-faq-question-${n}`} className="group/disclosure border-b border-gray-950/5 dark:border-white/10">
+    <div data-analytics={`pricing-faq-question-${n}`} className="group/disclosure border-b border-gray-950/5">
       <button
         id={btn}
-        className="group/button relative flex w-full cursor-pointer justify-between gap-x-3 py-6 text-start text-base/6 font-medium text-pretty text-gray-950 dark:text-white focus-visible:outline-none after:pointer-events-none after:absolute after:inset-0 after:hidden after:outline after:outline-2 after:outline-(--focus-outline) group-data-[expanded]/disclosure:after:bottom-2 data-[focus-visible]:after:block after:motion-safe:transition-all"
+        className="group/button relative flex w-full cursor-pointer justify-between gap-x-3 py-6 text-start text-base/6 font-medium text-pretty text-gray-950 focus-visible:outline-none after:pointer-events-none after:absolute after:inset-0 after:hidden after:outline after:outline-2 after:outline-(--focus-outline) group-data-[expanded]/disclosure:after:bottom-2 data-[focus-visible]:after:block after:motion-safe:transition-all"
         type="button"
         tabIndex={0}
         aria-expanded="false"
@@ -18,7 +18,7 @@ function Item({ n, q, children }: { n: number; q: string; children: React.ReactN
         slot="trigger"
       >
         {q}
-        <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" className="mt-0.5 size-5 flex-none stroke-gray-400 transition-colors group-data-hovered/button:stroke-gray-950 motion-safe:transition dark:group-data-hovered/button:stroke-white">
+        <svg aria-hidden="true" viewBox="0 0 16 16" fill="none" className="mt-0.5 size-5 flex-none stroke-gray-400 transition-colors group-data-hovered/button:stroke-gray-950 motion-safe:transition">
           <path strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" d="M4.75 6.75L8 10.25L11.25 6.75" />
         </svg>
       </button>

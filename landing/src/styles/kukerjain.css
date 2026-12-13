@@ -114,6 +114,16 @@ html.rk-kj,
   --color-purple-950: #2e1065; /* violet-950 (antara) */
 }
 
+/* Bagian .light di dalam html.dark (FAQ dan CTA di /pricing): variabel tipografi Clerk didefinisikan di html,
+ * jadi blok terang ikut mewarisi teks abu-abu terang (kontras 2,4:1). Setel ulang ke nilai terang. */
+html.rk-kj.dark .light {
+  --typography-color: var(--color-gray-700);
+  --typography-heavy: var(--color-gray-950);
+  --typography-heading: var(--color-gray-950);
+  --typography-link: var(--color-gray-950);
+  --typography-link-hover: var(--color-gray-950);
+}
+
 /* ---------- 4. Tombol ---------- */
 .kj-btn {
   --kj-btn-h: 3.5rem;
