@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { useRouterState } from '@tanstack/react-router'
 import HomeMobileNav, { LOGIN_URL, NAV_ITEMS, REGISTER_URL } from './HomeMobileNav'
 import RouterkuLogo from './RouterkuLogo'
+import { DASHBOARD_URL, useDashboardLogin } from './authStatus'
 import './homeHeader.css'
 
 // Header routerKu: bar penuh yang menempel di tepi atas (tidak mengambang), sticky.
@@ -14,6 +15,7 @@ export default function HomeHeader({ theme = 'light' }: { theme?: 'light' | 'dar
   const [open, setOpen] = useState(false)
   const [panelH, setPanelH] = useState<number | undefined>(undefined)
   const pathname = useRouterState({ select: (s) => s.location.pathname })
+  const signedIn = useDashboardLogin()
 
   // "stuck" = bar sudah menempel di atas dan halaman sudah digulir
   useEffect(() => {
@@ -94,6 +96,15 @@ export default function HomeHeader({ theme = 'light' }: { theme?: 'light' | 'dar
         </nav>
 
         <div className="rk-hd-actions">
+          {signedIn ? (
+            <a className="kj-btn kj-btn--sm kj-btn--primary" href={DASHBOARD_URL}>
+              Dashboard
+              <svg viewBox="0 0 12 12" width="12" height="12" fill="none" aria-hidden="true">
+                <path d="M2.5 6h7M6.5 3 9.5 6l-3 3" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+            </a>
+          ) : (
+          <>
           <a className="kj-btn kj-btn--sm kj-btn--outline rk-hd-login" href={LOGIN_URL}>
             Masuk
           </a>
@@ -103,6 +114,8 @@ export default function HomeHeader({ theme = 'light' }: { theme?: 'light' | 'dar
               <path d="M2.5 6h7M6.5 3 9.5 6l-3 3" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
           </a>
+          </>
+          )}
           <button
             ref={toggleRef}
             type="button"
@@ -118,7 +131,7 @@ export default function HomeHeader({ theme = 'light' }: { theme?: 'light' | 'dar
         </div>
       </div>
 
-      {open && <HomeMobileNav onNavigate={() => setOpen(false)} currentPath={pathname} style={panelH ? { height: panelH } : undefined} />}
+      {open && <HomeMobileNav onNavigate={() => setOpen(false)} currentPath={pathname} signedIn={signedIn} style={panelH ? { height: panelH } : undefined} />}
     </header>
   )
 }

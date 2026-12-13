@@ -1,4 +1,5 @@
 import type { CSSProperties } from 'react'
+import { DASHBOARD_URL } from './authStatus'
 
 export const REGISTER_URL = 'https://api.kukerjain.dev/register'
 export const LOGIN_URL = 'https://api.kukerjain.dev/login'
@@ -15,10 +16,12 @@ export const NAV_ITEMS: [string, string][] = [
 export default function HomeMobileNav({
   onNavigate,
   currentPath,
+  signedIn = false,
   style,
 }: {
   onNavigate?: () => void
   currentPath?: string
+  signedIn?: boolean
   style?: CSSProperties
 }) {
   return (
@@ -37,12 +40,20 @@ export default function HomeMobileNav({
           ))}
         </ul>
         <div className="rk-hd-pcta">
-          <a href={REGISTER_URL} className="kj-btn kj-btn--lg kj-btn--primary">
-            Daftar
-          </a>
-          <a href={LOGIN_URL} className="kj-btn kj-btn--lg kj-btn--outline">
-            Masuk
-          </a>
+          {signedIn ? (
+            <a href={DASHBOARD_URL} className="kj-btn kj-btn--lg kj-btn--primary">
+              Dashboard
+            </a>
+          ) : (
+            <>
+              <a href={REGISTER_URL} className="kj-btn kj-btn--lg kj-btn--primary">
+                Daftar
+              </a>
+              <a href={LOGIN_URL} className="kj-btn kj-btn--lg kj-btn--outline">
+                Masuk
+              </a>
+            </>
+          )}
         </div>
       </nav>
     </div>
