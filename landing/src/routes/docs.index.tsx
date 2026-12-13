@@ -4,6 +4,7 @@ import { CodeTabs } from '#/components/routerku/docs/CodeTabs'
 import KeyValueCopy from '#/components/routerku/docs/KeyValueCopy'
 import Callout from '#/components/routerku/docs/Callout'
 import { H2 } from '#/components/routerku/docs/HeadingAnchor'
+import { DocsCards } from '#/components/routerku/docs/Prose'
 import { DOCS_STATIC_DATA, docsHead } from '#/components/routerku/docs/docsMeta'
 import { API_BASE, API_BASE_ANTHROPIC, chatSnippet } from '#/components/routerku/docs/snippets'
 import { getModelStats } from '#/components/routerku/modelStats'
@@ -96,25 +97,21 @@ function DocsIndex() {
 
       <H2 id="model">Model dan harga</H2>
       <p>
-        Saat ini ada {stats.total} model. Harga per model, termasuk {stats.free} model gratis, ada di halaman <a href="/pricing">Harga</a>. Tulis
+        Saat ini ada {stats.total} model. Harga per model, termasuk {stats.free} model gratis, ada di halaman <a href="/pricing">Harga</a>. Penjelasan lengkap ada di <a href="/docs/models">Model & Model ID</a>. Tulis
         Model ID persis seperti di daftar itu, termasuk karakter <code>/</code> dan <code>:</code> bila ada.
       </p>
 
-      <H2 id="mulai">Mulai</H2>
-      <ul className="rk-dc-cards">
-        <li>
-          <a href="https://api.kukerjain.dev/register">
-            <strong>Daftar dan buat API key</strong>
-            <span>Daftar di dashboard, top-up lewat QRIS, lalu buat key.</span>
-          </a>
-        </li>
-        <li>
-          <a href="/pricing">
-            <strong>Harga model</strong>
-            <span>Harga per 1 juta token dalam Rupiah dan USD.</span>
-          </a>
-        </li>
-      </ul>
+      <H2 id="mulai">Mulai dari sini</H2>
+      <DocsCards
+        cards={[
+          { href: '/docs/quickstart', title: 'Quickstart', desc: 'Dari akun baru sampai request pertama.' },
+          { href: '/docs/api', title: 'Referensi API', desc: 'Endpoint, parameter, dan format respons.' },
+          { href: '/docs/models', title: 'Model & Model ID', desc: 'Cara menulis Model ID dan memilih model.' },
+          { href: '/docs/integrations', title: 'Integrasi', desc: 'Claude Code, OpenAI SDK, dan lainnya.' },
+          { href: '/docs/billing', title: 'Saldo & top-up', desc: 'Cara saldo terpotong dan cara mengisinya.' },
+          { href: '/docs/authentication', title: 'Autentikasi', desc: 'Header API key dan cara menjaganya.' },
+        ]}
+      />
     </>
   )
 }
