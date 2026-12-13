@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { useRouterState } from '@tanstack/react-router'
 import HomeMobileNav, { LOGIN_URL, NAV_ITEMS, REGISTER_URL } from './HomeMobileNav'
+import RouterkuLogo from './RouterkuLogo'
 import './homeHeader.css'
 
 // Header routerKu: bar penuh yang menempel di tepi atas (tidak mengambang), sticky.
@@ -76,6 +77,7 @@ export default function HomeHeader({ theme = 'light' }: { theme?: 'light' | 'dar
     >
       <div className="rk-hd-bar">
         <a className="rk-hd-brand" href="/" aria-label="routerKu">
+          <RouterkuLogo className="rk-hd-mark" aria-hidden="true" />
           <span className="rk-hd-word">routerKu</span>
         </a>
 
