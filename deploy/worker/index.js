@@ -2,8 +2,9 @@
 // - Static assets (hasil npm run build, folder dist/) dilayani dari binding ASSETS, fallback SPA ke index.html.
 // - Path backend SumoRouter (/v1, /api, /mcp) diteruskan ke origin. Di api.kukerjain.dev, path ini
 //   juga dikecualikan lewat route tanpa Worker, jadi kode di sini cuma jaring pengaman.
-// - /admin: kalau ADMIN_URL diisi, redirect 302 ke sana; kalau kosong, diteruskan ke panel bawaan di origin.
-// - /assets/* yang tidak ada di build ini diteruskan ke origin (chunk milik panel bawaan /admin).
+// - /admin dan /admin/* dijawab 404 (tanpa redirect). Domain ini khusus customer; panel admin dibuka lewat
+//   URL bawaan SumoRouter dan tidak pernah lewat sini.
+// - /assets/* yang tidak ada di build ini dijawab 404 (bukan SPA fallback), supaya chunk usang tidak dapat HTML.
 
 const BACKEND_PREFIXES = ['/v1', '/api', '/mcp']
 
@@ -37,22 +38,18 @@ function toBackend(request, env) {
 }
 
 export default {
-  /** @param {Request} request @param {{ ASSETS: Fetcher, BACKEND_URL: string, ADMIN_URL?: string }} env */
+  /** @param {Request} request @param {{ ASSETS: Fetcher, BACKEND_URL: string }} env */
   async fetch(request, env) {
     const url = new URL(request.url)
     const path = url.pathname
 
-    if (under(path, '/admin')) {
-      const admin = (env.ADMIN_URL ?? '').trim().replace(/\/+$/, '')
-      if (admin) return Response.redirect(admin + path + url.search, 302)
-      return toBackend(request, env)
-    }
+    if (under(path, '/admin')) return new Response('Not found', { status: 404, headers: { 'cache-control': 'no-store' } })
     if (BACKEND_PREFIXES.some((p) => under(path, p))) return toBackend(request, env)
     if (request.method !== 'GET' && request.method !== 'HEAD') return toBackend(request, env)
 
     const asset = await env.ASSETS.fetch(request)
     if (asset.status !== 404) return asset
-    if (path.startsWith('/assets/')) return toBackend(request, env)
+    if (path.startsWith('/assets/')) return new Response('Not found', { status: 404 })
 
     // SPA fallback: route client-side (/keys, /usage, ...) dapat index.html.
     return env.ASSETS.fetch(new Request(new URL('/', url), { method: 'GET', headers: request.headers }))
