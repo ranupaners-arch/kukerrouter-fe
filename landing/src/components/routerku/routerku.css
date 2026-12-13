@@ -28,7 +28,7 @@
   align-items: center;
   gap: 0.6rem;
   padding: 0.5rem 1.6rem;
-  color: #8b8b94;
+  color: var(--kj-d-text-secondary);
   font-size: 1.0625rem;
   font-weight: 500;
   letter-spacing: -0.01em;
@@ -65,13 +65,13 @@
 
 /* ---- grid fitur ---- */
 .rk-feat { display: flex; flex-direction: column; gap: 3rem; }
-.rk-row-label { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.25rem 0.75rem; margin: 0 0.25rem 0.75rem; color: #f4f4f5; font-size: 0.9375rem; font-weight: 600; letter-spacing: -0.005em; }
-.rk-row-label span { color: #8b8b94; font-size: 0.8125rem; font-weight: 400; }
+.rk-row-label { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.25rem 0.75rem; margin: 0 0.25rem 0.75rem; color: var(--kj-d-fg); font-size: 0.9375rem; font-weight: 600; letter-spacing: -0.005em; }
+.rk-row-label span { color: var(--kj-d-text-secondary); font-size: 0.8125rem; font-weight: 400; }
 .rk-grid { display: grid; gap: 0.5rem; grid-template-columns: minmax(0, 1fr); }
 .rk-card { min-width: 0; }
 .rk-card-h { padding: 1.25rem 1.5rem 0.25rem; }
-.rk-card-title { color: #fff; font-size: 0.9375rem; font-weight: 500; line-height: 1.3; }
-.rk-card-text { margin-top: 0.375rem; color: #9ca3af; font-size: 0.875rem; line-height: 1.45; }
+.rk-card-title { color: var(--kj-d-fg); font-size: 0.9375rem; font-weight: 500; line-height: 1.3; }
+.rk-card-text { margin-top: 0.375rem; color: var(--kj-d-text-secondary); font-size: 0.875rem; line-height: 1.45; }
 .rk-card-v { display: flex; flex: 1; align-items: center; min-width: 0; padding: 0.5rem 0.75rem 0.75rem; }
 .rk-card-v.rk-v-stretch { align-items: stretch; padding-top: 0.75rem; }
 .rk-card-v > * { min-width: 0; }
@@ -114,23 +114,23 @@
 .rk-flow { position: relative; width: 100%; max-width: 34rem; margin: 0 auto; aspect-ratio: 400 / 260; container-type: inline-size; }
 .rk-flow > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 .rk-flow[data-armed] [data-node], .rk-flow[data-armed] [data-paid] { opacity: 0; }
-.rk-fl-logo { color: #d1d5db; }
+.rk-fl-logo { color: var(--kj-d-fg); }
 .rk-fl-line { fill: none; stroke: #4b5563; stroke-width: 1.4; stroke-linecap: round; vector-effect: non-scaling-stroke; }
 .rk-fl-line-hi { stroke: #a855f7; stroke-width: 1.8; }
 .rk-fl-hub { fill: #1f1f27; stroke: #a855f7; stroke-width: 1.5; }
-.rk-fl-hubtext { fill: #fff; font-size: 10px; font-weight: 600; }
+.rk-fl-hubtext { fill: var(--kj-d-fg); font-size: 10px; font-weight: 600; }
 .rk-fl-dot { fill: #c084fc; filter: drop-shadow(0 0 4px rgba(192, 132, 252, 0.9)); }
-.rk-fl-node { position: absolute; transform: translateY(-50%); display: inline-flex; align-items: center; gap: 0.35em; font-size: max(9.5px, 3cqw); color: #e5e7eb; white-space: nowrap; }
+.rk-fl-node { position: absolute; transform: translateY(-50%); display: inline-flex; align-items: center; gap: 0.35em; font-size: max(9.5px, 3cqw); color: var(--kj-d-fg); white-space: nowrap; }
 .rk-fl-src { padding: 0.4em 0.7em; border-radius: 0.5em; border: 1px solid rgba(255, 255, 255, 0.12); background: rgba(255, 255, 255, 0.05); }
 .rk-fl-pill { padding: 0.35em 0.65em; border-radius: 0.5em; border: 1px solid rgba(255, 255, 255, 0.1); background-color: rgba(255, 255, 255, 0.05); }
-.rk-fl-cap { margin-top: 0.5rem; text-align: center; color: #6b7280; font-size: 0.75rem; }
-.rk-fl-cap span { font-family: ui-monospace, monospace; color: #c4b5fd; }
-.rk-fl-qrbg { fill: #f4f4f5; }
+.rk-fl-cap { margin-top: 0.5rem; text-align: center; color: var(--kj-d-text-muted); font-size: 0.75rem; }
+.rk-fl-cap span { font-family: ui-monospace, monospace; color: var(--kj-d-brand-hover); }
+.rk-fl-qrbg { fill: var(--kj-d-fg); }
 .rk-fl-qrcell { fill: #18181b; }
-.rk-fl-label { fill: #9ca3af; font-size: 10px; }
-.rk-fl-small { fill: #9ca3af; font-size: 9px; }
+.rk-fl-label { fill: var(--kj-d-text-secondary); font-size: 10px; }
+.rk-fl-small { fill: var(--kj-d-text-secondary); font-size: 9px; }
 .rk-fl-card { fill: #1f1f27; stroke: rgba(255, 255, 255, 0.12); }
-.rk-fl-saldo { fill: #fff; font-size: 30px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.rk-fl-saldo { fill: var(--kj-d-fg); font-size: 30px; font-weight: 600; font-variant-numeric: tabular-nums; }
 .rk-fl-check { fill: none; stroke: #34d399; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
 .rk-g-2 { grid-template-columns: minmax(0, 1fr); }
 @media (min-width: 768px) { .rk-g-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

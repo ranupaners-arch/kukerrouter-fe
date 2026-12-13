@@ -87,7 +87,7 @@
   color: #6b2bd9; /* warna logo, tidak diubah */
 }
 .rk-hd--dark .rk-hd-mark {
-  color: var(--kj-brand); /* #6B2BD9 hanya 2,6:1 di atas #090909; pakai ungu terang kukerjain */
+  color: var(--kj-brand); /* #6B2BD9 hanya 2,8:1 di atas #090909; pakai ungu terang kukerjain */
 }
 .rk-hd-word {
   font-size: 1.375rem;
