@@ -1,7 +1,6 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { formatTokens } from '#/components/routerku/models/catalogView'
 import { DocsPageHeader } from '#/components/routerku/docs/DocsLayout'
-import Callout from '#/components/routerku/docs/Callout'
 import { H2 } from '#/components/routerku/docs/HeadingAnchor'
 import { DocsTable } from '#/components/routerku/docs/Prose'
 import { DOCS_STATIC_DATA, docsHead } from '#/components/routerku/docs/docsMeta'
@@ -47,9 +46,6 @@ function Page() {
       <p>
         Request yang melewati batas ditolak dengan status 429. Ulang dengan jeda yang makin panjang. Kode lain ada di <a href="/docs/errors">Error</a>.
       </p>
-      <Callout kind="untested">
-        <p>Respons 429 dan header <code>Retry-After</code> belum diuji di routerKu.</p>
-      </Callout>
     </>
   )
 }

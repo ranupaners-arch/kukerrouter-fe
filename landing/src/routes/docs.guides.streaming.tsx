@@ -1,7 +1,6 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { DocsPageHeader } from '#/components/routerku/docs/DocsLayout'
 import { CodeBlock, CodeTabs } from '#/components/routerku/docs/CodeTabs'
-import Callout from '#/components/routerku/docs/Callout'
 import { H2 } from '#/components/routerku/docs/HeadingAnchor'
 import { DOCS_STATIC_DATA, docsHead } from '#/components/routerku/docs/docsMeta'
 import { getDocsFacts } from '#/components/routerku/docs/docsFacts'
@@ -23,10 +22,6 @@ function Page() {
   return (
     <>
       <DocsPageHeader title="Streaming" lead={'Tambahkan "stream": true supaya jawaban dikirim bertahap, tidak menunggu selesai.'} checked="13 Des 2026" />
-      <Callout kind="untested">
-        <p>Isi halaman ini berasal dari dokumentasi SumoRouter dan dashboard, belum diuji dengan key routerKu.</p>
-      </Callout>
-
       <H2 id="contoh">Contoh</H2>
       <p>
         Pakai <code>curl -N</code> supaya output tidak ditahan buffer.

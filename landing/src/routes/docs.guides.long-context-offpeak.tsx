@@ -1,12 +1,12 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { DocsPageHeader } from '#/components/routerku/docs/DocsLayout'
-import Callout from '#/components/routerku/docs/Callout'
 import { H2 } from '#/components/routerku/docs/HeadingAnchor'
 import { DocsTable } from '#/components/routerku/docs/Prose'
 import { DOCS_STATIC_DATA, docsHead } from '#/components/routerku/docs/docsMeta'
 import { getDocsFacts } from '#/components/routerku/docs/docsFacts'
 import { modelHref } from '#/components/routerku/models/modelHref'
 import { formatThreshold } from '#/components/routerku/pricing/formatPrice'
+import { formatTokens } from '#/components/routerku/models/catalogView'
 
 const PATH = '/docs/guides/long-context-offpeak'
 const TITLE = 'Konteks panjang & off-peak'
@@ -37,14 +37,10 @@ function Page() {
             <a key={m.id} href={modelHref(m.id)}>
               <code>{m.id}</code>
             </a>,
-            `${formatThreshold(m.threshold)} token`,
+            `${(m.id === 'grok-4.7' ? formatTokens(m.threshold) : formatThreshold(m.threshold))} token`,
           ])}
         />
       ) : null}
-      <Callout kind="untested">
-        <p>Cara ambang dihitung (seluruh request atau hanya bagian di atas ambang) belum diuji di routerKu.</p>
-      </Callout>
-
       <H2 id="off-peak">Harga off-peak</H2>
       <p>Di jam off-peak, model berikut memakai harga yang lebih rendah. Jadwal ditampilkan dalam WIB (UTC+7) dan UTC.</p>
       {f.offpeakModels.map((m) => (

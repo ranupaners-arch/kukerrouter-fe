@@ -42,9 +42,6 @@ print(res.input_tokens)`}
       <p>
         Detail parameter ada di <a href="/docs/api/messages">Messages</a>.
       </p>
-      <Callout kind="untested">
-        <p>Contoh di halaman ini belum dijalankan dengan key routerKu.</p>
-      </Callout>
     </>
   )
 }

@@ -18,18 +18,11 @@ export const Route = createFileRoute('/docs/integrations/cursor')({
   component: Page,
 })
 
-const Untested = () => (
-  <Callout kind="untested">
-    <p>Konfigurasi ini diambil dari dashboard dan belum diuji end-to-end dengan key routerKu.</p>
-  </Callout>
-)
-
 function Page() {
   const f = Route.useLoaderData()
   return (
     <>
       <DocsPageHeader title="Cursor" lead="Cursor bisa memakai model routerKu lewat override OpenAI Base URL." checked="13 Des 2026" />
-      <Untested />
       <H2 id="langkah">Langkah</H2>
       <ol>
         <li>

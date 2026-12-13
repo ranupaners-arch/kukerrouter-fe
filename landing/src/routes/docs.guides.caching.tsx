@@ -1,6 +1,5 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { DocsPageHeader } from '#/components/routerku/docs/DocsLayout'
-import Callout from '#/components/routerku/docs/Callout'
 import { H2 } from '#/components/routerku/docs/HeadingAnchor'
 import { DOCS_STATIC_DATA, docsHead } from '#/components/routerku/docs/docsMeta'
 import { getDocsFacts } from '#/components/routerku/docs/docsFacts'
@@ -35,12 +34,6 @@ function Page() {
         <li>Taruh bagian yang berubah (pertanyaan user, data terbaru) di akhir.</li>
         <li>Jangan menyisipkan nilai yang selalu berubah, seperti waktu saat ini, di awal prompt.</li>
       </ul>
-      <Callout kind="untested">
-        <p>
-          Kapan cache terpakai ditentukan provider masing-masing model. Perilakunya belum diuji di routerKu, jadi pantau biaya per request di menu{' '}
-          <strong>Usage</strong> dashboard.
-        </p>
-      </Callout>
     </>
   )
 }

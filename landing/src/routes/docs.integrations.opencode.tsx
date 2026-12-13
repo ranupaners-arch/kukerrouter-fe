@@ -1,7 +1,6 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { DocsPageHeader } from '#/components/routerku/docs/DocsLayout'
 import { CodeBlock } from '#/components/routerku/docs/CodeTabs'
-import Callout from '#/components/routerku/docs/Callout'
 import { H2 } from '#/components/routerku/docs/HeadingAnchor'
 import { DOCS_STATIC_DATA, docsHead } from '#/components/routerku/docs/docsMeta'
 import { getDocsFacts } from '#/components/routerku/docs/docsFacts'
@@ -17,12 +16,6 @@ export const Route = createFileRoute('/docs/integrations/opencode')({
   loader: () => getDocsFacts(),
   component: Page,
 })
-
-const Untested = () => (
-  <Callout kind="untested">
-    <p>Konfigurasi ini diambil dari dashboard dan belum diuji end-to-end dengan key routerKu.</p>
-  </Callout>
-)
 
 function Page() {
   const f = Route.useLoaderData()
@@ -55,7 +48,6 @@ function Page() {
   return (
     <>
       <DocsPageHeader title="OpenCode" lead="OpenCode memakai routerKu sebagai provider OpenAI-compatible." checked="13 Des 2026" />
-      <Untested />
       <H2 id="pasang">Pasang</H2>
       <CodeBlock title="Terminal" code="curl -fsSL https://opencode.ai/install | bash" />
       <H2 id="konfigurasi">Konfigurasi</H2>

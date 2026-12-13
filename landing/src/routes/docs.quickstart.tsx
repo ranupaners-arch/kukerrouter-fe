@@ -1,7 +1,6 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { DocsPageHeader } from '#/components/routerku/docs/DocsLayout'
 import { CodeBlock, CodeTabs } from '#/components/routerku/docs/CodeTabs'
-import Callout from '#/components/routerku/docs/Callout'
 import { H2 } from '#/components/routerku/docs/HeadingAnchor'
 import { DocsCards, Steps } from '#/components/routerku/docs/Prose'
 import { DOCS_STATIC_DATA, docsHead } from '#/components/routerku/docs/docsMeta'
@@ -59,9 +58,6 @@ function Page() {
             kapan saja.
           </p>
           <CodeTabs tabs={chatSnippet(f.examples.free)} />
-          <Callout kind="untested">
-            <p>Contoh ini belum dijalankan dengan key routerKu.</p>
-          </Callout>
         </li>
       </Steps>
 

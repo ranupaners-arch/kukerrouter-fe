@@ -58,13 +58,6 @@ function Page() {
           { name: 'stream', type: 'boolean', children: 'Jawaban bertahap lewat server-sent events format Anthropic.' },
         ]}
       />
-      <Callout kind="untested">
-        <p>
-          Menurut dokumentasi dashboard, endpoint ini menerima semua model chat (tidak hanya Claude) dengan menerjemahkan request-nya. Perilaku itu
-          belum diuji dengan key routerKu.
-        </p>
-      </Callout>
-
       <H2 id="count-tokens">Menghitung token</H2>
       <EndpointBadge method="POST" url={API_BASE_ANTHROPIC + '/v1/messages/count_tokens'} />
       <p>Body sama dengan Messages tanpa <code>max_tokens</code>. Respons berisi perkiraan jumlah token input.</p>

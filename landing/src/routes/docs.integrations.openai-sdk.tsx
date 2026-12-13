@@ -1,7 +1,6 @@
 import { createFileRoute } from '@tanstack/react-router'
 import { DocsPageHeader } from '#/components/routerku/docs/DocsLayout'
 import { CodeBlock, CodeTabs } from '#/components/routerku/docs/CodeTabs'
-import Callout from '#/components/routerku/docs/Callout'
 import { H2 } from '#/components/routerku/docs/HeadingAnchor'
 import { DOCS_STATIC_DATA, docsHead } from '#/components/routerku/docs/docsMeta'
 import { getDocsFacts } from '#/components/routerku/docs/docsFacts'
@@ -57,9 +56,6 @@ console.log(res.data[0].embedding.length);`,
           },
         ]}
       />
-      <Callout kind="untested">
-        <p>Contoh di halaman ini belum dijalankan dengan key routerKu.</p>
-      </Callout>
     </>
   )
 }
