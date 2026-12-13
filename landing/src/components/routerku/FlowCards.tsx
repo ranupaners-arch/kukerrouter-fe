@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { animate, inView, stagger } from 'motion'
 import { ProviderLogo, type LogoId } from './ProviderLogo'
 
@@ -63,22 +63,112 @@ const VB_W = 400
 const VB_H = 260
 const HUB = { x: 178, y: 130 }
 const rowY = (i: number) => 28 + i * 41
-const routePath = (i: number) => 'M 208 130 C 250 130 250 ' + rowY(i) + ' 288 ' + rowY(i)
+const PILL_LEFT = 292 // posisi kiri pill provider (persen dari lebar viewBox), dipakai untuk SSR
+const routePath = (i: number, endX: number = PILL_LEFT) => 'M 208 130 C 250 130 250 ' + rowY(i) + ' ' + endX.toFixed(2) + ' ' + rowY(i)
+
+/** Konversi koordinat layar (px) ke koordinat viewBox SVG. */
+function toUser(svg: SVGSVGElement) {
+  const m = svg.getScreenCTM()
+  if (!m) return null
+  const inv = m.inverse()
+  return (x: number, y: number) => new DOMPoint(x, y).matrixTransform(inv)
+}
+
+/**
+ * Garis memakai vector-effect: non-scaling-stroke, sehingga Chrome menghitung stroke-dasharray dalam piksel layar,
+ * bukan satuan viewBox. Tanpa koreksi, di layar lebar (skala > 1) ujung garis terpotong walau dashoffset sudah 0.
+ * Nilai dash karena itu dikali skala layar SVG.
+ */
+function screenScale(p: SVGPathElement) {
+  const svg = p.ownerSVGElement
+  const m = svg?.getScreenCTM()
+  return m ? Math.hypot(m.a, m.b) || 1 : 1
+}
+const dashLen = (p: SVGPathElement) => p.getTotalLength() * screenScale(p)
+
+/** Garis sudah tergambar penuh: lepas dash supaya garis tampil utuh di skala berapa pun. */
+function undash(p: SVGPathElement | SVGPathElement[]) {
+  for (const el of Array.isArray(p) ? p : [p]) {
+    el.style.strokeDasharray = ''
+    el.style.strokeDashoffset = ''
+  }
+}
+
+/** Sembunyikan garis (siap digambar ulang). */
+function hideLine(p: SVGPathElement) {
+  const len = dashLen(p)
+  p.style.strokeDasharray = String(len)
+  p.style.strokeDashoffset = String(len)
+}
+
+/** Setelah path diubah, samakan strokeDasharray dengan panjang baru supaya animasi gambar garis tetap utuh. */
+function syncDash(p: SVGPathElement) {
+  if (!p.style.strokeDasharray) return
+  const len = dashLen(p)
+  const off = parseFloat(p.style.strokeDashoffset || '0')
+  p.style.strokeDasharray = String(len)
+  if (off !== 0) p.style.strokeDashoffset = String(len)
+}
+
+/**
+ * Sambungkan ujung garis cabang ke tepi kiri pill provider.
+ * Diukur dari layout nyata (getBoundingClientRect) dan dihitung ulang saat ukuran berubah (ResizeObserver + resize).
+ */
+function useBranchEnds(rootRef: { current: HTMLElement | null }) {
+  const [ends, setEnds] = useState<number[] | null>(null)
+  useEffect(() => {
+    const root = rootRef.current
+    if (!root) return
+    const measure = () => {
+      const svg = root.querySelector('svg')
+      const conv = svg && toUser(svg)
+      if (!svg || !conv) return
+      const pills = Array.from(root.querySelectorAll<HTMLElement>('[data-pill]'))
+      if (pills.length !== ROUTES.length) return
+      const next = pills.map((el) => {
+        const r = el.getBoundingClientRect()
+        return conv(r.left, r.top + r.height / 2).x
+      })
+      setEnds((prev) => (prev && prev.every((v, i) => Math.abs(v - next[i]) < 0.05) ? prev : next))
+    }
+    const rezoom = () => root.querySelectorAll<SVGPathElement>('path[data-line]').forEach((p) => syncDash(p))
+    measure()
+    const ro = new ResizeObserver(() => {
+      measure()
+      rezoom()
+    })
+    ro.observe(root)
+    root.querySelectorAll('[data-pill]').forEach((el) => ro.observe(el))
+    window.addEventListener('resize', rezoom)
+    window.addEventListener('resize', measure)
+    void document.fonts?.ready.then(measure)
+    return () => {
+      ro.disconnect()
+      window.removeEventListener('resize', rezoom)
+      window.removeEventListener('resize', measure)
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
+  useEffect(() => {
+    const root = rootRef.current
+    if (!root || !ends) return
+    root.querySelectorAll<SVGPathElement>('path[data-line]').forEach((p) => syncDash(p))
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [ends])
+  return ends
+}
 const SRC_PATH = 'M 80 130 L 148 130'
 
 export function EndpointFlow() {
   const rootRef = useRef<HTMLDivElement>(null)
   const capRef = useRef<HTMLSpanElement>(null)
+  const ends = useBranchEnds(rootRef)
 
   useLiveLoop(
     rootRef,
     (root) => {
       // keadaan awal sebelum terlihat: garis belum tergambar
-      root.querySelectorAll<SVGPathElement>('path[data-line]').forEach((p) => {
-        const len = p.getTotalLength()
-        p.style.strokeDasharray = String(len)
-        p.style.strokeDashoffset = String(len)
-      })
+      root.querySelectorAll<SVGPathElement>('path[data-line]').forEach((p) => hideLine(p))
     },
     async (root, alive, track) => {
       const lines = Array.from(root.querySelectorAll<SVGPathElement>('path[data-line]'))
@@ -93,6 +183,7 @@ export function EndpointFlow() {
       track(animate(src, { strokeDashoffset: 0 }, { duration: 0.5, ease: 'easeOut' }))
       track(animate(lines, { strokeDashoffset: 0 }, { duration: 0.8, delay: stagger(0.07, { startDelay: 0.3 }), ease: 'easeOut' }))
       await wait(track, 1.5)
+      undash(lines) // garis cabang sudah penuh: tampil utuh sampai pill
 
       const move = (path: SVGPathElement, dur: number) => {
         const len = path.getTotalLength()
@@ -127,7 +218,7 @@ export function EndpointFlow() {
         <svg viewBox={'0 0 ' + VB_W + ' ' + VB_H} aria-hidden="true" focusable="false">
           <path data-src d={SRC_PATH} className="rk-fl-line" />
           {ROUTES.map((r, i) => (
-            <path key={r.id} data-line d={routePath(i)} className="rk-fl-line" />
+            <path key={r.id} data-line d={routePath(i, ends ? ends[i] : PILL_LEFT)} className="rk-fl-line" />
           ))}
           <g data-hub data-node style={{ transformBox: 'fill-box', transformOrigin: 'center' }}>
             <circle cx={HUB.x} cy={HUB.y} r={30} className="rk-fl-hub" />
@@ -186,7 +277,8 @@ const QR_X = 24
 const QR_Y = 62
 const QR_S = 11 // sisi sel
 const QR_SIZE = QR_N * QR_S
-const FLOW_PATH = 'M 160 128 C 190 128 190 128 226 128'
+// garis dari tepi kanan latar QR (QR_X - 10 + QR_SIZE + 20) ke tepi kiri kartu saldo (x=224)
+const FLOW_PATH = 'M ' + (QR_X - 10 + QR_SIZE + 20) + ' 128 L 224 128'
 
 export function QrisFlow() {
   const rootRef = useRef<HTMLDivElement>(null)
@@ -194,14 +286,8 @@ export function QrisFlow() {
   useLiveLoop(
     rootRef,
     (root) => {
-      const p = root.querySelector<SVGPathElement>('path[data-flow]')!
-      const len = p.getTotalLength()
-      p.style.strokeDasharray = String(len)
-      p.style.strokeDashoffset = String(len)
-      const ck = root.querySelector<SVGPathElement>('path[data-check]')!
-      const cl = ck.getTotalLength()
-      ck.style.strokeDasharray = String(cl)
-      ck.style.strokeDashoffset = String(cl)
+      hideLine(root.querySelector<SVGPathElement>('path[data-flow]')!)
+      hideLine(root.querySelector<SVGPathElement>('path[data-check]')!)
       root.querySelector<SVGTextElement>('text[data-saldo]')!.textContent = 'Rp 0'
     },
     async (root, alive, track) => {
@@ -212,8 +298,7 @@ export function QrisFlow() {
       const paid = root.querySelector<SVGGElement>('g[data-paid]')!
       const card = root.querySelector<SVGGElement>('g[data-card]')!
       const qr = root.querySelector<SVGGElement>('g[data-qr]')!
-      const cl = check.getTotalLength()
-      const fl = flow.getTotalLength()
+      const cl = dashLen(check)
 
       track(animate([qr, card], { opacity: [0, 1] }, { duration: 0.5, delay: stagger(0.15) }))
       await wait(track, 0.8)
@@ -222,8 +307,8 @@ export function QrisFlow() {
         // 1. pindai
         saldo.textContent = 'Rp 0'
         paid.style.opacity = '0'
-        flow.style.strokeDashoffset = String(fl)
-        check.style.strokeDashoffset = String(cl)
+        hideLine(flow)
+        hideLine(check)
         scan.style.opacity = '1'
         for (let n = 0; n < 2 && alive(); n++) {
           await tween(track, 0.7, (v) => scan.setAttribute('y', String(QR_Y - 3 + v * (QR_SIZE - 2))))
@@ -235,6 +320,7 @@ export function QrisFlow() {
         track(animate(flow, { strokeDashoffset: 0 }, { duration: 0.6, ease: 'easeOut' }))
         track(animate(paid, { opacity: [0, 1] }, { duration: 0.4, delay: 0.3 }))
         await wait(track, 0.9)
+        undash(flow) // garis sudah penuh: tampil utuh dari QR sampai kartu saldo
         // 3. saldo naik
         await tween(
           track,
@@ -289,7 +375,6 @@ export function QrisFlow() {
           </g>
         </svg>
       </div>
-      <p className="rk-fl-cap">top-up Rp 50.000 jadi saldo Rp 50.000, tanpa kartu kredit</p>
     </div>
   )
 }

@@ -38,12 +38,6 @@
 .rk-prov-item:hover {
   color: var(--brand);
 }
-.rk-prov-cap {
-  margin-bottom: 0.5rem;
-  text-align: center;
-  font-size: 0.8125rem;
-  color: #85858c;
-}
 @keyframes rk-marquee {
   to {
     transform: translateX(-50%);
@@ -102,8 +96,6 @@
 
 /* ---- efek (stage 4): hanya saat gerak diizinkan ---- */
 @keyframes rk-rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
-.rk-card::after { content: ''; position: absolute; inset: 0; z-index: 30; pointer-events: none; opacity: 0; border-radius: inherit; transition: opacity 0.35s ease; background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), rgba(168, 85, 247, 0.13), transparent 65%); }
-@media (hover: hover) { .rk-card:hover::after { opacity: 1; } }
 @media (prefers-reduced-motion: no-preference) {
   .rk-hero h1, .rk-hero h1 + p, .rk-hero > div:nth-child(1) > div > div:nth-child(2), .rk-hero > div:nth-child(2), .rk-hero > div:nth-child(3) { animation: rk-rise 0.8s cubic-bezier(0.33, 1, 0.68, 1) both; }
   .rk-hero h1 + p { animation-delay: 0.1s; }

@@ -5,7 +5,6 @@ import { LOGO_BRAND, PROVIDERS, ProviderLogo } from './ProviderLogo'
 export default function ProviderMarquee() {
   return (
     <div>
-      <p className="rk-prov-cap">Model dari provider ini tersedia lewat satu endpoint</p>
       <div className="rk-prov" role="group" aria-label="Provider model yang tersedia">
         <div className="rk-prov-track">
           {[0, 1].map((copy) => (
