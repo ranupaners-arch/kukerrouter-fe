@@ -4,15 +4,13 @@ import HomeFooter from '../HomeFooter'
 import { DOCS_STYLESHEETS } from './docsMeta'
 import './docs.css'
 
-/** Halaman 404 bermerek. Status HTTP 404 diatur router; meta robots mencegah terindeks. */
+/** Halaman 404 bermerek. Status HTTP 404 diatur router; judul dan noindex dipasang di head() rute $ (routes/$.tsx). */
 export default function NotFound() {
   return (
     <div className="rk-dc kj-light">
-      <meta name="robots" content="noindex" />
       {DOCS_STYLESHEETS.map((l) => (
         <link key={l.href} rel="stylesheet" href={l.href} precedence="default" />
       ))}
-      <title>Halaman tidak ditemukan | Kukerjain Router</title>
       <HomeHeader themeToggle />
       <main id="main" className="rk-dc-nf">
         <div>
