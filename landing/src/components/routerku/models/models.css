@@ -1,4 +1,4 @@
-/* Katalog dan detail model routerKu. Awalan rk-md-. Warna dari token kukerjain (--kj-*). */
+/* Katalog dan detail model KukerKey. Awalan rk-md-. Warna dari token kukerjain (--kj-*). */
 
 .rk-md, .rk-mdd { color: var(--kj-fg); }
 .rk-md-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }

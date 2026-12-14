@@ -8,7 +8,7 @@ import { streamSnippet } from '#/components/routerku/docs/snippets'
 
 const PATH = '/docs/guides/streaming'
 const TITLE = 'Streaming'
-const DESC = 'Menerima jawaban model secara bertahap lewat server-sent events di routerKu, dengan contoh cURL, Python, dan TypeScript.'
+const DESC = 'Menerima jawaban model secara bertahap lewat server-sent events di KukerKey, dengan contoh cURL, Python, dan TypeScript.'
 
 export const Route = createFileRoute('/docs/guides/streaming')({
   head: () => docsHead(PATH, TITLE, DESC),
@@ -46,7 +46,7 @@ data: [DONE]`}
 
       <H2 id="catatan">Catatan</H2>
       <ul>
-        <li>Proxy atau load balancer di antara aplikasimu dan routerKu bisa menahan stream. Matikan buffering untuk respons ini.</li>
+        <li>Proxy atau load balancer di antara aplikasimu dan KukerKey bisa menahan stream. Matikan buffering untuk respons ini.</li>
         <li>Kalau koneksi putus di tengah jalan, token yang sudah dihasilkan tetap ditagih.</li>
         <li>
           Endpoint <a href="/docs/api/messages">Messages</a> juga mendukung <code>stream</code> dengan format event Anthropic.

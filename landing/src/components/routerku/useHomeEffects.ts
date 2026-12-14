@@ -1,6 +1,6 @@
 import { useEffect } from 'react'
 
-// Efek halaman home routerKu: CSS + IntersectionObserver saja, tanpa library animasi.
+// Efek halaman home KukerKey: CSS + IntersectionObserver saja, tanpa library animasi.
 // - kartu dan label baris muncul halus saat masuk viewport (kelas rk-pre -> rk-in)
 // - host Shadow DOM kartu diberi kelas rk-live saat terlihat, supaya animasi kecil di dalamnya mulai
 // Semua dilewati saat prefers-reduced-motion: reduce; konten tetap tampil penuh tanpa JS.

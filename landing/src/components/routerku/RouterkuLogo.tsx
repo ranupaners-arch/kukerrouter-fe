@@ -1,6 +1,6 @@
 import type { SVGProps } from 'react'
 
-// Logo routerKu: bingkai kotak bulat + tiga node yang bertemu jadi satu (3 ke 1).
+// Logo KukerKey: bingkai kotak bulat + tiga node yang bertemu jadi satu (3 ke 1).
 // Warna mengikuti currentColor; versi statis ada di public/logo-routerku.svg (#6B2BD9).
 export default function RouterkuLogo({ size, ...props }: SVGProps<SVGSVGElement> & { size?: number | string }) {
   return (

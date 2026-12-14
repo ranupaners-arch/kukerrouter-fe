@@ -6,7 +6,7 @@ import { getDocsFacts } from '#/components/routerku/docs/docsFacts'
 
 const PATH = '/docs/guides/caching'
 const TITLE = 'Prompt caching'
-const DESC = 'Arti harga cache read di routerKu, cara menyusun prompt supaya bagian yang berulang bisa dibaca dari cache, dan model yang punya harga cache.'
+const DESC = 'Arti harga cache read di KukerKey, cara menyusun prompt supaya bagian yang berulang bisa dibaca dari cache, dan model yang punya harga cache.'
 
 export const Route = createFileRoute('/docs/guides/caching')({
   head: () => docsHead(PATH, TITLE, DESC),

@@ -10,7 +10,7 @@ import { API_BASE_ANTHROPIC } from '#/components/routerku/docs/snippets'
 
 const PATH = '/docs/integrations/claude-code'
 const TITLE = 'Claude Code'
-const DESC = 'Pakai routerKu di Claude Code: atur ANTHROPIC_BASE_URL tanpa /v1, ANTHROPIC_AUTH_TOKEN, dan model, sementara atau permanen di settings.json.'
+const DESC = 'Pakai KukerKey di Claude Code: atur ANTHROPIC_BASE_URL tanpa /v1, ANTHROPIC_AUTH_TOKEN, dan model, sementara atau permanen di settings.json.'
 
 export const Route = createFileRoute('/docs/integrations/claude-code')({
   head: () => docsHead(PATH, TITLE, DESC),
@@ -27,7 +27,7 @@ function Page() {
     <>
       <DocsPageHeader
         title="Claude Code"
-        lead="Claude Code terhubung ke routerKu lewat endpoint Anthropic Messages."
+        lead="Claude Code terhubung ke KukerKey lewat endpoint Anthropic Messages."
         checked="13 Des 2026"
       />
       <H2 id="pasang">Pasang Claude Code</H2>
@@ -37,7 +37,7 @@ function Page() {
       <CodeBlock
         title="Terminal"
         code={`export ANTHROPIC_BASE_URL="${API_BASE_ANTHROPIC}"
-export ANTHROPIC_AUTH_TOKEN="$ROUTERKU_API_KEY"
+export ANTHROPIC_AUTH_TOKEN="$KUKERKEY_API_KEY"
 export ANTHROPIC_MODEL="${main}"
 export ANTHROPIC_DEFAULT_OPUS_MODEL="${main}"
 export ANTHROPIC_DEFAULT_SONNET_MODEL="${main}"
@@ -53,7 +53,7 @@ claude`}
       <H2 id="permanen">Simpan permanen</H2>
       <p>
         Tambahkan ke <code>~/.claude/settings.json</code>. File JSON tidak membaca variabel lingkungan, jadi ganti teks{' '}
-        <code>&lt;ROUTERKU_API_KEY&gt;</code> dengan key kamu dan jangan commit file ini.
+        <code>&lt;KUKERKEY_API_KEY&gt;</code> dengan key kamu dan jangan commit file ini.
       </p>
       <CodeBlock
         title="~/.claude/settings.json"
@@ -61,7 +61,7 @@ claude`}
           {
             env: {
               ANTHROPIC_BASE_URL: API_BASE_ANTHROPIC,
-              ANTHROPIC_AUTH_TOKEN: '<ROUTERKU_API_KEY>',
+              ANTHROPIC_AUTH_TOKEN: '<KUKERKEY_API_KEY>',
               ANTHROPIC_MODEL: main,
               ANTHROPIC_DEFAULT_OPUS_MODEL: main,
               ANTHROPIC_DEFAULT_SONNET_MODEL: main,
@@ -78,7 +78,7 @@ claude`}
         label="Variabel lingkungan"
         params={[
           { name: 'ANTHROPIC_BASE_URL', required: true, children: <code>{API_BASE_ANTHROPIC}</code> },
-          { name: 'ANTHROPIC_AUTH_TOKEN', required: true, children: 'API key routerKu.' },
+          { name: 'ANTHROPIC_AUTH_TOKEN', required: true, children: 'API key KukerKey.' },
           { name: 'ANTHROPIC_MODEL', children: 'Model utama. Model ID dari katalog, tidak harus Claude.' },
           { name: 'ANTHROPIC_DEFAULT_HAIKU_MODEL', children: 'Model cepat untuk tugas ringan di latar belakang.' },
         ]}

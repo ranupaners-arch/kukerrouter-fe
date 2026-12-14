@@ -11,7 +11,7 @@ import { getModelStats } from '#/components/routerku/modelStats'
 
 const TITLE = 'Dasar API'
 const DESC =
-  'Base URL, autentikasi, dan endpoint routerKu: satu API key untuk banyak model AI lewat format OpenAI dan Anthropic, dibayar Rupiah.'
+  'Base URL, autentikasi, dan endpoint KukerKey: satu API key untuk banyak model AI lewat format OpenAI dan Anthropic, dibayar Rupiah.'
 
 export const Route = createFileRoute('/docs/')({
   head: () => docsHead('/docs', TITLE, DESC),
@@ -38,7 +38,7 @@ function DocsIndex() {
     <>
       <DocsPageHeader
         title="Dasar API"
-        lead={`routerKu memberi satu API key untuk ${stats.total} model AI lewat endpoint berformat OpenAI dan Anthropic. Saldo dalam Rupiah, top-up lewat QRIS.`}
+        lead={`KukerKey memberi satu API key untuk ${stats.total} model AI lewat endpoint berformat OpenAI dan Anthropic. Saldo dalam Rupiah, top-up lewat QRIS.`}
         checked="13 Des 2026"
       />
 
@@ -46,7 +46,7 @@ function DocsIndex() {
         rows={[
           { label: 'Base URL OpenAI', value: API_BASE },
           { label: 'Base URL Anthropic', value: API_BASE_ANTHROPIC },
-          { label: 'Autentikasi', value: 'Authorization: Bearer $ROUTERKU_API_KEY' },
+          { label: 'Autentikasi', value: 'Authorization: Bearer $KUKERKEY_API_KEY' },
           { label: 'Contoh model', value: model },
         ]}
       />
@@ -59,7 +59,7 @@ function DocsIndex() {
 
       <H2 id="uji-koneksi">Uji koneksi</H2>
       <p>
-        Simpan API key sebagai variabel lingkungan <code>ROUTERKU_API_KEY</code>, lalu kirim satu request. Contoh ini memakai model gratis{' '}
+        Simpan API key sebagai variabel lingkungan <code>KUKERKEY_API_KEY</code>, lalu kirim satu request. Contoh ini memakai model gratis{' '}
         <code>{model}</code>, jadi tidak memotong saldo.
       </p>
       <CodeTabs tabs={chatSnippet(model)} />
@@ -87,7 +87,7 @@ function DocsIndex() {
         </table>
       </div>
       <p>
-        Hanya endpoint di atas yang tersedia. routerKu bukan salinan penuh OpenAI API: gambar, audio, batch, files, rerank, dan moderasi tidak
+        Hanya endpoint di atas yang tersedia. KukerKey bukan salinan penuh OpenAI API: gambar, audio, batch, files, rerank, dan moderasi tidak
         didukung.
       </p>
 

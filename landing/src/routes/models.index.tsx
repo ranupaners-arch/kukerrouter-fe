@@ -12,8 +12,8 @@ export const Route = createFileRoute('/models/')({
   head: ({ loaderData }) =>
     modelsHead({
       path: '/models',
-      title: 'Katalog Model | routerKu',
-      description: `${loaderData?.models.length ?? 'Semua'} model AI di routerKu dengan harga Rupiah per 1 juta token, panjang konteks, dan kemampuan: chat, embedding, dan decision.`,
+      title: 'Katalog Model | KukerKey',
+      description: `${loaderData?.models.length ?? 'Semua'} model AI di KukerKey dengan harga Rupiah per 1 juta token, panjang konteks, dan kemampuan: chat, embedding, dan decision.`,
       crumbs: [
         ['Beranda', '/'],
         ['Katalog model', '/models'],

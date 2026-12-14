@@ -8,7 +8,7 @@ import { CATALOG_HREF } from '#/components/routerku/docs/docsNav'
 
 const PATH = '/docs/guides/zdr'
 const TITLE = 'ZDR (zero data retention)'
-const DESC = 'Arti tanda ZDR pada model routerKu, berapa model yang memilikinya, dan kenapa model gratis tidak termasuk.'
+const DESC = 'Arti tanda ZDR pada model KukerKey, berapa model yang memilikinya, dan kenapa model gratis tidak termasuk.'
 
 export const Route = createFileRoute('/docs/guides/zdr')({
   head: () => docsHead(PATH, TITLE, DESC),

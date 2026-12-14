@@ -9,7 +9,7 @@ import { API_BASE, API_BASE_ANTHROPIC } from '#/components/routerku/docs/snippet
 
 const PATH = '/docs/api'
 const TITLE = 'Gambaran API'
-const DESC = 'Endpoint API routerKu: Chat Completions dan Responses format OpenAI, Messages format Anthropic, Embeddings, Decisions, dan daftar model.'
+const DESC = 'Endpoint API KukerKey: Chat Completions dan Responses format OpenAI, Messages format Anthropic, Embeddings, Decisions, dan daftar model.'
 
 export const Route = createFileRoute('/docs/api/')({
   head: () => docsHead(PATH, TITLE, DESC),
@@ -23,7 +23,7 @@ const link = (href: string, s: string) => <a href={href}>{s}</a>
 function Page() {
   return (
     <>
-      <DocsPageHeader title="Gambaran API" lead="routerKu meneruskan request ke model yang kamu pilih lewat beberapa format standar." checked="13 Des 2026" />
+      <DocsPageHeader title="Gambaran API" lead="KukerKey meneruskan request ke model yang kamu pilih lewat beberapa format standar." checked="13 Des 2026" />
       <KeyValueCopy
         rows={[
           { label: 'Base URL OpenAI', value: API_BASE },
@@ -47,7 +47,7 @@ function Page() {
       />
       <Callout kind="warning" title="Yang tidak tersedia">
         <p>
-          routerKu bukan salinan penuh OpenAI API. <code>/v1/completions</code>, gambar, audio, rerank, moderasi, batch, dan files tidak tersedia.
+          KukerKey bukan salinan penuh OpenAI API. <code>/v1/completions</code>, gambar, audio, rerank, moderasi, batch, dan files tidak tersedia.
           Detail satu model (<code>GET /v1/models/&#123;id&#125;</code>) juga tidak tersedia; pakai daftar lengkap.
         </p>
       </Callout>

@@ -21,7 +21,7 @@ type LangId = "curl" | "python" | "ts";
 const CODE: Record<LangId, string> = {
   curl: [
     "curl " + BASE_URL + "/chat/completions \\",
-    '  -H "Authorization: Bearer $ROUTERKU_API_KEY" \\',
+    '  -H "Authorization: Bearer $KUKERKEY_API_KEY" \\',
     '  -H "Content-Type: application/json" \\',
     "  -d '{",
     '    "model": "' + MODEL + '",',
@@ -34,7 +34,7 @@ const CODE: Record<LangId, string> = {
     "",
     "client = OpenAI(",
     '    base_url="' + BASE_URL + '",',
-    '    api_key=os.environ["ROUTERKU_API_KEY"],',
+    '    api_key=os.environ["KUKERKEY_API_KEY"],',
     ")",
     "",
     "resp = client.chat.completions.create(",
@@ -48,7 +48,7 @@ const CODE: Record<LangId, string> = {
     "",
     "const client = new OpenAI({",
     '  baseURL: "' + BASE_URL + '",',
-    "  apiKey: process.env.ROUTERKU_API_KEY,",
+    "  apiKey: process.env.KUKERKEY_API_KEY,",
     "});",
     "",
     "const resp = await client.chat.completions.create({",
@@ -68,7 +68,7 @@ const TABS: { id: LangId; label: string; sdk: string }[] = [
 // Pewarna sintaks kecil: cukup untuk tiga contoh ini, bukan highlighter umum.
 const TOKEN_RE = new RegExp(
   [
-    "(\\$ROUTERKU_API_KEY|process\\.env\\.ROUTERKU_API_KEY|os\\.environ\\[\"ROUTERKU_API_KEY\"\\])", // 1 env
+    "(\\$KUKERKEY_API_KEY|process\\.env\\.KUKERKEY_API_KEY|os\\.environ\\[\"KUKERKEY_API_KEY\"\\])", // 1 env
     "(\"(?:[^\"\\\\]|\\\\.)*\"(?=:))", // 2 kunci JSON
     "(\"(?:[^\"\\\\]|\\\\.)*\"|'(?:[^'\\\\]|\\\\.)*')", // 3 string
     "(\\b(?:import|from|const|await|new|print|console)\\b|^curl\\b)", // 4 kata kunci
@@ -314,7 +314,7 @@ export type FeatureName =
   | "endpoint"
   | "swap";
 
-const STREAM_TOKENS = ["Halo", "dari", "routerKu", "siap", "membantu"];
+const STREAM_TOKENS = ["Halo", "dari", "KukerKey", "siap", "membantu"];
 
 function StreamingVisual() {
   return (
@@ -425,7 +425,7 @@ function SdkVisual() {
         Anthropic SDK
       </span>
       <span className="absolute top-1/2 right-0 w-[34%] -translate-y-1/2 truncate rounded-full bg-gray-100 px-3 py-1 text-center font-medium text-gray-950">
-        routerKu
+        KukerKey
       </span>
     </div>
   );

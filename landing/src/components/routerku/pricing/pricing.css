@@ -1,4 +1,4 @@
-/* Gaya halaman /pricing routerKu. Awalan rk-pr- supaya tidak bentrok dengan routerku.css (home) dan CSS clone. */
+/* Gaya halaman /pricing KukerKey. Awalan rk-pr- supaya tidak bentrok dengan routerku.css (home) dan CSS clone. */
 
 /* ---- baris logo provider: monokrom, berwarna saat kursor lewat ---- */
 .rk-pr-prov { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.25rem 0.5rem; }

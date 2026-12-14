@@ -36,7 +36,7 @@ const SNIPPETS: Record<'curl' | 'python' | 'node', { label: string; code: string
   curl: {
     label: 'curl',
     code: `curl ${SAMPLE_API_BASE}/chat/completions \\
-  -H "Authorization: Bearer $ROUTERKU_API_KEY" \\
+  -H "Authorization: Bearer $KUKERKEY_API_KEY" \\
   -H "Content-Type: application/json" \\
   -d '{
     "model": "kukerouter-free",
@@ -50,7 +50,7 @@ from openai import OpenAI
 
 client = OpenAI(
     base_url="${SAMPLE_API_BASE}",
-    api_key=os.environ["ROUTERKU_API_KEY"],
+    api_key=os.environ["KUKERKEY_API_KEY"],
 )
 
 resp = client.chat.completions.create(
@@ -65,7 +65,7 @@ print(resp.choices[0].message.content)`,
 
 const client = new OpenAI({
   baseURL: "${SAMPLE_API_BASE}",
-  apiKey: process.env.ROUTERKU_API_KEY,
+  apiKey: process.env.KUKERKEY_API_KEY,
 });
 
 const resp = await client.chat.completions.create({
@@ -78,7 +78,7 @@ console.log(resp.choices[0].message.content);`,
 
 type Lang = keyof typeof SNIPPETS
 
-/** Same request in three languages, with the base URL and the API key read from the ROUTERKU_API_KEY env var. */
+/** Same request in three languages, with the base URL and the API key read from the KUKERKEY_API_KEY env var. */
 export function CodeSamplePreview({ className, defaultLang = 'curl' }: { className?: string; defaultLang?: Lang }) {
   const [lang, setLang] = useState<Lang>(defaultLang)
   const snippet = SNIPPETS[lang]

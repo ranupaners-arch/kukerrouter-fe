@@ -20,15 +20,15 @@ function buildFaq(f: DocsFacts, auth: AuthMethods): Group[] {
       id: 'umum',
       title: 'Umum',
       items: [
-        { q: 'Apa itu routerKu?', a: `routerKu memberi satu API key untuk ${f.total} model AI lewat endpoint berformat OpenAI dan Anthropic. Saldo dalam Rupiah dan diisi lewat QRIS.` },
-        { q: 'Apakah routerKu menyalin semua fitur OpenAI API?', a: 'Tidak. Yang tersedia: chat completions, responses, messages (format Anthropic), embeddings, decisions, dan daftar model. Gambar, audio, rerank, moderasi, batch, dan files tidak tersedia.', href: ['/docs/api', 'Gambaran API'] },
+        { q: 'Apa itu KukerKey?', a: `KukerKey memberi satu API key untuk ${f.total} model AI lewat endpoint berformat OpenAI dan Anthropic. Saldo dalam Rupiah dan diisi lewat QRIS.` },
+        { q: 'Apakah KukerKey menyalin semua fitur OpenAI API?', a: 'Tidak. Yang tersedia: chat completions, responses, messages (format Anthropic), embeddings, decisions, dan daftar model. Gambar, audio, rerank, moderasi, batch, dan files tidak tersedia.', href: ['/docs/api', 'Gambaran API'] },
       ],
     },
     {
       id: 'akun',
       title: 'Akun dan daftar',
       items: [
-        { q: 'Bagaimana cara daftar?', a: ways.length ? `Daftar di dashboard routerKu dengan ${ways.join(' atau ')}.` : 'Daftar di dashboard routerKu.', href: ['https://api.kukerjain.dev/register', 'Halaman daftar'] },
+        { q: 'Bagaimana cara daftar?', a: ways.length ? `Daftar di dashboard KukerKey dengan ${ways.join(' atau ')}.` : 'Daftar di dashboard KukerKey.', href: ['https://api.kukerjain.dev/register', 'Halaman daftar'] },
         { q: 'Perlu kartu kredit?', a: 'Tidak. Saldo diisi lewat QRIS dalam Rupiah.' },
       ],
     },
@@ -66,7 +66,7 @@ function buildFaq(f: DocsFacts, auth: AuthMethods): Group[] {
       id: 'teknis',
       title: 'Teknis dan integrasi',
       items: [
-        { q: 'Apakah bisa dipakai dengan SDK OpenAI?', a: 'Bisa. Ganti base URL ke https://api.kukerjain.dev/v1 dan pakai API key routerKu.', href: ['/docs/integrations/openai-sdk', 'Panduan OpenAI SDK'] },
+        { q: 'Apakah bisa dipakai dengan SDK OpenAI?', a: 'Bisa. Ganti base URL ke https://api.kukerjain.dev/v1 dan pakai API key KukerKey.', href: ['/docs/integrations/openai-sdk', 'Panduan OpenAI SDK'] },
         { q: 'Apakah bisa dipakai di Claude Code?', a: 'Bisa diatur lewat endpoint format Anthropic, dengan base URL https://api.kukerjain.dev tanpa /v1.', href: ['/docs/integrations/claude-code', 'Panduan Claude Code'] },
         { q: 'Boleh memanggil API dari browser?', a: 'Secara teknis bisa, tapi jangan: API key di kode browser bisa dibaca siapa saja. Panggil dari server kamu sendiri.' },
       ],
@@ -74,7 +74,7 @@ function buildFaq(f: DocsFacts, auth: AuthMethods): Group[] {
     {
       id: 'dukungan',
       title: 'Dukungan',
-      items: [{ q: 'Bagaimana cara menghubungi routerKu?', a: 'Kirim email ke support@kukerjain.dev.', href: ['/kontak', 'Kontak'] }],
+      items: [{ q: 'Bagaimana cara menghubungi KukerKey?', a: 'Kirim email ke support@kukerjain.dev.', href: ['/kontak', 'Kontak'] }],
     },
   ]
 }
@@ -91,7 +91,7 @@ export const Route = createFileRoute('/faq')({
       '@type': 'FAQPage',
       mainEntity: groups.flatMap((g) => g.items).map((i) => ({ '@type': 'Question', name: i.q, acceptedAnswer: { '@type': 'Answer', text: i.a } })),
     }
-    return pageHead('/faq', 'FAQ', 'Jawaban pertanyaan umum soal routerKu: daftar, top-up QRIS, saldo, harga model, ZDR, dan integrasi.', ld)
+    return pageHead('/faq', 'FAQ', 'Jawaban pertanyaan umum soal KukerKey: daftar, top-up QRIS, saldo, harga model, ZDR, dan integrasi.', ld)
   },
   staticData: DOCS_STATIC_DATA,
   component: Page,

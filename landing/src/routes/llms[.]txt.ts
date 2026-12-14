@@ -7,7 +7,7 @@ export const Route = createFileRoute('/llms.txt')({
     handlers: {
       GET: () => {
         const lines = [
-          '# routerKu',
+          '# KukerKey',
           '',
           '> Satu API key untuk banyak model AI lewat endpoint berformat OpenAI (https://api.kukerjain.dev/v1) dan Anthropic (https://api.kukerjain.dev). Saldo dalam Rupiah, top-up lewat QRIS.',
           '',

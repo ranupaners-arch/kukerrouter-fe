@@ -8,7 +8,7 @@ import { H2 } from '#/components/routerku/docs/HeadingAnchor'
 import { DocsCards, Steps } from '#/components/routerku/docs/Prose'
 import { formatRp } from '#/components/routerku/pricing/formatPrice'
 
-const DESC = 'Apa itu routerKu dan cara mulai: daftar, top-up Rupiah lewat QRIS, buat API key, lalu bayar per token yang dipakai.'
+const DESC = 'Apa itu KukerKey dan cara mulai: daftar, top-up Rupiah lewat QRIS, buat API key, lalu bayar per token yang dipakai.'
 
 export const Route = createFileRoute('/cara-kerja')({
   loader: async () => {
@@ -21,10 +21,10 @@ export const Route = createFileRoute('/cara-kerja')({
 })
 
 function signupText(auth: { emailPassword: boolean; google: boolean } | null): string {
-  if (!auth) return 'Buat akun di dashboard routerKu.'
+  if (!auth) return 'Buat akun di dashboard KukerKey.'
   const ways = [auth.emailPassword ? 'email dan password' : '', auth.google ? 'akun Google' : ''].filter(Boolean)
-  if (!ways.length) return 'Buat akun di dashboard routerKu.'
-  return `Buat akun di dashboard routerKu dengan ${ways.join(' atau ')}.${auth.emailPassword ? ' Kalau daftar dengan email, masukkan kode verifikasi yang dikirim ke email kamu.' : ''}`
+  if (!ways.length) return 'Buat akun di dashboard KukerKey.'
+  return `Buat akun di dashboard KukerKey dengan ${ways.join(' atau ')}.${auth.emailPassword ? ' Kalau daftar dengan email, masukkan kode verifikasi yang dikirim ke email kamu.' : ''}`
 }
 
 function Page() {
@@ -35,7 +35,7 @@ function Page() {
       <PageHead
         eyebrow="Cara kerja"
         title="Satu API key untuk banyak model AI"
-        lead={`routerKu meneruskan request kamu ke ${f.total} model AI lewat satu endpoint berformat OpenAI dan Anthropic. Kamu membayar dalam Rupiah lewat QRIS, tanpa kartu kredit.`}
+        lead={`KukerKey meneruskan request kamu ke ${f.total} model AI lewat satu endpoint berformat OpenAI dan Anthropic. Kamu membayar dalam Rupiah lewat QRIS, tanpa kartu kredit.`}
       />
 
       <H2 id="mulai">Cara mulai</H2>

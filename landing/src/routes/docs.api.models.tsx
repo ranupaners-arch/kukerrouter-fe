@@ -11,7 +11,7 @@ import { API_BASE, modelsSnippet } from '#/components/routerku/docs/snippets'
 
 const PATH = '/docs/api/models'
 const TITLE = 'Models'
-const DESC = 'GET /v1/models di routerKu: daftar semua model beserta harga per token, mode, kemampuan, ZDR, dan batas laju. Publik, tanpa API key.'
+const DESC = 'GET /v1/models di KukerKey: daftar semua model beserta harga per token, mode, kemampuan, ZDR, dan batas laju. Publik, tanpa API key.'
 
 export const Route = createFileRoute('/docs/api/models')({
   head: () => docsHead(PATH, TITLE, DESC),
@@ -83,7 +83,7 @@ function Page() {
       />
       <Callout>
         <p>
-          Harga di <code>pricing</code> dalam USD. Saldo routerKu dalam Rupiah; harga Rupiah per model ada di halaman <a href="/pricing">Harga</a>.
+          Harga di <code>pricing</code> dalam USD. Saldo KukerKey dalam Rupiah; harga Rupiah per model ada di halaman <a href="/pricing">Harga</a>.
           Field <code>description</code> saat ini kosong dan <code>created</code> bukan tanggal rilis model.
         </p>
       </Callout>

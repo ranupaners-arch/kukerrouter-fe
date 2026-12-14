@@ -1,4 +1,4 @@
-/* CSS terisolasi (Shadow DOM) untuk komponen pratinjau routerKu: tailwind penuh + kumo + token dashboard.
+/* CSS terisolasi (Shadow DOM) untuk komponen pratinjau KukerKey: tailwind penuh + kumo + token dashboard.
    Dipisah dari CSS Clerk supaya tidak saling menimpa. */
 @import "tailwindcss";
 @source "../../../../node_modules/@cloudflare/kumo/dist/**/*.{js,jsx,ts,tsx}";

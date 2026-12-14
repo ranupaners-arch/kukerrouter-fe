@@ -10,7 +10,7 @@ import { getDocsFacts } from '#/components/routerku/docs/docsFacts'
 
 const PATH = '/docs/authentication'
 const TITLE = 'Autentikasi'
-const DESC = 'Cara mengirim API key routerKu di setiap request: header Authorization Bearer untuk format OpenAI, x-api-key untuk format Anthropic.'
+const DESC = 'Cara mengirim API key KukerKey di setiap request: header Authorization Bearer untuk format OpenAI, x-api-key untuk format Anthropic.'
 
 export const Route = createFileRoute('/docs/authentication')({
   head: () => docsHead(PATH, TITLE, DESC),
@@ -36,18 +36,18 @@ function Page() {
       <CodeBlock
         title="Terminal"
         code={`# format OpenAI
-curl ${API_BASE}/models -H "Authorization: Bearer $ROUTERKU_API_KEY"
+curl ${API_BASE}/models -H "Authorization: Bearer $KUKERKEY_API_KEY"
 
 # format Anthropic (base URL tanpa /v1, path ditambah sendiri)
 curl ${API_BASE_ANTHROPIC}/v1/messages \\
-  -H "x-api-key: $ROUTERKU_API_KEY" \\
+  -H "x-api-key: $KUKERKEY_API_KEY" \\
   -H "anthropic-version: 2023-06-01" \\
   -H "Content-Type: application/json" \\
   -d '{"model": "${f.examples.claudeFast}", "max_tokens": 256, "messages": [{"role": "user", "content": "Halo"}]}'`}
       />
 
       <H2 id="tanpa-key">Request tanpa key</H2>
-      <p>Request tanpa key atau dengan key yang salah ditolak dengan status 401. Contoh respons ini diambil dari API routerKu:</p>
+      <p>Request tanpa key atau dengan key yang salah ditolak dengan status 401. Contoh respons ini diambil dari API KukerKey:</p>
       <CodeBlock title="response · 401" code={`{"error":{"code":401,"message":"missing or malformed API key","type":"authentication_error"}}`} />
 
       <H2 id="keamanan">Menjaga key tetap aman</H2>
@@ -59,7 +59,7 @@ curl ${API_BASE_ANTHROPIC}/v1/messages \\
       </Callout>
       <ul>
         <li>
-          Simpan key di variabel lingkungan seperti <code>ROUTERKU_API_KEY</code>, jangan di source code.
+          Simpan key di variabel lingkungan seperti <code>KUKERKEY_API_KEY</code>, jangan di source code.
         </li>
         <li>Key lengkap hanya ditampilkan sekali saat dibuat. Kalau hilang, buat ulang lewat Regenerate.</li>
         <li>Buat satu key per aplikasi atau environment, supaya satu key bisa dicabut tanpa mengganggu yang lain.</li>

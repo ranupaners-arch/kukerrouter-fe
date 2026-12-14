@@ -11,7 +11,7 @@ export const NAV_ITEMS: [string, string][] = [
   ['Integrasi', '/#integrasi'],
 ]
 
-// Panel menu mobile routerKu: menempel di bawah bar header, isinya daftar link + tombol masuk/daftar.
+// Panel menu mobile KukerKey: menempel di bawah bar header, isinya daftar link + tombol masuk/daftar.
 // Tampilan diatur di homeHeader.css (awalan rk-hd-).
 export default function HomeMobileNav({
   onNavigate,

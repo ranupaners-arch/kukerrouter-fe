@@ -1,4 +1,4 @@
-/* Token warna dashboard routerKu (disalin dari src/styles/kukerjain.css, hanya variabel kumo) */
+/* Token warna dashboard KukerKey (disalin dari src/styles/kukerjain.css, hanya variabel kumo) */
 /* ---------- Warna ----------
  * Kumo mendefinisikan token di :root dan :root[data-mode='dark']. Override di sini
  * (tanpa @layer) supaya menang. Nilai diambil dari kukerjain.dev:

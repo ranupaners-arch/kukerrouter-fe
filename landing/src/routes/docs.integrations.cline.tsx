@@ -8,7 +8,7 @@ import { API_BASE } from '#/components/routerku/docs/snippets'
 
 const PATH = '/docs/integrations/cline'
 const TITLE = 'Cline, Roo & Kilo'
-const DESC = 'Pakai routerKu di ekstensi VS Code Cline, Roo Code, dan Kilo Code dengan provider OpenAI Compatible.'
+const DESC = 'Pakai KukerKey di ekstensi VS Code Cline, Roo Code, dan Kilo Code dengan provider OpenAI Compatible.'
 
 export const Route = createFileRoute('/docs/integrations/cline')({
   head: () => docsHead(PATH, TITLE, DESC),
@@ -34,7 +34,7 @@ function Page() {
       <KeyValueCopy
         rows={[
           { label: 'Base URL', value: API_BASE },
-          { label: 'API key', value: 'API key routerKu kamu', copy: null },
+          { label: 'API key', value: 'API key KukerKey kamu', copy: null },
           { label: 'Model ID', value: f.examples.claude },
         ]}
       />

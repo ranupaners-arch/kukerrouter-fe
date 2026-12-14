@@ -7,7 +7,7 @@ import KeyValueCopy from '#/components/routerku/docs/KeyValueCopy'
 import { DocsCards } from '#/components/routerku/docs/Prose'
 
 export const Route = createFileRoute('/kontak')({
-  head: () => pageHead('/kontak', 'Kontak', 'Cara menghubungi routerKu: email support@kukerjain.dev, atau menu Bantuan di dashboard setelah masuk.'),
+  head: () => pageHead('/kontak', 'Kontak', 'Cara menghubungi KukerKey: email support@kukerjain.dev, atau menu Bantuan di dashboard setelah masuk.'),
   staticData: DOCS_STATIC_DATA,
   component: Page,
 })

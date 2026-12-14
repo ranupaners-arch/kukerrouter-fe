@@ -7,7 +7,7 @@ import Callout from '#/components/routerku/docs/Callout'
 
 export const Route = createFileRoute('/status')({
   loader: () => getServiceStatus(),
-  head: () => pageHead('/status', 'Status layanan', 'Status terkini API, dashboard, dan top-up routerKu, dicek langsung dari server.'),
+  head: () => pageHead('/status', 'Status layanan', 'Status terkini API, dashboard, dan top-up KukerKey, dicek langsung dari server.'),
   staticData: DOCS_STATIC_DATA,
   component: Page,
 })

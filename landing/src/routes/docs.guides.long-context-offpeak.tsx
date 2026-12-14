@@ -10,7 +10,7 @@ import { formatTokens } from '#/components/routerku/models/catalogView'
 
 const PATH = '/docs/guides/long-context-offpeak'
 const TITLE = 'Konteks panjang & off-peak'
-const DESC = 'Model routerKu dengan harga berbeda untuk prompt sangat panjang, dan model dengan harga off-peak beserta jadwalnya dalam WIB dan UTC.'
+const DESC = 'Model KukerKey dengan harga berbeda untuk prompt sangat panjang, dan model dengan harga off-peak beserta jadwalnya dalam WIB dan UTC.'
 
 export const Route = createFileRoute('/docs/guides/long-context-offpeak')({
   head: () => docsHead(PATH, TITLE, DESC),

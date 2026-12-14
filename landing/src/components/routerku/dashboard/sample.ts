@@ -3,7 +3,7 @@
  * no key is real: prefixes are masked placeholders such as `sk-rk-••••a91f`.
  */
 
-export const SAMPLE_BRAND = 'routerKu'
+export const SAMPLE_BRAND = 'KukerKey'
 export const SAMPLE_API_BASE = 'https://api.kukerjain.dev/v1'
 export const SAMPLE_BALANCE_RP = 128_500
 /** Rupiah per 1 USD, used to turn a top-up into dollar credit. */

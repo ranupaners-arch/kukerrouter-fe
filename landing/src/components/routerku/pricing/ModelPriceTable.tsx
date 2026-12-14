@@ -146,7 +146,7 @@ export default function ModelPriceTable({ prices, billing }: { prices: ModelPric
           Harga per model
         </p>
         <p className="mx-auto mt-4 max-w-xl text-balance text-gray-400">
-          Rupiah per 1 juta token, dihitung terpisah untuk input dan output. Angka kecil di bawahnya adalah harga USD dari daftar model routerKu.
+          Rupiah per 1 juta token, dihitung terpisah untuk input dan output. Angka kecil di bawahnya adalah harga USD dari daftar model KukerKey.
         </p>
       </div>
 

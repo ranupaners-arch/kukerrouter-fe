@@ -1,4 +1,4 @@
-/* Layout dan komponen docs routerKu. Awalan rk-dc-. Warna dari token kukerjain (--kj-*), tanpa hex lepas
+/* Layout dan komponen docs KukerKey. Awalan rk-dc-. Warna dari token kukerjain (--kj-*), tanpa hex lepas
  * kecuali bayangan. Terang/gelap mengikuti kelas kj-light / kj-dark di pembungkus. */
 
 .rk-dc { --dc-side: 15rem; --dc-toc: 13.5rem; --dc-top: 4.5rem; color: var(--kj-fg); background: var(--kj-bg); flex: 1 1 auto; display: flex; flex-direction: column; min-width: 0; }
