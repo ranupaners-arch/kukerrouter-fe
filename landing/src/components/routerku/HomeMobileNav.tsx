@@ -8,7 +8,6 @@ export const NAV_ITEMS: [string, string][] = [
   ['Model', '/#model'],
   ['Harga', '/pricing'],
   ['Docs', '/docs'],
-  ['Integrasi', '/#integrasi'],
 ]
 
 // Panel menu mobile KukerKey: menempel di bawah bar header, isinya daftar link + tombol masuk/daftar.
