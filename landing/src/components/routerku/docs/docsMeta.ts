@@ -18,7 +18,7 @@ export const DOCS_STYLESHEETS = [
 /** head() lengkap untuk satu halaman docs: title, description, canonical, og, twitter, JSON-LD BreadcrumbList. */
 export function docsHead(path: string, title: string, description: string) {
   const url = SITE + (path === '/' ? '' : path)
-  const full = `${title} | KukerKey`
+  const full = `${title} | Kukerjain Router`
   const hit = findNav(path)
   const crumbs: [string, string][] = [['Beranda', SITE + '/'], ['Docs', SITE + '/docs']]
   if (path !== '/docs') crumbs.push([hit?.item.title ?? title, url])

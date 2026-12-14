@@ -12,7 +12,7 @@ export const Route = createFileRoute('/models/')({
   head: ({ loaderData }) =>
     modelsHead({
       path: '/models',
-      title: 'Katalog Model | KukerKey',
+      title: 'Katalog Model | Kukerjain Router',
       description: `${loaderData?.models.length ?? 'Semua'} model AI di KukerKey dengan harga Rupiah per 1 juta token, panjang konteks, dan kemampuan: chat, embedding, dan decision.`,
       crumbs: [
         ['Beranda', '/'],
