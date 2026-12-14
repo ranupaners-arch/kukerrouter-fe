@@ -53,6 +53,8 @@ const ENDPOINT_ROWS: { id: LogoId; name: string }[] = [
 ]
 
 // Tinggi tiap baris provider; kurva cabang berakhir di tengah tiap baris.
+// pathLength={90} menyamakan panjang semua garis dengan stroke-dasharray animasi (shadow.css), supaya batang
+// yang lebih panjang dari 90 tidak terpotong jadi garis putus-putus.
 const ROW_H = 30
 const FAN_H = ENDPOINT_ROWS.length * ROW_H
 const TRUNK_X = 14
@@ -77,7 +79,8 @@ export function EndpointVisual() {
         >
           <path
             data-rk="route"
-            d={`M ${TRUNK_X} 0 L ${TRUNK_X} ${FAN_H - ROW_H / 2}`}
+            pathLength={90}
+            d={`M ${TRUNK_X} 0 L ${TRUNK_X} ${FAN_H - ROW_H / 2 - 12}`}
             fill="none"
             stroke="#6b7280"
             strokeWidth={1.25}
@@ -89,6 +92,7 @@ export function EndpointVisual() {
               <path
                 key={row.id}
                 data-rk="route"
+                pathLength={90}
                 d={`M ${TRUNK_X} ${y - 12} C ${TRUNK_X} ${y - 4} ${TRUNK_X + 4} ${y} ${TRUNK_X + 12} ${y} L 36 ${y}`}
                 fill="none"
                 stroke="#6b7280"
