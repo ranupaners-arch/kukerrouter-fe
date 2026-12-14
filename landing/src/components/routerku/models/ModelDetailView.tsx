@@ -8,7 +8,7 @@ import type { CatalogModel } from './catalogRows'
 import { formatContext, formatTokens } from './catalogView'
 import type { ModelDetail } from './modelDetail'
 import { modelHref } from './modelHref'
-import { Caps, LogoTile } from './ModelBits'
+import { LogoTile } from './ModelBits'
 import { providerName } from './providerNames'
 import { scheduleLinesTz } from './schedule'
 import '../docs/docs.css'
@@ -79,6 +79,14 @@ export default function ModelDetailView({ data }: { data: ModelDetail }) {
   const cards = cardsOf(m)
   const showOut = m.mode === 'chat' || m.free || m.outRp > 0
   let n = 0
+  const toc: [string, string][] = [
+    ['ringkasan', 'Ringkasan'],
+    ['harga', 'Harga'],
+    ['batas', 'Batas laju'],
+    ['spesifikasi', 'Spesifikasi'],
+    ['konfigurasi', 'Konfigurasi'],
+    ...(related.length ? ([['model-lain', 'Model lain']] as [string, string][]) : []),
+  ]
 
   const priceRows: ReactNode[][] = [
     [<>Input{disc(m, 'input')}</>, rpCell(m, m.inRp), usdCell(m, m.inUsd)],
@@ -115,16 +123,57 @@ export default function ModelDetailView({ data }: { data: ModelDetail }) {
             </div>
           </div>
         </div>
-        <div className="rk-mdd-ids">
-          <KeyValueCopy
-            rows={[
-              { label: 'Model ID', value: m.id },
-              { label: 'Base URL', value: API_BASE },
-            ]}
-          />
-        </div>
         {!live ? <p className="rk-md-fallback">Data cadangan per {snapshotDate}. Data terbaru sedang tidak bisa diambil.</p> : null}
       </header>
+
+      <div className="rk-mdd-layout">
+        <aside className="rk-mdd-side" aria-label="Ringkasan model">
+          <div className="rk-mdd-box">
+            <KeyValueCopy
+              rows={[
+                { label: 'Model ID', value: m.id },
+                { label: 'Base URL', value: API_BASE },
+              ]}
+            />
+            <dl className="rk-mdd-facts">
+              <div>
+                <dt>Input</dt>
+                <dd>{m.free ? 'GRATIS' : formatRpPrice(m.inRp)}</dd>
+              </div>
+              {showOut ? (
+                <div>
+                  <dt>Output</dt>
+                  <dd>{m.free ? 'GRATIS' : formatRpPrice(m.outRp)}</dd>
+                </div>
+              ) : null}
+              <div>
+                <dt>Konteks</dt>
+                <dd>{formatContext(m.contextLength)}</dd>
+              </div>
+            </dl>
+            <p className="rk-mdd-facts-note">Harga per 1 juta token.</p>
+            <div className="rk-mdd-cta">
+              <a className="kj-btn kj-btn--sm kj-btn--primary" href="https://api.kukerjain.dev/register">
+                Buat API key
+              </a>
+              <a className="kj-btn kj-btn--sm kj-btn--outline" href="/docs/quickstart">
+                Cara pakai
+              </a>
+            </div>
+          </div>
+          <nav className="rk-mdd-toc" aria-label="Di halaman ini">
+            <p>Di halaman ini</p>
+            <ul role="list">
+              {toc.map(([id, label]) => (
+                <li key={id}>
+                  <a href={'#' + id}>{label}</a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        </aside>
+
+        <div className="rk-mdd-main">
 
       <Sec n={++n} id="ringkasan" title="Ringkasan">
         <p>{summaryOf(m)}</p>
@@ -245,10 +294,8 @@ export default function ModelDetailView({ data }: { data: ModelDetail }) {
             <dd>{m.vision ? 'Teks, gambar' : 'Teks'}</dd>
           </div>
           <div>
-            <dt>Kemampuan</dt>
-            <dd>
-              <Caps m={m} />
-            </dd>
+            <dt>Gratis</dt>
+            <dd>{m.free ? 'Ya' : 'Tidak'}</dd>
           </div>
           <div>
             <dt>Reasoning</dt>
@@ -303,6 +350,8 @@ export default function ModelDetailView({ data }: { data: ModelDetail }) {
         <a href="/docs">Dokumentasi</a>
         <a href="/pricing">Harga</a>
       </nav>
+        </div>
+      </div>
     </article>
   )
 }
