@@ -10,7 +10,7 @@ import { CATALOG_HREF } from '#/components/routerku/docs/docsNav'
 
 const PATH = '/docs/models'
 const TITLE = 'Model & Model ID'
-const DESC = 'Cara menulis Model ID di routerKu dan memilih model: id ditulis persis seperti di katalog, termasuk karakter / dan :.'
+const DESC = 'Cara menulis Model ID di KukerKey dan memilih model: id ditulis persis seperti di katalog, termasuk karakter / dan :.'
 
 export const Route = createFileRoute('/docs/models')({
   head: () => docsHead(PATH, TITLE, DESC),
@@ -24,7 +24,7 @@ function Page() {
   const ids = [f.examples.chat, f.idWithSlash, f.idWithColon, f.examples.embedding].filter((x): x is string => !!x)
   return (
     <>
-      <DocsPageHeader title="Model & Model ID" lead={`routerKu punya ${f.total} model. Pilih satu dengan menulis Model ID-nya di field model.`} checked="13 Des 2026" />
+      <DocsPageHeader title="Model & Model ID" lead={`KukerKey punya ${f.total} model. Pilih satu dengan menulis Model ID-nya di field model.`} checked="13 Des 2026" />
 
       <H2 id="model-id">Menulis Model ID</H2>
       <p>

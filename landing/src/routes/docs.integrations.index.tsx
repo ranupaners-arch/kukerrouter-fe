@@ -6,7 +6,7 @@ import { DOCS_STATIC_DATA, docsHead } from '#/components/routerku/docs/docsMeta'
 
 const PATH = '/docs/integrations'
 const TITLE = 'Integrasi'
-const DESC = 'Pasang routerKu di Claude Code, OpenAI SDK, dan tool lain: protokol yang dipakai tiap tool dan base URL yang harus diisi.'
+const DESC = 'Pasang KukerKey di Claude Code, OpenAI SDK, dan tool lain: protokol yang dipakai tiap tool dan base URL yang harus diisi.'
 
 export const Route = createFileRoute('/docs/integrations/')({
   head: () => docsHead(PATH, TITLE, DESC),
@@ -17,7 +17,7 @@ export const Route = createFileRoute('/docs/integrations/')({
 function Page() {
   return (
     <>
-      <DocsPageHeader title="Integrasi" lead="Tool yang bisa memakai base URL kustom bisa memakai routerKu. Pilih panduan sesuai tool kamu." checked="13 Des 2026" />
+      <DocsPageHeader title="Integrasi" lead="Tool yang bisa memakai base URL kustom bisa memakai KukerKey. Pilih panduan sesuai tool kamu." checked="13 Des 2026" />
       <DocsCards
         cards={[
           { href: '/docs/integrations/claude-code', title: 'Claude Code', desc: 'Agent coding di terminal, lewat endpoint Anthropic Messages.' },

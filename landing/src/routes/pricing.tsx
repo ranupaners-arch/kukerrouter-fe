@@ -12,7 +12,7 @@ import PricingFaq from '#/components/routerku/pricing/PricingFaq'
 import ModelPriceTable from '#/components/routerku/pricing/ModelPriceTable'
 import { getModelPrices } from '#/components/routerku/pricing/modelPrices'
 
-const TITLE = 'Harga | routerKu'
+const TITLE = 'Harga | Kukerjain Router'
 const DESC =
   'Bayar sesuai pemakaian: top-up saldo Rupiah lewat QRIS tanpa kartu kredit, lalu pakai 70+ model AI dari satu API key.'
 

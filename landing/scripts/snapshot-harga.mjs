@@ -1,4 +1,4 @@
-// Membuat ulang src/components/routerku/pricing/priceSnapshot.ts dari API publik routerKu.
+// Membuat ulang src/components/routerku/pricing/priceSnapshot.ts dari API publik KukerKey.
 // Jalankan dari folder landing/: node scripts/snapshot-harga.mjs   (Node 22.18+ / 24, bisa mengimpor .ts)
 import { writeFileSync } from 'node:fs'
 import { buildRows } from '../src/components/routerku/pricing/priceRows.ts'

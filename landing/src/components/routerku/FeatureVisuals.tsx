@@ -1,7 +1,7 @@
 import type { ModelStats } from './modelStats'
 import { ModelLogo, ProviderLogo, type LogoId } from './ProviderLogo'
 
-// Visual kartu fitur routerKu. Latar kartu gelap (gray-900), teks terang.
+// Visual kartu fitur KukerKey. Latar kartu gelap (gray-900), teks terang.
 // Semua komponen murni tanpa state. Lebar target 280px sampai 560px, jadi teks
 // dibungkus (break-all / break-words) dan baris memakai flex-wrap.
 
@@ -199,11 +199,11 @@ export function StreamingVisual() {
       <div className="mt-3 space-y-1 rounded-lg border border-white/10 bg-black/40 p-3 font-mono text-[11px] leading-relaxed text-gray-400">
         <div data-rk="chunk" className="break-all">{'data: {"content":"Halo"}'}</div>
         <div data-rk="chunk" className="break-all">{'data: {"content":" dari"}'}</div>
-        <div data-rk="chunk" className="break-all">{'data: {"content":" routerKu"}'}</div>
+        <div data-rk="chunk" className="break-all">{'data: {"content":" KukerKey"}'}</div>
       </div>
 
       <div className="mt-3 rounded-xl bg-white/5 p-3 text-sm text-gray-100">
-        Halo dari routerKu
+        Halo dari KukerKey
         <span className="rk-caret ml-0.5 inline-block w-1.5 h-3.5 bg-emerald-400 align-middle" />
       </div>
     </div>
@@ -261,7 +261,7 @@ export function BillingVisual() {
       </div>
 
       <div className="min-w-0 flex-1 basis-48 rounded-xl border border-emerald-400/30 bg-emerald-400/5 p-3">
-        <p className="text-[10px] uppercase tracking-wider text-emerald-300">Dengan routerKu</p>
+        <p className="text-[10px] uppercase tracking-wider text-emerald-300">Dengan KukerKey</p>
         <div className="mt-2 flex min-w-0 items-start gap-2 text-emerald-300">
           <CheckIcon />
           <div className="min-w-0">

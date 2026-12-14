@@ -10,7 +10,7 @@ import { formatRp } from '#/components/routerku/pricing/formatPrice'
 
 const PATH = '/docs/quickstart'
 const TITLE = 'Quickstart'
-const DESC = 'Kirim request pertama ke routerKu dalam lima langkah: daftar, top-up QRIS, buat API key, simpan key, lalu panggil API.'
+const DESC = 'Kirim request pertama ke KukerKey dalam lima langkah: daftar, top-up QRIS, buat API key, simpan key, lalu panggil API.'
 
 export const Route = createFileRoute('/docs/quickstart')({
   head: () => docsHead(PATH, TITLE, DESC),
@@ -49,7 +49,7 @@ function Page() {
         <li>
           <strong>Simpan key sebagai variabel lingkungan</strong>
           <p>Jangan menulis key langsung di source code.</p>
-          <CodeBlock title="Terminal" code={'export ROUTERKU_API_KEY="isi-dengan-key-kamu"'} />
+          <CodeBlock title="Terminal" code={'export KUKERKEY_API_KEY="isi-dengan-key-kamu"'} />
         </li>
         <li>
           <strong>Kirim request pertama</strong>

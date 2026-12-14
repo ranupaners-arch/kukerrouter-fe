@@ -24,7 +24,7 @@ export function summaryOf(m: CatalogModel): string {
   if (m.mode === 'chat') parts.push(m.vision ? 'menerima teks dan gambar' : 'menerima teks')
   if (m.reasoning) parts.push('mendukung reasoning')
   const who = m.ownedBy ? ` dari ${providerName(m.ownedBy)}` : ''
-  return `${m.name}${who} di routerKu${parts.length ? ': ' + parts.join(', ') : ''}.`
+  return `${m.name}${who} di KukerKey${parts.length ? ': ' + parts.join(', ') : ''}.`
 }
 
 /** Kartu "Cocok untuk" dan "Perlu diperhatikan" sesuai aturan PRD §7.5.1 (maks 3 butir). */
@@ -206,7 +206,7 @@ export default function ModelDetailView({ data }: { data: ModelDetail }) {
       <Sec n={++n} id="harga" title="Harga">
         <DocsTable head={['Kelas token', 'Rp per 1 jt token', 'USD per 1 jt token']} rows={priceRows} />
         <p className="rk-mdd-note">
-          Harga per 1 juta token, dari daftar harga routerKu.{idrPerUsd ? ` Kurs acuan ${formatRp(idrPerUsd)}/USD.` : ''} Bandingkan dengan model lain di{' '}
+          Harga per 1 juta token, dari daftar harga KukerKey.{idrPerUsd ? ` Kurs acuan ${formatRp(idrPerUsd)}/USD.` : ''} Bandingkan dengan model lain di{' '}
           <a href="/pricing">Harga</a>.
         </p>
         {m.long ? (

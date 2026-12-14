@@ -9,7 +9,7 @@ export const Route = createRootRoute({
     meta: [
       { charSet: 'utf-8' },
       { name: 'viewport', content: 'width=device-width, initial-scale=1' },
-      { title: 'routerKu | Satu API Key untuk 70+ Model AI' },
+      { title: 'Kukerjain Router (KukerKey) | Satu API Key untuk 70+ Model AI' },
       {
         name: 'description',
         content:
@@ -17,10 +17,10 @@ export const Route = createRootRoute({
       },
       { name: 'theme-color', content: '#131316' },
       { property: 'og:type', content: 'website' },
-      { property: 'og:site_name', content: 'routerKu' },
+      { property: 'og:site_name', content: 'Kukerjain Router' },
       { property: 'og:locale', content: 'id_ID' },
       { property: 'og:url', content: 'https://router.kukerjain.dev/' },
-      { property: 'og:title', content: 'routerKu | Satu API Key untuk 70+ Model AI' },
+      { property: 'og:title', content: 'Kukerjain Router (KukerKey) | Satu API Key untuk 70+ Model AI' },
       {
         property: 'og:description',
         content: 'Satu endpoint standar OpenAI untuk 70+ model AI. Top-up pakai QRIS dalam Rupiah, tanpa kartu kredit.',
@@ -28,9 +28,9 @@ export const Route = createRootRoute({
       { property: 'og:image', content: 'https://router.kukerjain.dev/og.png' },
       { property: 'og:image:width', content: '1200' },
       { property: 'og:image:height', content: '630' },
-      { property: 'og:image:alt', content: 'routerKu: satu API key untuk 70+ model AI' },
+      { property: 'og:image:alt', content: 'KukerKey: satu API key untuk 70+ model AI' },
       { name: 'twitter:card', content: 'summary_large_image' },
-      { name: 'twitter:title', content: 'routerKu | Satu API Key untuk 70+ Model AI' },
+      { name: 'twitter:title', content: 'Kukerjain Router (KukerKey) | Satu API Key untuk 70+ Model AI' },
       {
         name: 'twitter:description',
         content: 'Satu endpoint standar OpenAI untuk 70+ model AI. Top-up pakai QRIS dalam Rupiah, tanpa kartu kredit.',

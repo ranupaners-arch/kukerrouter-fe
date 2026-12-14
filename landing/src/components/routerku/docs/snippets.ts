@@ -11,7 +11,7 @@ export function chatSnippet(model: string, prompt = 'Halo'): CodeTab[] {
     {
       lang: 'curl',
       code: `curl ${API_BASE}/chat/completions \\
-  -H "Authorization: Bearer $ROUTERKU_API_KEY" \\
+  -H "Authorization: Bearer $KUKERKEY_API_KEY" \\
   -H "Content-Type: application/json" \\
   -d '{"model": ${m}, "messages": [{"role": "user", "content": ${p}}]}'`,
     },
@@ -20,7 +20,7 @@ export function chatSnippet(model: string, prompt = 'Halo'): CodeTab[] {
       code: `import os
 from openai import OpenAI
 
-client = OpenAI(base_url="${API_BASE}", api_key=os.environ["ROUTERKU_API_KEY"])
+client = OpenAI(base_url="${API_BASE}", api_key=os.environ["KUKERKEY_API_KEY"])
 res = client.chat.completions.create(model=${m}, messages=[{"role": "user", "content": ${p}}])
 print(res.choices[0].message.content)`,
     },
@@ -28,7 +28,7 @@ print(res.choices[0].message.content)`,
       lang: 'ts',
       code: `import OpenAI from "openai";
 
-const client = new OpenAI({ baseURL: "${API_BASE}", apiKey: process.env.ROUTERKU_API_KEY });
+const client = new OpenAI({ baseURL: "${API_BASE}", apiKey: process.env.KUKERKEY_API_KEY });
 const res = await client.chat.completions.create({ model: ${m}, messages: [{ role: "user", content: ${p} }] });
 console.log(res.choices[0].message.content);`,
     },
@@ -42,7 +42,7 @@ export function messagesSnippet(model: string): CodeTab[] {
     {
       lang: 'curl',
       code: `curl ${API_BASE_ANTHROPIC}/v1/messages \\
-  -H "x-api-key: $ROUTERKU_API_KEY" \\
+  -H "x-api-key: $KUKERKEY_API_KEY" \\
   -H "anthropic-version: 2023-06-01" \\
   -H "Content-Type: application/json" \\
   -d '{"model": ${m}, "max_tokens": 512, "messages": [{"role": "user", "content": "Halo"}]}'`,
@@ -52,7 +52,7 @@ export function messagesSnippet(model: string): CodeTab[] {
       code: `import os
 from anthropic import Anthropic
 
-client = Anthropic(base_url="${API_BASE_ANTHROPIC}", api_key=os.environ["ROUTERKU_API_KEY"])
+client = Anthropic(base_url="${API_BASE_ANTHROPIC}", api_key=os.environ["KUKERKEY_API_KEY"])
 msg = client.messages.create(model=${m}, max_tokens=512, messages=[{"role": "user", "content": "Halo"}])
 print(msg.content[0].text)`,
     },
@@ -60,7 +60,7 @@ print(msg.content[0].text)`,
       lang: 'ts',
       code: `import Anthropic from "@anthropic-ai/sdk";
 
-const client = new Anthropic({ baseURL: "${API_BASE_ANTHROPIC}", apiKey: process.env.ROUTERKU_API_KEY });
+const client = new Anthropic({ baseURL: "${API_BASE_ANTHROPIC}", apiKey: process.env.KUKERKEY_API_KEY });
 const msg = await client.messages.create({ model: ${m}, max_tokens: 512, messages: [{ role: "user", content: "Halo" }] });
 console.log(msg.content[0].type === "text" ? msg.content[0].text : msg.content[0]);`,
     },
@@ -74,7 +74,7 @@ export function streamSnippet(model: string): CodeTab[] {
     {
       lang: 'curl',
       code: `curl -N ${API_BASE}/chat/completions \\
-  -H "Authorization: Bearer $ROUTERKU_API_KEY" \\
+  -H "Authorization: Bearer $KUKERKEY_API_KEY" \\
   -H "Content-Type: application/json" \\
   -d '{"model": ${m}, "stream": true, "messages": [{"role": "user", "content": "Ceritakan pantun pendek"}]}'`,
     },
@@ -83,7 +83,7 @@ export function streamSnippet(model: string): CodeTab[] {
       code: `import os
 from openai import OpenAI
 
-client = OpenAI(base_url="${API_BASE}", api_key=os.environ["ROUTERKU_API_KEY"])
+client = OpenAI(base_url="${API_BASE}", api_key=os.environ["KUKERKEY_API_KEY"])
 stream = client.chat.completions.create(
     model=${m},
     messages=[{"role": "user", "content": "Ceritakan pantun pendek"}],
@@ -97,7 +97,7 @@ for chunk in stream:
       lang: 'ts',
       code: `import OpenAI from "openai";
 
-const client = new OpenAI({ baseURL: "${API_BASE}", apiKey: process.env.ROUTERKU_API_KEY });
+const client = new OpenAI({ baseURL: "${API_BASE}", apiKey: process.env.KUKERKEY_API_KEY });
 const stream = await client.chat.completions.create({
   model: ${m},
   messages: [{ role: "user", content: "Ceritakan pantun pendek" }],
@@ -138,7 +138,7 @@ export function embeddingSnippet(model: string): CodeTab[] {
     {
       lang: 'curl',
       code: `curl ${API_BASE}/embeddings \\
-  -H "Authorization: Bearer $ROUTERKU_API_KEY" \\
+  -H "Authorization: Bearer $KUKERKEY_API_KEY" \\
   -H "Content-Type: application/json" \\
   -d '{"model": ${m}, "input": ["halo", "dunia"]}'`,
     },
@@ -147,7 +147,7 @@ export function embeddingSnippet(model: string): CodeTab[] {
       code: `import os
 from openai import OpenAI
 
-client = OpenAI(base_url="${API_BASE}", api_key=os.environ["ROUTERKU_API_KEY"])
+client = OpenAI(base_url="${API_BASE}", api_key=os.environ["KUKERKEY_API_KEY"])
 res = client.embeddings.create(model=${m}, input=["halo", "dunia"])
 print(len(res.data[0].embedding))`,
     },
@@ -155,7 +155,7 @@ print(len(res.data[0].embedding))`,
       lang: 'ts',
       code: `import OpenAI from "openai";
 
-const client = new OpenAI({ baseURL: "${API_BASE}", apiKey: process.env.ROUTERKU_API_KEY });
+const client = new OpenAI({ baseURL: "${API_BASE}", apiKey: process.env.KUKERKEY_API_KEY });
 const res = await client.embeddings.create({ model: ${m}, input: ["halo", "dunia"] });
 console.log(res.data[0].embedding.length);`,
     },
@@ -174,7 +174,7 @@ export function decisionSnippet(model: string): CodeTab[] {
     {
       lang: 'curl',
       code: `curl ${API_BASE}/decisions \\
-  -H "Authorization: Bearer $ROUTERKU_API_KEY" \\
+  -H "Authorization: Bearer $KUKERKEY_API_KEY" \\
   -H "Content-Type: application/json" \\
   -d '${json.replace(/'/g, "'\\''")}'`,
     },
@@ -184,7 +184,7 @@ export function decisionSnippet(model: string): CodeTab[] {
 
 res = requests.post(
     "${API_BASE}/decisions",
-    headers={"Authorization": f"Bearer {os.environ['ROUTERKU_API_KEY']}"},
+    headers={"Authorization": f"Bearer {os.environ['KUKERKEY_API_KEY']}"},
     json=${json.replace(/\n/g, '\n    ')},
     timeout=30,
 )
@@ -194,7 +194,7 @@ print(res.json()["answers"])`,
       lang: 'ts',
       code: `const res = await fetch("${API_BASE}/decisions", {
   method: "POST",
-  headers: { Authorization: \`Bearer \${process.env.ROUTERKU_API_KEY}\`, "Content-Type": "application/json" },
+  headers: { Authorization: \`Bearer \${process.env.KUKERKEY_API_KEY}\`, "Content-Type": "application/json" },
   body: JSON.stringify(${json.replace(/\n/g, '\n  ')}),
 });
 console.log((await res.json()).answers);`,

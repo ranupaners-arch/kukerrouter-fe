@@ -222,7 +222,7 @@ export function EndpointFlow() {
           ))}
           <g data-hub data-node style={{ transformBox: 'fill-box', transformOrigin: 'center' }}>
             <circle cx={HUB.x} cy={HUB.y} r={30} className="rk-fl-hub" />
-            <text x={HUB.x} y={HUB.y + 3.5} textAnchor="middle" className="rk-fl-hubtext">routerKu</text>
+            <text x={HUB.x} y={HUB.y + 3.5} textAnchor="middle" className="rk-fl-hubtext">KukerKey</text>
           </g>
           <circle data-dot cx={80} cy={130} r={4} className="rk-fl-dot" style={{ opacity: 0 }} />
         </svg>

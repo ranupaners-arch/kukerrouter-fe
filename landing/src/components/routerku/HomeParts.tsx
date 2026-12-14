@@ -1,7 +1,16 @@
 import type { ReactNode } from 'react'
 import { ModelLogo, ProviderLogo, type LogoId } from './ProviderLogo'
 
-// Potongan kecil halaman home routerKu (gaya mengikuti clone Clerk)
+// Potongan kecil halaman home KukerKey (gaya mengikuti clone Clerk)
+
+/** Nama merek: "Kuker" warna teks, "Key" warna ungu merek. */
+export function BrandName() {
+  return (
+    <>
+      Kuker<span className="rk-brand-key">Key</span>
+    </>
+  )
+}
 
 export function Wordmark({ children }: { children: ReactNode }) {
   return <span className="text-[1.375rem] leading-none font-semibold tracking-tight text-gray-950">{children}</span>

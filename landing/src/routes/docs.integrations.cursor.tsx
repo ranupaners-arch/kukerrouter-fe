@@ -9,7 +9,7 @@ import { API_BASE } from '#/components/routerku/docs/snippets'
 
 const PATH = '/docs/integrations/cursor'
 const TITLE = 'Cursor'
-const DESC = 'Pakai routerKu di Cursor lewat Override OpenAI Base URL, beserta batasannya: request lewat server Cursor dan Tab tetap memakai model Cursor.'
+const DESC = 'Pakai KukerKey di Cursor lewat Override OpenAI Base URL, beserta batasannya: request lewat server Cursor dan Tab tetap memakai model Cursor.'
 
 export const Route = createFileRoute('/docs/integrations/cursor')({
   head: () => docsHead(PATH, TITLE, DESC),
@@ -22,7 +22,7 @@ function Page() {
   const f = Route.useLoaderData()
   return (
     <>
-      <DocsPageHeader title="Cursor" lead="Cursor bisa memakai model routerKu lewat override OpenAI Base URL." checked="13 Des 2026" />
+      <DocsPageHeader title="Cursor" lead="Cursor bisa memakai model KukerKey lewat override OpenAI Base URL." checked="13 Des 2026" />
       <H2 id="langkah">Langkah</H2>
       <ol>
         <li>
@@ -34,7 +34,7 @@ function Page() {
       </ol>
       <KeyValueCopy
         rows={[
-          { label: 'API key', value: 'API key routerKu kamu', copy: null },
+          { label: 'API key', value: 'API key KukerKey kamu', copy: null },
           { label: 'Override OpenAI Base URL', value: API_BASE },
           { label: 'Model ID', value: f.examples.chat },
         ]}

@@ -57,7 +57,7 @@ export default function HomeFeatureGrid({ stats }: { stats: ModelStats }) {
   return (
     <div className="rk-feat">
       <Row label="Cara kerja" hint="Dua alur utama, digambar bergerak" className="rk-g-2">
-        <Card title="Satu request, banyak provider" text="Request-mu masuk ke satu endpoint, routerKu meneruskannya ke provider model yang kamu pilih.">
+        <Card title="Satu request, banyak provider" text="Request-mu masuk ke satu endpoint, KukerKey meneruskannya ke provider model yang kamu pilih.">
           <EndpointFlow />
         </Card>
         <Card title="Top-up QRIS jadi saldo" text="Scan, bayar dalam Rupiah, kredit langsung masuk ke akunmu.">

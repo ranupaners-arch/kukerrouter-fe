@@ -8,7 +8,7 @@ import { API_BASE } from '#/components/routerku/docs/snippets'
 
 const PATH = '/docs/integrations/opencode'
 const TITLE = 'OpenCode'
-const DESC = 'Pakai routerKu di OpenCode sebagai provider OpenAI-compatible lewat opencode.json, untuk versi 2 dan 1.x.'
+const DESC = 'Pakai KukerKey di OpenCode sebagai provider OpenAI-compatible lewat opencode.json, untuk versi 2 dan 1.x.'
 
 export const Route = createFileRoute('/docs/integrations/opencode')({
   head: () => docsHead(PATH, TITLE, DESC),
@@ -23,31 +23,31 @@ function Page() {
   const v2 = {
     $schema: 'https://opencode.ai/config.json',
     providers: {
-      routerku: {
-        name: 'routerKu',
-        env: ['ROUTERKU_API_KEY'],
+      kukerkey: {
+        name: 'KukerKey',
+        env: ['KUKERKEY_API_KEY'],
         package: '@opencode/ai/providers/openai-compatible',
-        settings: { baseURL: API_BASE, apiKey: '{env:ROUTERKU_API_KEY}' },
+        settings: { baseURL: API_BASE, apiKey: '{env:KUKERKEY_API_KEY}' },
         models: { [model]: { name: model } },
       },
     },
-    model: `routerku/${model}`,
+    model: `kukerkey/${model}`,
   }
   const v1 = {
     $schema: 'https://opencode.ai/config.json',
     provider: {
-      routerku: {
-        name: 'routerKu',
+      kukerkey: {
+        name: 'KukerKey',
         npm: '@ai-sdk/openai-compatible',
-        options: { baseURL: API_BASE, apiKey: '{env:ROUTERKU_API_KEY}' },
+        options: { baseURL: API_BASE, apiKey: '{env:KUKERKEY_API_KEY}' },
         models: { [model]: { name: model } },
       },
     },
-    model: `routerku/${model}`,
+    model: `kukerkey/${model}`,
   }
   return (
     <>
-      <DocsPageHeader title="OpenCode" lead="OpenCode memakai routerKu sebagai provider OpenAI-compatible." checked="13 Des 2026" />
+      <DocsPageHeader title="OpenCode" lead="OpenCode memakai KukerKey sebagai provider OpenAI-compatible." checked="13 Des 2026" />
       <H2 id="pasang">Pasang</H2>
       <CodeBlock title="Terminal" code="curl -fsSL https://opencode.ai/install | bash" />
       <H2 id="konfigurasi">Konfigurasi</H2>
@@ -58,7 +58,7 @@ function Page() {
       <CodeBlock title="opencode.json (versi 2)" code={JSON.stringify(v2, null, 2)} />
       <CodeBlock title="opencode.json (versi 1.x)" code={JSON.stringify(v1, null, 2)} />
       <H2 id="jalankan">Jalankan</H2>
-      <CodeBlock title="Terminal" code={`export ROUTERKU_API_KEY="isi-dengan-key-kamu"\nopencode`} />
+      <CodeBlock title="Terminal" code={`export KUKERKEY_API_KEY="isi-dengan-key-kamu"\nopencode`} />
       <p>
         Pilih model lain dengan perintah <code>/models</code> di dalam OpenCode.
       </p>

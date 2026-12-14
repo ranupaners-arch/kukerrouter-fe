@@ -8,7 +8,7 @@ import { API_BASE, chatSnippet, streamSnippet } from '#/components/routerku/docs
 
 const PATH = '/docs/integrations/openai-sdk'
 const TITLE = 'OpenAI SDK'
-const DESC = 'Pakai routerKu dengan OpenAI SDK resmi untuk Python dan JavaScript/TypeScript: ganti base URL dan API key, lalu panggil chat, streaming, dan embeddings.'
+const DESC = 'Pakai KukerKey dengan OpenAI SDK resmi untuk Python dan JavaScript/TypeScript: ganti base URL dan API key, lalu panggil chat, streaming, dan embeddings.'
 
 export const Route = createFileRoute('/docs/integrations/openai-sdk')({
   head: () => docsHead(PATH, TITLE, DESC),
@@ -42,7 +42,7 @@ function Page() {
             code: `import os
 from openai import OpenAI
 
-client = OpenAI(base_url="${API_BASE}", api_key=os.environ["ROUTERKU_API_KEY"])
+client = OpenAI(base_url="${API_BASE}", api_key=os.environ["KUKERKEY_API_KEY"])
 res = client.embeddings.create(model=${emb}, input=["halo", "dunia"])
 print(len(res.data[0].embedding))`,
           },
@@ -50,7 +50,7 @@ print(len(res.data[0].embedding))`,
             lang: 'ts',
             code: `import OpenAI from "openai";
 
-const client = new OpenAI({ baseURL: "${API_BASE}", apiKey: process.env.ROUTERKU_API_KEY });
+const client = new OpenAI({ baseURL: "${API_BASE}", apiKey: process.env.KUKERKEY_API_KEY });
 const res = await client.embeddings.create({ model: ${emb}, input: ["halo", "dunia"] });
 console.log(res.data[0].embedding.length);`,
           },

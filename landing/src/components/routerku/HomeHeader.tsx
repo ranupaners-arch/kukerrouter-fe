@@ -2,11 +2,12 @@ import { useEffect, useRef, useState } from 'react'
 import { useRouterState } from '@tanstack/react-router'
 import HomeMobileNav, { LOGIN_URL, NAV_ITEMS, REGISTER_URL } from './HomeMobileNav'
 import RouterkuLogo from './RouterkuLogo'
+import { BrandName } from './HomeParts'
 import { DASHBOARD_URL, useDashboardLogin } from './authStatus'
 import { ThemeMenu } from './ThemeToggle'
 import './homeHeader.css'
 
-// Header routerKu: bar penuh yang menempel di tepi atas (tidak mengambang), sticky.
+// Header KukerKey: bar penuh yang menempel di tepi atas (tidak mengambang), sticky.
 // Garis tipis dan blur latar baru muncul setelah halaman digulir.
 // theme: 'light' untuk hero terang (home), 'dark' untuk hero gelap (pricing).
 // Menu aktif: halaman persis, atau sub-halaman untuk menu yang punya bagian (mis. /docs/...)
@@ -83,9 +84,11 @@ export default function HomeHeader({ theme = 'light', themeToggle = true }: { th
       data-open={open || undefined}
     >
       <div className="rk-hd-bar">
-        <a className="rk-hd-brand" href="/" aria-label="routerKu">
+        <a className="rk-hd-brand" href="/" aria-label="KukerKey">
           <RouterkuLogo className="rk-hd-mark" aria-hidden="true" />
-          <span className="rk-hd-word">routerKu</span>
+          <span className="rk-hd-word">
+            <BrandName />
+          </span>
         </a>
 
         <nav className="rk-hd-nav" aria-label="Main">

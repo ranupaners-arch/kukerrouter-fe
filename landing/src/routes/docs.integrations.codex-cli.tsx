@@ -8,7 +8,7 @@ import { API_BASE } from '#/components/routerku/docs/snippets'
 
 const PATH = '/docs/integrations/codex-cli'
 const TITLE = 'Codex CLI'
-const DESC = 'Pakai routerKu di Codex CLI lewat ~/.codex/config.toml: provider kustom dengan base URL routerKu, env_key, dan wire_api responses.'
+const DESC = 'Pakai KukerKey di Codex CLI lewat ~/.codex/config.toml: provider kustom dengan base URL KukerKey, env_key, dan wire_api responses.'
 
 export const Route = createFileRoute('/docs/integrations/codex-cli')({
   head: () => docsHead(PATH, TITLE, DESC),
@@ -22,30 +22,30 @@ function Page() {
   const model = f.examples.chat
   return (
     <>
-      <DocsPageHeader title="Codex CLI" lead="Codex CLI terhubung ke routerKu lewat endpoint Responses." checked="13 Des 2026" />
+      <DocsPageHeader title="Codex CLI" lead="Codex CLI terhubung ke KukerKey lewat endpoint Responses." checked="13 Des 2026" />
       <H2 id="pasang">Pasang</H2>
       <CodeBlock title="Terminal" code="npm install -g @openai/codex" />
       <H2 id="konfigurasi">Konfigurasi</H2>
       <p>
-        Tambahkan ke <code>~/.codex/config.toml</code>. Key dibaca dari variabel lingkungan <code>ROUTERKU_API_KEY</code>.
+        Tambahkan ke <code>~/.codex/config.toml</code>. Key dibaca dari variabel lingkungan <code>KUKERKEY_API_KEY</code>.
       </p>
       <CodeBlock
         title="~/.codex/config.toml"
         code={`model = "${model}"
-model_provider = "routerku"
+model_provider = "kukerkey"
 web_search = "disabled"
 
-[model_providers.routerku]
-name = "routerKu"
+[model_providers.kukerkey]
+name = "KukerKey"
 base_url = "${API_BASE}"
-env_key = "ROUTERKU_API_KEY"
+env_key = "KUKERKEY_API_KEY"
 wire_api = "responses"`}
       />
       <p>
-        Baris <code>web_search = "disabled"</code> wajib ada supaya Codex jalan dengan routerKu.
+        Baris <code>web_search = "disabled"</code> wajib ada supaya Codex jalan dengan KukerKey.
       </p>
       <H2 id="jalankan">Jalankan</H2>
-      <CodeBlock title="Terminal" code={`export ROUTERKU_API_KEY="isi-dengan-key-kamu"\ncodex`} />
+      <CodeBlock title="Terminal" code={`export KUKERKEY_API_KEY="isi-dengan-key-kamu"\ncodex`} />
     </>
   )
 }

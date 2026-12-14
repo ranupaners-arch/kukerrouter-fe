@@ -80,12 +80,12 @@ export default function PricingFaq({ stats, billing }: { stats: ModelStats; bill
               </Item>
               <Item n={5} q="Apakah datanya disimpan?">
                 <p>
-                  routerKu menyediakan opsi Zero Data Retention (ZDR), jadi kamu bisa memilih model yang prompt-nya tidak disimpan. {stats.zdr} model ditandai ZDR di tabel.
+                  KukerKey menyediakan opsi Zero Data Retention (ZDR), jadi kamu bisa memilih model yang prompt-nya tidak disimpan. {stats.zdr} model ditandai ZDR di tabel.
                 </p>
               </Item>
               <Item n={6} q="Apakah kompatibel dengan SDK OpenAI?">
                 <p>
-                  Ya. routerKu memakai format standar OpenAI, jadi SDK OpenAI, LangChain, LiteLLM, dan tools lain bisa langsung dipakai dengan mengganti base URL dan API key. Format Anthropic juga
+                  Ya. KukerKey memakai format standar OpenAI, jadi SDK OpenAI, LangChain, LiteLLM, dan tools lain bisa langsung dipakai dengan mengganti base URL dan API key. Format Anthropic juga
                   didukung.
                 </p>
               </Item>

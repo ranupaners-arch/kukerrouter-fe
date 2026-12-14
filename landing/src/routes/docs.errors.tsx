@@ -7,7 +7,7 @@ import { DOCS_STATIC_DATA, docsHead } from '#/components/routerku/docs/docsMeta'
 
 const PATH = '/docs/errors'
 const TITLE = 'Error'
-const DESC = 'Kode status error API routerKu, bentuk error format OpenAI dan Anthropic, dan kapan sebaiknya request diulang.'
+const DESC = 'Kode status error API KukerKey, bentuk error format OpenAI dan Anthropic, dan kapan sebaiknya request diulang.'
 
 export const Route = createFileRoute('/docs/errors')({
   head: () => docsHead(PATH, TITLE, DESC),
@@ -24,7 +24,7 @@ const ROWS: [string, string, string][] = [
   ['404', 'Model tidak dikenal.', 'Jangan ulang; cek Model ID.'],
   ['413', 'Body request terlalu besar.', 'Jangan ulang; perkecil body.'],
   ['429', 'Batas laju terlewati (per key, atau per akun untuk semua key).', 'Ulang dengan jeda yang makin panjang.'],
-  ['500', 'Kesalahan di sisi routerKu.', 'Ulang dengan jeda.'],
+  ['500', 'Kesalahan di sisi KukerKey.', 'Ulang dengan jeda.'],
   ['502', 'Provider model sedang tidak bisa dihubungi.', 'Ulang dengan jeda.'],
 ]
 

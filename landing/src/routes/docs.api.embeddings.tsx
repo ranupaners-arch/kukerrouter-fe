@@ -11,7 +11,7 @@ import { API_BASE, embeddingSnippet } from '#/components/routerku/docs/snippets'
 
 const PATH = '/docs/api/embeddings'
 const TITLE = 'Embeddings'
-const DESC = 'POST /v1/embeddings di routerKu: ubah teks jadi vektor untuk pencarian dan RAG, dengan daftar model embedding live dan contoh kode.'
+const DESC = 'POST /v1/embeddings di KukerKey: ubah teks jadi vektor untuk pencarian dan RAG, dengan daftar model embedding live dan contoh kode.'
 
 export const Route = createFileRoute('/docs/api/embeddings')({
   head: () => docsHead(PATH, TITLE, DESC),

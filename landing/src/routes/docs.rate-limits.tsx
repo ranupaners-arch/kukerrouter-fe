@@ -8,7 +8,7 @@ import { getDocsFacts } from '#/components/routerku/docs/docsFacts'
 
 const PATH = '/docs/rate-limits'
 const TITLE = 'Batas laju'
-const DESC = 'Batas laju di routerKu: batas per model dari katalog live dan batas per API key yang bisa kamu atur sendiri.'
+const DESC = 'Batas laju di KukerKey: batas per model dari katalog live dan batas per API key yang bisa kamu atur sendiri.'
 
 export const Route = createFileRoute('/docs/rate-limits')({
   head: () => docsHead(PATH, TITLE, DESC),

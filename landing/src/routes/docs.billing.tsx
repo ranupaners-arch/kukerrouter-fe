@@ -9,7 +9,7 @@ import { formatRp } from '#/components/routerku/pricing/formatPrice'
 
 const PATH = '/docs/billing'
 const TITLE = 'Saldo & top-up'
-const DESC = 'Cara saldo routerKu dipotong per token dan cara top-up dalam Rupiah lewat QRIS, termasuk batas nominal, kupon, dan peringatan saldo rendah.'
+const DESC = 'Cara saldo KukerKey dipotong per token dan cara top-up dalam Rupiah lewat QRIS, termasuk batas nominal, kupon, dan peringatan saldo rendah.'
 
 export const Route = createFileRoute('/docs/billing')({
   head: () => docsHead(PATH, TITLE, DESC),

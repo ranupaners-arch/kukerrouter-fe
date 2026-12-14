@@ -11,7 +11,7 @@ import { API_BASE, decisionSnippet } from '#/components/routerku/docs/snippets'
 
 const PATH = '/docs/api/decisions'
 const TITLE = 'Decisions'
-const DESC = 'POST /v1/decisions dan /v1/systemone di routerKu: tanya model decision dengan pertanyaan bertipe dan dapatkan probabilitas, bukan teks.'
+const DESC = 'POST /v1/decisions dan /v1/systemone di KukerKey: tanya model decision dengan pertanyaan bertipe dan dapatkan probabilitas, bukan teks.'
 
 export const Route = createFileRoute('/docs/api/decisions')({
   head: () => docsHead(PATH, TITLE, DESC),
@@ -93,7 +93,7 @@ function Page() {
       <CodeBlock
         title="Terminal"
         code={`curl ${API_BASE}/systemone \\
-  -H "Authorization: Bearer $ROUTERKU_API_KEY" \\
+  -H "Authorization: Bearer $KUKERKEY_API_KEY" \\
   -H "Content-Type: application/json" \\
   -d '{
     "model": ${JSON.stringify(f.decisionIds[f.decisionIds.length - 1] ?? f.examples.decision)},

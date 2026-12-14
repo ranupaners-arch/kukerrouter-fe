@@ -7,7 +7,7 @@ import { DOCS_STATIC_DATA, docsHead } from '#/components/routerku/docs/docsMeta'
 
 const PATH = '/docs/api-keys'
 const TITLE = 'API key'
-const DESC = 'Kontrol per API key di routerKu: batas kredit dengan reset berkala, model yang diizinkan, kedaluwarsa, IP, laju request, dan sensor secret.'
+const DESC = 'Kontrol per API key di KukerKey: batas kredit dengan reset berkala, model yang diizinkan, kedaluwarsa, IP, laju request, dan sensor secret.'
 
 export const Route = createFileRoute('/docs/api-keys')({
   head: () => docsHead(PATH, TITLE, DESC),

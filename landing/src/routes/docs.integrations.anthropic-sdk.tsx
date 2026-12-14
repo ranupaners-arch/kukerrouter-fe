@@ -9,7 +9,7 @@ import { getDocsFacts } from '#/components/routerku/docs/docsFacts'
 
 const PATH = '/docs/integrations/anthropic-sdk'
 const TITLE = 'Anthropic SDK'
-const DESC = 'Pakai routerKu dengan Anthropic SDK untuk Python dan TypeScript: base URL tanpa /v1, messages.create, dan count_tokens.'
+const DESC = 'Pakai KukerKey dengan Anthropic SDK untuk Python dan TypeScript: base URL tanpa /v1, messages.create, dan count_tokens.'
 
 export const Route = createFileRoute('/docs/integrations/anthropic-sdk')({
   head: () => docsHead(PATH, TITLE, DESC),

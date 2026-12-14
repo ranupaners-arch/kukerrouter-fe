@@ -116,7 +116,7 @@ export default function ModelCatalog({ models, live, snapshotDate, search, onSea
     <div className="rk-md">
       <header className="rk-md-head">
         <h1>Katalog model</h1>
-        <p className="rk-md-lead">Semua model yang bisa dipanggil lewat routerKu, dengan harga Rupiah per 1 juta token. Klik model untuk detail dan contoh kode.</p>
+        <p className="rk-md-lead">Semua model yang bisa dipanggil lewat KukerKey, dengan harga Rupiah per 1 juta token. Klik model untuk detail dan contoh kode.</p>
         <dl className="rk-md-stats">
           <div>
             <dt>Model</dt>

@@ -1,4 +1,4 @@
-/* Palet dan tombol routerKu, mengikuti kukerjain.dev.
+/* Palet dan tombol KukerKey, mengikuti kukerjain.dev.
  *
  * Sumber nilai (repo ranupaners-arch/kukerjain, dibaca saja):
  *   token warna  -> src/styles/tokens.css   (:root,.dark baris 5-45 = gelap; .light baris 46-68 = terang)
@@ -273,4 +273,9 @@ html[data-rk-theme='dark'] :is(.rk-dc, .rk-theme) :is(.dark, .kj-dark, .bg-gray-
 }
 html[data-rk-theme='dark'] :is(.rk-dc, .rk-theme) .rk-hd-mark {
   color: var(--kj-brand); /* ungu logo terlalu gelap di atas latar gelap */
+}
+
+/* Nama merek: bagian "Key" berwarna ungu merek (terang #6d28d9, gelap #a78bfa) */
+.rk-brand-key {
+  color: var(--kj-brand);
 }

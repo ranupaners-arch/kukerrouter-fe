@@ -11,7 +11,7 @@ import { API_BASE_ANTHROPIC, messagesSnippet } from '#/components/routerku/docs/
 
 const PATH = '/docs/api/messages'
 const TITLE = 'Messages'
-const DESC = 'POST /v1/messages di routerKu untuk Anthropic SDK dan Claude Code: base URL tanpa /v1, header x-api-key, parameter, dan count_tokens.'
+const DESC = 'POST /v1/messages di KukerKey untuk Anthropic SDK dan Claude Code: base URL tanpa /v1, header x-api-key, parameter, dan count_tokens.'
 
 export const Route = createFileRoute('/docs/api/messages')({
   head: () => docsHead(PATH, TITLE, DESC),
@@ -41,7 +41,7 @@ function Page() {
       <ParamTable
         label="Header"
         params={[
-          { name: 'x-api-key', required: true, header: true, children: <>API key routerKu. SDK mengisinya dari <code>api_key</code>.</> },
+          { name: 'x-api-key', required: true, header: true, children: <>API key KukerKey. SDK mengisinya dari <code>api_key</code>.</> },
           { name: 'anthropic-version', required: true, header: true, children: <>Versi API Anthropic, mis. <code>2023-06-01</code>.</> },
         ]}
       />
@@ -64,14 +64,14 @@ function Page() {
       <CodeBlock
         title="Terminal"
         code={`curl ${API_BASE_ANTHROPIC}/v1/messages/count_tokens \\
-  -H "x-api-key: $ROUTERKU_API_KEY" \\
+  -H "x-api-key: $KUKERKEY_API_KEY" \\
   -H "anthropic-version: 2023-06-01" \\
   -H "Content-Type: application/json" \\
   -d '{"model": ${JSON.stringify(model)}, "messages": [{"role": "user", "content": "Halo"}]}'`}
       />
 
       <H2 id="error">Format error</H2>
-      <p>Error di endpoint ini memakai bentuk Anthropic. Contoh 401 ini diambil dari API routerKu:</p>
+      <p>Error di endpoint ini memakai bentuk Anthropic. Contoh 401 ini diambil dari API KukerKey:</p>
       <CodeBlock title="response · 401" code={`{"error":{"message":"missing or malformed API key","type":"authentication_error"},"type":"error"}`} />
     </>
   )

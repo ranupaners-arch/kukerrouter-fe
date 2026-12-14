@@ -80,7 +80,7 @@ export default function PayAsYouGoCard({ stats, billing }: { stats: ModelStats; 
         </div>
       </div>
       <div className="mt-14">
-        <p className="rk-pr-cap">Provider yang tersedia di routerKu</p>
+        <p className="rk-pr-cap">Provider yang tersedia di KukerKey</p>
         <div className="rk-pr-prov">
           {PROVIDERS.map((p) => (
             <span key={p.id} className="rk-pr-prov-item" style={{ ['--brand' as string]: hoverColor(p.id) } as CSSProperties}>

@@ -10,7 +10,7 @@ import { API_BASE, chatSnippet } from '#/components/routerku/docs/snippets'
 
 const PATH = '/docs/api/chat-completions'
 const TITLE = 'Chat Completions'
-const DESC = 'POST /v1/chat/completions di routerKu: parameter, contoh request cURL, Python, dan TypeScript, serta bentuk respons format OpenAI.'
+const DESC = 'POST /v1/chat/completions di KukerKey: parameter, contoh request cURL, Python, dan TypeScript, serta bentuk respons format OpenAI.'
 
 export const Route = createFileRoute('/docs/api/chat-completions')({
   head: () => docsHead(PATH, TITLE, DESC),

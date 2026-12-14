@@ -19,15 +19,15 @@ export const Route = createFileRoute('/models/$')({
     return data
   },
   head: ({ loaderData }) => {
-    if (!loaderData) return { meta: [{ title: 'Model tidak ditemukan | routerKu' }, { name: 'robots', content: 'noindex' }] }
+    if (!loaderData) return { meta: [{ title: 'Model tidak ditemukan | Kukerjain Router' }, { name: 'robots', content: 'noindex' }] }
     const m = loaderData.model
     const price = m.free ? 'Gratis.' : `Harga ${formatRpPrice(m.inRp)} input · ${formatRpPrice(m.outRp)} output per 1 juta token.`
     const ctx = m.contextLength ? `: konteks ${formatContext(m.contextLength)} token` : ''
     const who = m.ownedBy ? ` dari ${providerName(m.ownedBy)}` : ''
     return modelsHead({
       path: modelHref(m.id),
-      title: `${m.name}${m.name !== m.id ? ` (${m.id})` : ''} · Harga & Spesifikasi | routerKu`,
-      description: `${m.name}${who} di routerKu${ctx}. ${price}`,
+      title: `${m.name}${m.name !== m.id ? ` (${m.id})` : ''} · Harga & Spesifikasi | Kukerjain Router`,
+      description: `${m.name}${who} di KukerKey${ctx}. ${price}`,
       crumbs: [
         ['Beranda', '/'],
         ['Katalog model', '/models'],

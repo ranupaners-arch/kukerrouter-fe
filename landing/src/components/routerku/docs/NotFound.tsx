@@ -12,7 +12,7 @@ export default function NotFound() {
       {DOCS_STYLESHEETS.map((l) => (
         <link key={l.href} rel="stylesheet" href={l.href} precedence="default" />
       ))}
-      <title>Halaman tidak ditemukan | routerKu</title>
+      <title>Halaman tidak ditemukan | Kukerjain Router</title>
       <HomeHeader themeToggle />
       <main id="main" className="rk-dc-nf">
         <div>

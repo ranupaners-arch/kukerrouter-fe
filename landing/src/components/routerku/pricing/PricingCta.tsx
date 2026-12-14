@@ -9,7 +9,7 @@ export default function PricingCta() {
       <div className="mx-auto w-full px-6 sm:max-w-[40rem] md:max-w-[48rem] md:px-8 lg:max-w-[64rem] xl:max-w-[79rem]">
         <div className="text-center">
           <h2 id="pricing-cta-heading" className="heading-5 sm:heading-4 mx-auto max-w-xl text-balance text-gray-950">
-            Mulai pakai routerKu
+            Mulai pakai KukerKey
           </h2>
           <p className="mx-auto mt-3 max-w-md text-[0.9375rem] leading-6 text-pretty text-gray-500">
             Daftar, top-up lewat QRIS dalam Rupiah tanpa kartu kredit, buat API key, lalu kirim request pertamamu.
