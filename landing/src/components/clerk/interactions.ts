@@ -150,8 +150,19 @@ export function useClerkInteractions(slug: string) {
         const html = states?.panels[id.replace(/^m-/, '')]
         if (html) swapPanel(panel, html)
         else {
+          // Panel buatan sendiri (tanpa state capture, mis. FAQ KukerKey): selain membuka hidden, set tinggi panel
+          // dan aria-hidden. Tanpa ini panel tetap setinggi 0 (--disclosure-panel-height: 0px) sehingga jawaban tidak terlihat.
           panel.removeAttribute('hidden')
+          panel.setAttribute('aria-hidden', 'false')
           panel.setAttribute('data-state', 'open')
+          const el = panel as HTMLElement
+          el.style.setProperty('--disclosure-panel-width', el.scrollWidth + 'px')
+          el.style.setProperty('--disclosure-panel-height', el.scrollHeight + 'px')
+          const done = () => {
+            if (btn.getAttribute('aria-expanded') === 'true') el.style.setProperty('--disclosure-panel-height', 'auto')
+          }
+          el.addEventListener('transitionend', done, { once: true })
+          setTimeout(done, 400)
         }
       } else {
         const html = closedCache.get(id)
