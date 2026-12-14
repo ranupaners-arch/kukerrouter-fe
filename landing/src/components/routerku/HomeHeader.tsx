@@ -62,7 +62,7 @@ export default function HomeHeader({ theme = 'light', themeToggle = true }: { th
         toggleRef.current?.focus()
       }
     }
-    const mq = window.matchMedia('(min-width: 768px)')
+    const mq = window.matchMedia('(min-width: 1024px)')
     const onMq = () => mq.matches && setOpen(false)
     document.addEventListener('keydown', onKey)
     mq.addEventListener('change', onMq)
