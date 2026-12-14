@@ -1,4 +1,4 @@
-// Penanda login untuk landing routerKu (router.kukerjain.dev).
+// Penanda login untuk landing KukerKey (router.kukerjain.dev).
 // Selama token dashboard masih berlaku, pasang cookie rk_signed_in=1 di domain kukerjain.dev; hapus setelah logout.
 // Cookie hanya berisi angka 1, bukan token. Tidak mengubah logic login dashboard; hanya membaca localStorage.
 ;(function () {

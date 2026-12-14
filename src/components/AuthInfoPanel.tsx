@@ -14,7 +14,7 @@ export function AuthInfoPanel() {
   return (
     <aside className="rk-auth-panel hidden lg:flex lg:w-[46%] lg:max-w-[720px] lg:shrink-0">
       <div className="flex w-full flex-col justify-between px-10 py-10 xl:px-16 xl:py-14">
-        <a href="https://router.kukerjain.dev/" className="flex items-center gap-3" aria-label="routerKu">
+        <a href="https://router.kukerjain.dev/" className="flex items-center gap-3" aria-label="KukerKey">
           <svg viewBox="0 0 1024 1024" fill="none" className="size-9" aria-hidden>
             <rect x="92" y="85" width="840" height="846" rx="135" stroke="var(--kj-brand)" strokeWidth="74" />
             <g stroke="var(--kj-brand)" strokeWidth="50" strokeLinecap="round" strokeLinejoin="round">
@@ -29,7 +29,7 @@ export function AuthInfoPanel() {
               <circle cx="512" cy="757" r="63" />
             </g>
           </svg>
-          <span className="font-[family-name:var(--font-display)] text-xl font-extrabold tracking-[-0.035em] text-kumo-strong">routerKu</span>
+          <span className="font-[family-name:var(--font-display)] text-xl font-extrabold tracking-[-0.035em] text-kumo-strong">Kuker<span className="text-kumo-brand">Key</span></span>
         </a>
 
         <div className="max-w-md space-y-8">
@@ -63,7 +63,7 @@ from openai import OpenAI
 
 client = OpenAI(
     base_url="https://api.kukerjain.dev/v1",
-    api_key=os.environ["ROUTERKU_API_KEY"],
+    api_key=os.environ["KUKERKEY_API_KEY"],
 )`}</code></pre>
         </div>
       </div>
