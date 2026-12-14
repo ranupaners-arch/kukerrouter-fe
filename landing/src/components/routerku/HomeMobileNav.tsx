@@ -5,7 +5,8 @@ export const REGISTER_URL = 'https://api.kukerjain.dev/register'
 export const LOGIN_URL = 'https://api.kukerjain.dev/login'
 
 export const NAV_ITEMS: [string, string][] = [
-  ['Model', '/#model'],
+  ['Beranda', '/'],
+  ['Model', '/models'],
   ['Harga', '/pricing'],
   ['Docs', '/docs'],
 ]

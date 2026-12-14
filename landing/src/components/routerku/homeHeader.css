@@ -100,7 +100,8 @@
 .rk-hd-nav {
   display: none;
 }
-@media (min-width: 768px) {
+/* nav tengah baru tampil di layar lebar (lg): di 768–1023px empat menu + tombol tidak muat, jadi pakai menu */
+@media (min-width: 1024px) {
   .rk-hd-nav {
     display: block;
     position: absolute;
@@ -232,7 +233,7 @@
 .rk-hd-burger[aria-expanded="true"] > span:last-child {
   transform: translateY(-2.75px) rotate(-45deg);
 }
-@media (min-width: 768px) {
+@media (min-width: 1024px) {
   .rk-hd-burger { display: none; }
 }
 
@@ -249,7 +250,7 @@
   padding: 0.5rem 1.5rem 2rem;
   animation: rk-hd-in 0.18s cubic-bezier(0.33, 1, 0.68, 1);
 }
-@media (min-width: 768px) {
+@media (min-width: 1024px) {
   .rk-hd-panel { display: none; }
 }
 @keyframes rk-hd-in {
