@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 
-/** Logo routerKu (garis, tiga titik bercabang jadi satu). Warna ikut token brand, jadi terbaca di light dan dark. */
+/** Logo KukerKey (garis, tiga titik bercabang jadi satu). Warna ikut token brand, jadi terbaca di light dan dark. */
 function RouterKuMark() {
   return (
     <svg viewBox="0 0 1024 1024" fill="none" className="size-11" aria-hidden>
@@ -20,7 +20,7 @@ function RouterKuMark() {
   )
 }
 
-/** Logo di atas kartu: selalu logo routerKu. */
+/** Logo di atas kartu: selalu logo KukerKey. */
 export function AuthLogo() {
   return <RouterKuMark />
 }

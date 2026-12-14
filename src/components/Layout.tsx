@@ -140,9 +140,9 @@ export function AuthLayout() {
       <AuthInfoPanel />
       <div className="flex min-w-0 flex-1 flex-col border-kumo-hairline lg:border-l">
         <header className="flex h-[58px] items-center justify-end gap-1 px-4">
-          <a href="https://router.kukerjain.dev/" className="mr-auto flex items-center gap-2 lg:hidden" aria-label="routerKu">
+          <a href="https://router.kukerjain.dev/" className="mr-auto flex items-center gap-2 lg:hidden" aria-label="KukerKey">
             <AuthLogo />
-            <span className="font-[family-name:var(--font-display)] text-base font-extrabold tracking-[-0.035em] text-kumo-strong">routerKu</span>
+            <span className="font-[family-name:var(--font-display)] text-base font-extrabold tracking-[-0.035em] text-kumo-strong">Kuker<span className="text-kumo-brand">Key</span></span>
           </a>
           <LanguageMenu />
           <ThemeToggle />

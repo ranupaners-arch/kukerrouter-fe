@@ -30,8 +30,8 @@
   background-color: var(--color-kumo-elevated);
   background-image: radial-gradient(circle at 0% 0%, color-mix(in srgb, var(--kj-brand) 8%, transparent), transparent 55%);
 }
-/* Logo routerKu di header mobile dibuat kecil. */
-header a[aria-label='routerKu'] > svg {
+/* Logo KukerKey di header mobile dibuat kecil. */
+header a[aria-label='KukerKey'] > svg {
   width: 1.75rem;
   height: 1.75rem;
 }
