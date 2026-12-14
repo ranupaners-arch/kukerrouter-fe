@@ -79,13 +79,6 @@ export const DOCS_NAV: NavGroup[] = [
       { title: 'Konteks panjang & off-peak', href: '/docs/guides/long-context-offpeak', icon: 'database', ready: true },
     ],
   },
-  {
-    title: 'Model',
-    items: [
-      { title: 'Katalog model', href: '/models', icon: 'list', ready: true },
-      { title: 'Harga', href: '/pricing', icon: 'tag', ready: true },
-    ],
-  },
 ]
 
 export const SITE = 'https://router.kukerjain.dev'
