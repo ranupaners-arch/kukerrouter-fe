@@ -341,3 +341,15 @@ html[data-rk-theme='dark'] :is(.rk-dc, .rk-theme) .bg-white:not(:is(.dark, .kj-d
   background-color: var(--kj-card);
   box-shadow: 0 0 0 1px var(--kj-border);
 }
+
+/* Jawaban FAQ (kelas .typography clone Clerk) di tema gelap: warna teksnya ditetapkan untuk latar terang,
+ * jadi di latar gelap tampil abu-abu redup. Pakai warna teks tema gelap. */
+html[data-rk-theme='dark'] :is(.rk-dc, .rk-theme) :is(.light, .kj-light) .typography,
+html[data-rk-theme='dark'] :is(.rk-dc, .rk-theme) .typography {
+  --typography-color: var(--kj-text-secondary);
+  --typography-heavy: var(--kj-fg);
+  --typography-heading: var(--kj-fg);
+  --typography-link: var(--kj-fg);
+  --typography-link-hover: var(--kj-fg);
+  color: var(--kj-text-secondary);
+}
