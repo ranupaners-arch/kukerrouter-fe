@@ -1,5 +1,6 @@
 import { Link } from '@tanstack/react-router'
 import HomeHeader from '../HomeHeader'
+import PageBackdrop from '../PageBackdrop'
 import HomeFooter from '../HomeFooter'
 import { DOCS_STYLESHEETS } from './docsMeta'
 import './docs.css'
@@ -8,6 +9,7 @@ import './docs.css'
 export default function NotFound() {
   return (
     <div className="rk-dc kj-light">
+      <PageBackdrop />
       {DOCS_STYLESHEETS.map((l) => (
         <link key={l.href} rel="stylesheet" href={l.href} precedence="default" />
       ))}

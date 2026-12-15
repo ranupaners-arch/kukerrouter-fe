@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { useRouterState } from '@tanstack/react-router'
 import { ListIcon, XIcon } from '@phosphor-icons/react'
 import HomeHeader from '../HomeHeader'
+import PageBackdrop from '../PageBackdrop'
 import HomeFooter from '../HomeFooter'
 import Breadcrumb from './Breadcrumb'
 import DocsSidebar from './DocsSidebar'
@@ -79,6 +80,7 @@ export default function DocsLayout({ children }: { children: ReactNode }) {
 
   return (
     <div className="rk-dc kj-light">
+      <PageBackdrop variant="subtle" />
       <a className="rk-dc-skip" href="#main">Lewati ke konten</a>
       <HomeHeader themeToggle />
       <div className="rk-dc-mbar">

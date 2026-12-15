@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
 import HomeHeader from '../HomeHeader'
+import PageBackdrop from '../PageBackdrop'
 import HomeFooter from '../HomeFooter'
 import '../docs/docs.css'
 import './models.css'
@@ -8,6 +9,7 @@ import './models.css'
 export default function ModelsShell({ children }: { children: ReactNode }) {
   return (
     <div className="rk-dc kj-light">
+      <PageBackdrop />
       <a className="rk-dc-skip" href="#main">
         Lewati ke konten
       </a>
