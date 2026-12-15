@@ -353,3 +353,10 @@ html[data-rk-theme='dark'] :is(.rk-dc, .rk-theme) .typography {
   --typography-link-hover: var(--kj-fg);
   color: var(--kj-text-secondary);
 }
+
+/* Footer: latar satu tingkat berbeda dari halaman + garis tipis di atas, ikut tema terang/gelap */
+.rk-footer {
+  background-color: var(--kj-bg-secondary);
+  border-top: 1px solid var(--kj-border);
+  padding-top: 4rem;
+}
