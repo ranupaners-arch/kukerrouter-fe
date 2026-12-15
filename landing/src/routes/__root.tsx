@@ -38,6 +38,9 @@ export const Route = createRootRoute({
       { name: 'twitter:image', content: 'https://router.kukerjain.dev/og.png' },
     ],
     links: [
+      // Preload Suisse Regular (400) dan Medium (500) supaya teks tidak "lompat" dari font cadangan saat refresh
+      { rel: 'preload', as: 'font', type: 'font/woff2', crossOrigin: 'anonymous', href: '/clerk/assets/SuisseIntl_Regular-sp0z_z2ccbdvksh-8f5d92643303.woff2' },
+      { rel: 'preload', as: 'font', type: 'font/woff2', crossOrigin: 'anonymous', href: '/clerk/assets/SuisseIntl_Medium-sp3034-r-4niicv-504fc9ffd0ed.woff2' },
       { rel: 'icon', href: '/favicon.svg', type: 'image/svg+xml' },
       { rel: 'icon', href: '/favicon-32.png', type: 'image/png', sizes: '32x32' },
       { rel: 'apple-touch-icon', href: '/apple-touch-icon.png', sizes: '180x180' },

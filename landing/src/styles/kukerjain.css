@@ -359,4 +359,9 @@ html[data-rk-theme='dark'] :is(.rk-dc, .rk-theme) .typography {
   background-color: var(--kj-bg-secondary);
   border-top: 1px solid var(--kj-border);
   padding-top: 4rem;
+/* Font dasar: CSS clone memasang body{font-family:var(--font-mosaic)} (system-ui), sehingga teks yang tidak
+ * diberi kelas font tampil dengan font sistem dan bercampur dengan Suisse. Samakan ke --font-sans (Suisse,
+ * dengan fallback "suisse Fallback" = Arial + size-adjust dari CSS clone). */
+html.rk-kj body {
+  font-family: var(--font-sans);
 }
