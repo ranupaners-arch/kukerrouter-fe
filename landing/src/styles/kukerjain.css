@@ -25,7 +25,7 @@ html.rk-kj,
   --kj-card: #fff;
   --kj-fg: #101010;
   --kj-text-secondary: #525252;
-  --kj-text-muted: #737373;
+  --kj-text-muted: #666666; /* digelapkan dari #737373: kontras 4,5:1 di latar abu muda */
   --kj-border: #e5e5e5;
   --kj-brand: #6d28d9;
   --kj-brand-hover: #5b21b6;
@@ -54,7 +54,7 @@ html[data-rk-theme='dark'] :is(.rk-dc, .rk-theme) :is(.kj-light, .light) {
   --kj-card: #161616;
   --kj-fg: #f5f5f5;
   --kj-text-secondary: #a3a3a3;
-  --kj-text-muted: #737373;
+  --kj-text-muted: #8a8a8a; /* diterangkan dari #737373: kontras 4,5:1 di kartu gelap */
   --kj-border: #292929;
   --kj-brand: #a78bfa;
   --kj-brand-hover: #c4b5fd;
@@ -74,7 +74,7 @@ html.rk-kj,
 :host {
   --kj-d-fg: #f5f5f5;
   --kj-d-text-secondary: #a3a3a3;
-  --kj-d-text-muted: #737373;
+  --kj-d-text-muted: #8a8a8a; /* idem, untuk blok kode yang selalu gelap */
   --kj-d-border: #292929;
   --kj-d-card: #161616;
   --kj-d-brand: #a78bfa;
@@ -334,6 +334,31 @@ html[data-rk-theme='dark'] .rk-bd--subtle .rk-bd-glow {
 .rk-dc > :not(.rk-bd, .rk-dc-skip) { position: relative; z-index: 1; }
 .rk-dc > .rk-hd { position: sticky; z-index: 50; }
 
+/* Kartu bg-white di bagian terang beranda/pricing: di tema gelap skala abu-abu dibalik (teks jadi terang),
+ * tapi bg-white tetap putih sehingga teks kartu tak terbaca (kontras 1,09:1). Kartu ikut jadi gelap.
+ * Kartu di dalam section yang memang gelap (.dark/.kj-dark/.bg-gray-950) tidak disentuh. */
+html[data-rk-theme='dark'] :is(.rk-dc, .rk-theme) .bg-white:not(:is(.dark, .kj-dark, .bg-gray-950) .bg-white) {
+  background-color: var(--kj-card);
+  box-shadow: 0 0 0 1px var(--kj-border);
+}
+
+/* Jawaban FAQ (kelas .typography clone Clerk) di tema gelap: warna teksnya ditetapkan untuk latar terang,
+ * jadi di latar gelap tampil abu-abu redup. Pakai warna teks tema gelap. */
+html[data-rk-theme='dark'] :is(.rk-dc, .rk-theme) :is(.light, .kj-light) .typography,
+html[data-rk-theme='dark'] :is(.rk-dc, .rk-theme) .typography {
+  --typography-color: var(--kj-text-secondary);
+  --typography-heavy: var(--kj-fg);
+  --typography-heading: var(--kj-fg);
+  --typography-link: var(--kj-fg);
+  --typography-link-hover: var(--kj-fg);
+  color: var(--kj-text-secondary);
+}
+
+/* Footer: latar satu tingkat berbeda dari halaman + garis tipis di atas, ikut tema terang/gelap */
+.rk-footer {
+  background-color: var(--kj-bg-secondary);
+  border-top: 1px solid var(--kj-border);
+  padding-top: 4rem;
 /* Font dasar: CSS clone memasang body{font-family:var(--font-mosaic)} (system-ui), sehingga teks yang tidak
  * diberi kelas font tampil dengan font sistem dan bercampur dengan Suisse. Samakan ke --font-sans (Suisse,
  * dengan fallback "suisse Fallback" = Arial + size-adjust dari CSS clone). */

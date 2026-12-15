@@ -11,7 +11,7 @@ const cols: { title: string; links: [string, string][] }[] = [
 
 export default function HomeFooter() {
   return (
-    <footer className="[:where(&)]:mt-24 sm:[:where(&)]:mt-32 light" id="routerku-footer">
+    <footer className="rk-footer [:where(&)]:mt-24 sm:[:where(&)]:mt-32 light" id="routerku-footer">
       <div className="mx-auto w-full px-6 sm:max-w-[40rem] md:max-w-[48rem] md:px-8 lg:max-w-[64rem] xl:max-w-[79rem]">
         <div className="grid grid-cols-1 gap-x-2 gap-y-10 lg:grid-cols-4">
           <div className="flex items-start pt-1">
