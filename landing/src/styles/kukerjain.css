@@ -333,3 +333,11 @@ html[data-rk-theme='dark'] .rk-bd--subtle .rk-bd-glow {
 .rk-dc { position: relative; isolation: isolate; }
 .rk-dc > :not(.rk-bd, .rk-dc-skip) { position: relative; z-index: 1; }
 .rk-dc > .rk-hd { position: sticky; z-index: 50; }
+
+/* Kartu bg-white di bagian terang beranda/pricing: di tema gelap skala abu-abu dibalik (teks jadi terang),
+ * tapi bg-white tetap putih sehingga teks kartu tak terbaca (kontras 1,09:1). Kartu ikut jadi gelap.
+ * Kartu di dalam section yang memang gelap (.dark/.kj-dark/.bg-gray-950) tidak disentuh. */
+html[data-rk-theme='dark'] :is(.rk-dc, .rk-theme) .bg-white:not(:is(.dark, .kj-dark, .bg-gray-950) .bg-white) {
+  background-color: var(--kj-card);
+  box-shadow: 0 0 0 1px var(--kj-border);
+}
