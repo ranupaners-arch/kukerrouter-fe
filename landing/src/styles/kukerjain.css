@@ -279,3 +279,57 @@ html[data-rk-theme='dark'] :is(.rk-dc, .rk-theme) .rk-hd-mark {
 .rk-brand-key {
   color: var(--kj-brand);
 }
+
+/* ---------- Latar bagian atas halaman (components/routerku/PageBackdrop.tsx) ----------
+ * Dipasang di docs, katalog/detail model, halaman informasi, dan 404 supaya konsisten dengan hero /pricing.
+ * Terang: sirkuit samar + cahaya ungu lembut. Gelap: sirkuit lebih jelas seperti /pricing. */
+.rk-bd {
+  position: absolute;
+  inset: 0 0 auto 0;
+  z-index: 0;
+  height: 34rem;
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+  -webkit-mask-image: linear-gradient(to bottom, #000 45%, transparent);
+  mask-image: linear-gradient(to bottom, #000 45%, transparent);
+}
+.rk-bd--subtle { height: 22rem; }
+.rk-bd-circuit {
+  position: absolute;
+  top: -13rem;
+  left: 50%;
+  width: max(80rem, 130%);
+  max-width: none;
+  transform: translateX(-50%);
+  opacity: 0.32;
+  filter: invert(1) grayscale(1);
+  mix-blend-mode: multiply;
+}
+.rk-bd-glow {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(42rem 18rem at 70% 0%, color-mix(in srgb, var(--kj-brand) 22%, transparent), transparent 70%),
+    radial-gradient(30rem 14rem at 20% 0%, color-mix(in srgb, var(--kj-brand) 12%, transparent), transparent 70%);
+}
+.rk-bd--subtle .rk-bd-glow {
+  background: radial-gradient(40rem 14rem at 60% 0%, color-mix(in srgb, var(--kj-brand) 12%, transparent), transparent 70%);
+}
+html[data-rk-theme='dark'] .rk-bd-circuit {
+  opacity: 0.55;
+  filter: none;
+  mix-blend-mode: normal;
+}
+html[data-rk-theme='dark'] .rk-bd-glow {
+  background:
+    radial-gradient(44rem 20rem at 70% 0%, color-mix(in srgb, var(--kj-brand) 30%, transparent), transparent 70%),
+    radial-gradient(30rem 14rem at 20% 0%, color-mix(in srgb, var(--kj-brand) 14%, transparent), transparent 70%);
+}
+html[data-rk-theme='dark'] .rk-bd--subtle .rk-bd-glow {
+  background: radial-gradient(40rem 14rem at 60% 0%, color-mix(in srgb, var(--kj-brand) 16%, transparent), transparent 70%);
+}
+/* isi halaman di atas latar */
+.rk-dc { position: relative; isolation: isolate; }
+.rk-dc > :not(.rk-bd, .rk-dc-skip) { position: relative; z-index: 1; }
+.rk-dc > .rk-hd { position: sticky; z-index: 50; }
