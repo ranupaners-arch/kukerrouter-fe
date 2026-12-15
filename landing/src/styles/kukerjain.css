@@ -333,3 +333,10 @@ html[data-rk-theme='dark'] .rk-bd--subtle .rk-bd-glow {
 .rk-dc { position: relative; isolation: isolate; }
 .rk-dc > :not(.rk-bd, .rk-dc-skip) { position: relative; z-index: 1; }
 .rk-dc > .rk-hd { position: sticky; z-index: 50; }
+
+/* Font dasar: CSS clone memasang body{font-family:var(--font-mosaic)} (system-ui), sehingga teks yang tidak
+ * diberi kelas font tampil dengan font sistem dan bercampur dengan Suisse. Samakan ke --font-sans (Suisse,
+ * dengan fallback "suisse Fallback" = Arial + size-adjust dari CSS clone). */
+html.rk-kj body {
+  font-family: var(--font-sans);
+}
