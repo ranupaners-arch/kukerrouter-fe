@@ -352,3 +352,12 @@
 }
 .rk-th-menu button:hover { background: var(--hd-hover); color: var(--hd-fg); }
 .rk-th-menu button[aria-checked='true'] { color: var(--hd-accent); }
+
+/* ---- tombol bahasa (di samping tombol tema) ---- */
+.rk-lang-btn { display: inline-flex; align-items: center; width: auto; gap: 0.375rem; padding-inline: 0.625rem; font: inherit; font-size: 0.75rem; font-weight: 600; }
+@media (max-width: 439.98px) { .rk-hd-actions .rk-lang { display: none; } }
+
+.rk-lang-seg { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.25rem; margin: 0 0 1rem; padding: 0.25rem; border: 1px solid var(--hd-line); border-radius: 999px; }
+.rk-lang-seg button { min-height: 2.5rem; color: var(--hd-fg-2); background: transparent; border: 0; border-radius: 999px; font: inherit; font-size: 0.875rem; font-weight: 500; cursor: pointer; }
+.rk-lang-seg button[aria-checked='true'] { background: var(--hd-hover); color: var(--hd-fg); }
+.rk-lang-seg button:focus-visible { outline: 2px solid var(--hd-ring); outline-offset: 2px; }

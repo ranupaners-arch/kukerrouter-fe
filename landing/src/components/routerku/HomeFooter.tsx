@@ -1,4 +1,5 @@
 import { BrandName, Wordmark } from './HomeParts'
+import { T } from './lang'
 
 const REGISTER = 'https://api.kukerjain.dev/register'
 const LOGIN = 'https://api.kukerjain.dev/login'
@@ -24,12 +25,12 @@ export default function HomeFooter() {
           <div className="grid grid-cols-2 gap-x-2 gap-y-10 sm:grid-cols-3 lg:col-span-3 lg:grid-cols-3">
             {cols.map((c) => (
               <div key={c.title}>
-                <h3 className="text-xs font-medium text-gray-500">{c.title}</h3>
+                <h3 className="text-xs font-medium text-gray-500"><T k={c.title} /></h3>
                 <ul className="mt-4 space-y-3 text-sm text-gray-950">
                   {c.links.map(([label, href]) => (
                     <li key={label}>
                       <a className="transition-colors hover:text-gray-600" href={href}>
-                        {label}
+                        <T k={label} />
                       </a>
                     </li>
                   ))}

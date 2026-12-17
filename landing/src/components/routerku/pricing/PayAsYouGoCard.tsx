@@ -1,4 +1,5 @@
 import './pricing.css'
+import { T, useT } from '../lang'
 import type { CSSProperties } from 'react'
 import { LOGO_BRAND, PROVIDERS, ProviderLogo } from '../ProviderLogo'
 import type { ModelStats } from '../modelStats'
@@ -38,49 +39,51 @@ function Item({ children, sub }: { children: React.ReactNode; sub?: React.ReactN
 
 /** Satu-satunya "paket": bayar sesuai pemakaian. Semua angka dari data live (atau snapshot), tidak ada yang dikarang. */
 export default function PayAsYouGoCard({ stats, billing }: { stats: ModelStats; billing: BillingInfo }) {
+  const t = useT()
+  const en = t('Beranda') === 'Home'
   return (
     <div className="mx-auto w-full max-w-[64rem]" data-live={stats.live && billing.live ? 'true' : 'false'}>
       <div className="relative rounded-xl border border-white/12 border-transparent p-1 [background:radial-gradient(294%_111%_at_50%_0%,rgba(93,227,255,0.35)_7%,rgba(54,157,242,0.30)_22%,rgba(101,75,246,0.15)_64%,rgba(21,21,24,0)_100%)_border-box] before:pointer-events-none before:absolute before:inset-0 before:rounded-[inherit] before:bg-gray-950 after:pointer-events-none after:absolute after:inset-0 after:rounded-[inherit] after:opacity-30 after:[background:radial-gradient(294%_111%_at_50%_0%,rgba(93,227,255,0.35)_7%,rgba(54,157,242,0.30)_22%,rgba(101,75,246,0.15)_64%,rgba(21,21,24,0)_100%)]">
         <div className="rk-pr-grid relative isolate z-10">
           <div className="relative overflow-clip rounded-lg p-6 ring-1 ring-white/8 ring-inset after:absolute after:inset-0 after:-z-10 after:bg-linear-to-b after:from-white after:to-white/30 after:opacity-[0.08]">
-            <h2 className="heading-6 text-white">Bayar sesuai pemakaian</h2>
-            <p className="body-3 mt-6 text-gray-300">Top-up mulai dari</p>
+            <h2 className="heading-6 text-white"><T k="Bayar sesuai pemakaian" /></h2>
+            <p className="body-3 mt-6 text-gray-300"><T k="Top-up mulai dari" /></p>
             <div className="heading-4 mt-1 text-white">{formatRp(billing.minTopupIdr)}</div>
-            <p className="body-3 mt-2 text-gray-300">lewat QRIS, tanpa kartu kredit</p>
+            <p className="body-3 mt-2 text-gray-300"><T k="lewat QRIS, tanpa kartu kredit" /></p>
             <p className="body-3 mt-6 text-white">
-              Isi saldo dalam Rupiah, lalu pakai model mana saja. Saldo berkurang sesuai pemakaian.
+              <T k="Isi saldo dalam Rupiah, lalu pakai model mana saja. Saldo berkurang sesuai pemakaian." />
             </p>
             <div className="mt-6 flex flex-col gap-3">
               <a
                 href={REGISTER}
                 className="kj-btn kj-btn--md kj-btn--primary w-full"
               >
-                Daftar dan top-up
+                <T k="Daftar dan top-up" />
               </a>
               <a href={LOGIN} className="body-3 text-center text-gray-300 underline decoration-white/20 underline-offset-4 transition-colors hover:text-white">
-                Sudah punya akun? Masuk
+                <T k="Sudah punya akun? Masuk" />
               </a>
               <a href="#harga-model" className="body-3 text-center text-gray-300 underline decoration-white/20 underline-offset-4 transition-colors hover:text-white">
-                Lihat harga per model
+                <T k="Lihat harga per model" />
               </a>
             </div>
           </div>
           <div className="p-6">
-            <p className="label-3 text-white">Yang kamu dapat:</p>
+            <p className="label-3 text-white"><T k="Yang kamu dapat:" /></p>
             <ul role="list" className="mt-4 space-y-3 text-sm/5">
-              <Item sub={`${stats.zdr} di antaranya mendukung Zero Data Retention (ZDR)`}>Satu API key untuk {stats.total} model</Item>
-              <Item sub={`Nominal top-up ${formatRp(billing.minTopupIdr)} sampai ${formatRp(billing.maxTopupIdr)}`}>
-                Saldo dalam Rupiah, top-up lewat QRIS
+              <Item sub={en ? `${stats.zdr} of them support Zero Data Retention (ZDR)` : `${stats.zdr} di antaranya mendukung Zero Data Retention (ZDR)`}>{en ? `One API key for ${stats.total} models` : `Satu API key untuk ${stats.total} model`}</Item>
+              <Item sub={en ? `Top-up amount ${formatRp(billing.minTopupIdr)} to ${formatRp(billing.maxTopupIdr)}` : `Nominal top-up ${formatRp(billing.minTopupIdr)} sampai ${formatRp(billing.maxTopupIdr)}`}>
+                <T k="Saldo dalam Rupiah, top-up lewat QRIS" />
               </Item>
-              <Item>{stats.free} model gratis untuk eksplorasi</Item>
-              <Item sub={'Format Anthropic juga didukung'}>Satu endpoint standar OpenAI: {BASE_URL}</Item>
-              <Item>Limit kredit, model yang diizinkan, dan IP allowlist untuk tiap API key</Item>
+              <Item>{en ? `${stats.free} free models to explore` : `${stats.free} model gratis untuk eksplorasi`}</Item>
+              <Item sub={t('Format Anthropic juga didukung')}>{en ? 'One OpenAI-standard endpoint:' : 'Satu endpoint standar OpenAI:'} {BASE_URL}</Item>
+              <Item><T k="Limit kredit, model yang diizinkan, dan IP allowlist untuk tiap API key" /></Item>
             </ul>
           </div>
         </div>
       </div>
       <div className="mt-14">
-        <p className="rk-pr-cap">Provider yang tersedia di KukerKey</p>
+        <p className="rk-pr-cap"><T k="Provider yang tersedia di KukerKey" /></p>
         <div className="rk-pr-prov">
           {PROVIDERS.map((p) => (
             <span key={p.id} className="rk-pr-prov-item" style={{ ['--brand' as string]: hoverColor(p.id) } as CSSProperties}>

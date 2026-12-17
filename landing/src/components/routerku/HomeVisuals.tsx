@@ -1,4 +1,5 @@
 import { useEffect, useId, useLayoutEffect, useRef, useState, type KeyboardEvent, type ReactElement } from "react";
+import { T } from './lang'
 
 // Tombol Salin memakai sistem tombol kukerjain (styles/kukerjain.css); kartu kode selalu gelap, jadi token gelap
 const BUTTON_CLASS = "kj-btn kj-btn--xs kj-btn--primary";
@@ -240,7 +241,7 @@ export function HeroCode() {
           </p>
           <button type="button" onClick={salin} aria-label={"Salin kode " + active.label} className={BUTTON_CLASS}>
             <CopyIcon done={copied} />
-            {copied ? "Tersalin" : "Salin"}
+            <T k={copied ? "Tersalin" : "Salin"} />
           </button>
           <span className="sr-only" role="status">
             {copied ? "Kode " + active.label + " tersalin ke clipboard" : ""}
@@ -274,7 +275,7 @@ export function HeroCode() {
               );
             })}
           </div>
-          <span className="hidden pr-1 font-mono text-xs text-gray-500 sm:block">{active.sdk}</span>
+          <span className="hidden pr-1 font-mono text-xs text-gray-500 sm:block"><T k={active.sdk} /></span>
         </div>
 
         <div role="tabpanel" id={uid + "-panel"} aria-labelledby={uid + "-tab-" + lang} tabIndex={0} className="focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-purple-400">
@@ -379,7 +380,7 @@ function ZdrVisual() {
         </svg>
       </div>
       <p className="font-mono text-[11px] tracking-wider text-gray-400 uppercase">
-        zero data retention
+        <T k="zero data retention" />
       </p>
     </div>
   );
@@ -397,7 +398,7 @@ function CachingVisual() {
         <div className="h-2 w-[10%] rounded-full bg-emerald-500" />
       </div>
       <p className="pt-1 text-center font-sans text-xs font-medium text-emerald-400">
-        hemat hingga 90%
+        <T k="hemat hingga 90%" />
       </p>
     </div>
   );
@@ -552,7 +553,7 @@ function BillingVisual() {
         </span>
       </div>
       <p className="text-center font-sans text-xs text-gray-400">
-        tanpa verifikasi billing berulang
+        <T k="tanpa verifikasi billing berulang" />
       </p>
     </div>
   );
@@ -608,7 +609,7 @@ function SwapVisual() {
           + model: &quot;claude-sonnet-5.5&quot;
         </div>
       </div>
-      <p className="text-center font-sans text-xs text-gray-400">ganti satu string, kode tetap</p>
+      <p className="text-center font-sans text-xs text-gray-400"><T k="ganti satu string, kode tetap" /></p>
     </div>
   );
 }
@@ -646,7 +647,7 @@ function CreditVisual() {
       <div className="flex items-center justify-between gap-2">
         <span className="truncate text-xs font-medium">Limit kredit</span>
         <span className="shrink-0 rounded-md border border-gray-200 px-1.5 py-0.5 text-[10px] text-gray-600">
-          Kedaluwarsa 30 hari
+          <T k="Kedaluwarsa 30 hari" />
         </span>
       </div>
       <div className="mt-2 flex items-center justify-between gap-2 font-mono text-[11px] text-gray-600">
@@ -718,7 +719,7 @@ function IpVisual() {
         >
           <span className="min-w-0 truncate text-gray-950">{ip}</span>
           <span className="shrink-0 rounded-full bg-emerald-50 px-2 text-[10px] leading-4 text-emerald-600">
-            diizinkan
+            <T k="diizinkan" />
           </span>
         </div>
       ))}

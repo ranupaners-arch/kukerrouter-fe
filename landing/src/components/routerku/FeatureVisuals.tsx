@@ -1,4 +1,5 @@
 import type { ModelStats } from './modelStats'
+import { T } from './lang'
 import { ModelLogo, ProviderLogo, type LogoId } from './ProviderLogo'
 
 // Visual kartu fitur KukerKey. Latar kartu gelap (gray-900), teks terang.
@@ -117,7 +118,7 @@ export function EndpointVisual() {
           ))}
         </div>
       </div>
-      <p className="mt-3 text-[11px] text-gray-500">satu base URL, model dari banyak provider</p>
+      <p className="mt-3 text-[11px] text-gray-500"><T k="satu base URL, model dari banyak provider" /></p>
     </div>
   )
 }
@@ -154,7 +155,7 @@ export function SwapVisual() {
         <CodeLine tone="del" text={'- "model": "gpt-5.4"'} logo="openai" />
         <CodeLine tone="add" text={'+ "model": "claude-haiku-5-5"'} logo="anthropic" />
       </div>
-      <p className="mt-3 text-[11px] text-gray-500">hanya nama model yang berubah</p>
+      <p className="mt-3 text-[11px] text-gray-500"><T k="hanya nama model yang berubah" /></p>
     </div>
   )
 }
@@ -182,7 +183,7 @@ export function SdkVisual() {
         <CodeLine tone="hl" text={'base="https://api.kukerjain.dev/v1"'} />
         <CodeLine tone="code" text="client = OpenAI(base_url=base)" />
       </div>
-      <p className="mt-3 text-[11px] text-gray-500">ganti base URL, kode lain tetap</p>
+      <p className="mt-3 text-[11px] text-gray-500"><T k="ganti base URL, kode lain tetap" /></p>
     </div>
   )
 }
@@ -203,7 +204,7 @@ export function StreamingVisual() {
       </div>
 
       <div className="mt-3 rounded-xl bg-white/5 p-3 text-sm text-gray-100">
-        Halo dari KukerKey
+        <T k="Halo dari KukerKey" />
         <span className="rk-caret ml-0.5 inline-block w-1.5 h-3.5 bg-emerald-400 align-middle" />
       </div>
     </div>
@@ -246,14 +247,14 @@ export function BillingVisual() {
   return (
     <div className="flex w-full flex-wrap gap-3 p-4">
       <div className="min-w-0 flex-1 basis-48 rounded-xl border border-white/10 bg-white/[0.03] p-3">
-        <p className="text-[10px] uppercase tracking-wider text-gray-500">Biasanya</p>
+        <p className="text-[10px] uppercase tracking-wider text-gray-500"><T k="Biasanya" /></p>
         <ul className="mt-2 space-y-2">
           {BILLING_OLD.map((p) => (
             <li key={p.id} className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-gray-400">
               <ProviderLogo id={p.id} size={14} className="text-gray-400" />
               <span className="text-gray-300">{p.name}</span>
               <span className="min-w-0 break-words text-[11px] text-gray-600 line-through">
-                kartu kredit + verifikasi
+                <T k="kartu kredit + verifikasi" />
               </span>
             </li>
           ))}
@@ -261,12 +262,12 @@ export function BillingVisual() {
       </div>
 
       <div className="min-w-0 flex-1 basis-48 rounded-xl border border-emerald-400/30 bg-emerald-400/5 p-3">
-        <p className="text-[10px] uppercase tracking-wider text-emerald-300">Dengan KukerKey</p>
+        <p className="text-[10px] uppercase tracking-wider text-emerald-300"><T k="Dengan KukerKey" /></p>
         <div className="mt-2 flex min-w-0 items-start gap-2 text-emerald-300">
           <CheckIcon />
           <div className="min-w-0">
-            <p className="text-sm text-gray-100">1 saldo via QRIS</p>
-            <p className="break-words text-xs text-gray-400">semua provider langsung jalan</p>
+            <p className="text-sm text-gray-100"><T k="1 saldo via QRIS" /></p>
+            <p className="break-words text-xs text-gray-400"><T k="semua provider langsung jalan" /></p>
           </div>
         </div>
       </div>

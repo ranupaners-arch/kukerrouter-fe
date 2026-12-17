@@ -1,4 +1,5 @@
 import './pricing.css'
+import { T, useT } from '../lang'
 import { Fragment, useMemo, useState, type CSSProperties, type ReactNode } from 'react'
 import { LOGO_BRAND, ModelLogo, logoForSlug } from '../ProviderLogo'
 import type { BillingInfo } from './billingInfo'
@@ -54,6 +55,7 @@ function tierText(t: Omit<PriceTier, 'outRp'> & { outRp: number | null }): React
 
 /** Baris kedua di bawah harga model: harga konteks panjang, selalu terlihat (bukan dropdown). */
 function LongLine({ r }: { r: PriceRow }) {
+  const en = useT()('Beranda') === 'Home'
   const l = r.long
   if (!l) return null
   return (
@@ -61,8 +63,8 @@ function LongLine({ r }: { r: PriceRow }) {
       <td colSpan={4}>
         <div className="rk-pr-longline">
           <span aria-hidden="true" className="rk-pr-longarrow">›</span>{' '}
-          <span className="rk-pr-sr">Harga konteks panjang {r.slug}: </span>
-          di atas {formatThreshold(l.threshold)} token: {tierText(l)}
+          <span className="rk-pr-sr">{en ? 'Long-context price' : 'Harga konteks panjang'} {r.slug}: </span>
+          {en ? 'above' : 'di atas'} {formatThreshold(l.threshold)} token: {tierText(l)}
         </div>
       </td>
     </tr>
@@ -74,8 +76,8 @@ function Notes({ r }: { r: PriceRow }) {
     <>
       {r.off ? (
         <details className="rk-pr-note">
-          <summary>Off-peak</summary>
-          <p>Harga di jam off-peak, per 1 jt token:</p>
+          <summary><T k="Off-peak" /></summary>
+          <p><T k="Harga di jam off-peak, per 1 jt token:" /></p>
           <p>{tierText(r.off)}</p>
           {r.off.windows.length ? (
             <p>
@@ -111,6 +113,8 @@ const cmp = <T extends number | string>(a: T, b: T) => (a < b ? -1 : a > b ? 1 :
 /** Tabel harga semua model dari API publik. Harga Rp di atas, USD kecil di bawah; tidak ada angka buatan sendiri. */
 export default function ModelPriceTable({ prices, billing }: { prices: ModelPrices; billing: BillingInfo }) {
   const { rows, live, snapshotDate } = prices
+  const t = useT()
+  const en = t('Beranda') === 'Home'
   const [q, setQ] = useState('')
   const [filter, setFilter] = useState<Filter>('all')
   const [sort, setSort] = useState<Sort>({ col: 'name', dir: 'asc' })
@@ -133,7 +137,7 @@ export default function ModelPriceTable({ prices, billing }: { prices: ModelPric
   }, [rows, q, filter, sort])
 
   const chips: [Filter, string][] = [
-    ['all', `Semua (${counts.all})`],
+    ['all', `${en ? 'All' : 'Semua'} (${counts.all})`],
     ['free', `Gratis (${counts.free})`],
     ['zdr', `ZDR (${counts.zdr})`],
   ]
@@ -141,12 +145,12 @@ export default function ModelPriceTable({ prices, billing }: { prices: ModelPric
   return (
     <section id="harga-model" aria-labelledby="harga-model-heading" data-live={live ? 'true' : 'false'} className="rk-pr-sec">
       <div className="text-center">
-        <h2 className="text-sm font-medium text-purple-400">Harga model</h2>
+        <h2 className="text-sm font-medium text-purple-400"><T k="Harga model" /></h2>
         <p id="harga-model-heading" className="mx-auto mt-4 max-w-2xl text-3xl font-semibold tracking-[-0.015em] text-white">
-          Harga per model
+          <T k="Harga per model" />
         </p>
         <p className="mx-auto mt-4 max-w-xl text-balance text-gray-400">
-          Rupiah per 1 juta token, dihitung terpisah untuk input dan output. Angka kecil di bawahnya adalah harga USD dari daftar model KukerKey.
+          <T k="Rupiah per 1 juta token, dihitung terpisah untuk input dan output. Angka kecil di bawahnya adalah harga USD dari daftar model KukerKey." />
         </p>
       </div>
 
@@ -154,12 +158,12 @@ export default function ModelPriceTable({ prices, billing }: { prices: ModelPric
         <input
           type="search"
           className="rk-pr-search"
-          placeholder="Cari model, mis. claude atau gpt"
-          aria-label="Cari model"
+          placeholder={t("Cari model, mis. claude atau gpt")}
+          aria-label={t("Cari model")}
           value={q}
           onChange={(e) => setQ(e.target.value)}
         />
-        <div className="rk-pr-chips" role="group" aria-label="Filter model">
+        <div className="rk-pr-chips" role="group" aria-label={t("Filter model")}>
           {chips.map(([id, label]) => (
             <button key={id} type="button" className="rk-pr-chip" aria-pressed={filter === id} onClick={() => setFilter(id)}>
               {label}
@@ -168,17 +172,17 @@ export default function ModelPriceTable({ prices, billing }: { prices: ModelPric
         </div>
       </div>
       <p className="rk-pr-count" aria-live="polite">
-        Menampilkan {shown.length} dari {rows.length} model
+        {en ? `Showing ${shown.length} of ${rows.length} models` : `Menampilkan ${shown.length} dari ${rows.length} model`}
       </p>
 
-      <p className="rk-pr-hint">Geser tabel ke samping untuk melihat output dan cache read.</p>
-      <div className="rk-pr-tw" role="region" aria-label="Tabel harga per model" tabIndex={0}>
+      <p className="rk-pr-hint"><T k="Geser tabel ke samping untuk melihat output dan cache read." /></p>
+      <div className="rk-pr-tw" role="region" aria-label={t("Tabel harga per model")} tabIndex={0}>
         <table className="rk-pr-table">
           <thead>
             <tr>
               <th scope="col" className="rk-pr-sticky" aria-sort={sort.col === 'name' ? (sort.dir === 'asc' ? 'ascending' : 'descending') : 'none'}>
                 <SortHead col="name" sort={sort} onSort={setSort}>
-                  Model
+                  <T k="Model" />
                 </SortHead>
               </th>
               <th scope="col" aria-sort={sort.col === 'in' ? (sort.dir === 'asc' ? 'ascending' : 'descending') : 'none'}>
@@ -192,7 +196,7 @@ export default function ModelPriceTable({ prices, billing }: { prices: ModelPric
                 </SortHead>
               </th>
               <th scope="col">
-                <span className="rk-pr-th">Cache read</span>
+                <span className="rk-pr-th"><T k="Cache read" /></span>
               </th>
             </tr>
           </thead>
@@ -206,7 +210,7 @@ export default function ModelPriceTable({ prices, billing }: { prices: ModelPric
                     <div className="rk-pr-model-main">
                       <div className="rk-pr-slug">
                         <span className="rk-pr-slug-text">{r.slug}</span>
-                        {r.free ? <span className="rk-pr-badge rk-pr-free">Gratis</span> : null}
+                        {r.free ? <span className="rk-pr-badge rk-pr-free"><T k="Gratis" /></span> : null}
                         {r.zdr ? <span className="rk-pr-badge rk-pr-zdr">ZDR</span> : null}
                         {r.mode !== 'chat' ? <span className="rk-pr-badge rk-pr-mode">{r.mode}</span> : null}
                       </div>
@@ -216,14 +220,14 @@ export default function ModelPriceTable({ prices, billing }: { prices: ModelPric
                 </th>
                 <td>
                   {r.free ? (
-                    <span className="rk-pr-rp">Gratis</span>
+                    <span className="rk-pr-rp"><T k="Gratis" /></span>
                   ) : (
                     <Price rp={r.inRp} usd={r.inUsd} pill={r.discount && r.discountOn.includes('input') ? r.discount : undefined} />
                   )}
                 </td>
                 <td>
                   {r.free ? (
-                    <span className="rk-pr-rp">Gratis</span>
+                    <span className="rk-pr-rp"><T k="Gratis" /></span>
                   ) : isEmpty(r, r.outRp) ? (
                     <Dash />
                   ) : (
@@ -238,7 +242,7 @@ export default function ModelPriceTable({ prices, billing }: { prices: ModelPric
             {shown.length === 0 ? (
               <tr>
                 <td colSpan={4} className="rk-pr-empty">
-                  Tidak ada model yang cocok.
+                  <T k="Tidak ada model yang cocok." />
                 </td>
               </tr>
             ) : null}
@@ -247,15 +251,15 @@ export default function ModelPriceTable({ prices, billing }: { prices: ModelPric
       </div>
 
       <p className="rk-pr-unit">
-        Harga per 1 juta token.{billing.idrPerUsd !== null ? ' Kurs acuan ' + formatRp(billing.idrPerUsd) + '/USD.' : ''}
+        {en ? 'Price per 1 million tokens.' : 'Harga per 1 juta token.'}{billing.idrPerUsd !== null ? (en ? ' Reference rate ' : ' Kurs acuan ') + formatRp(billing.idrPerUsd) + '/USD.' : ''}
       </p>
       <p className="rk-pr-foot">
         {live ? null : (
           <>
-            Menampilkan salinan harga per {snapshotDate} karena daftar model terbaru belum bisa diambil.{' '}
+            {en ? `Showing a copy of prices as of ${snapshotDate} because the latest model list could not be loaded.` : `Menampilkan salinan harga per ${snapshotDate} karena daftar model terbaru belum bisa diambil.`}{' '}
           </>
         )}
-        Daftar lengkap dan harga terkini:{' '}
+        {en ? 'Full, up-to-date list:' : 'Daftar lengkap dan harga terkini:'}{' '}
         <a href="https://api.kukerjain.dev/v1/models" className="rk-pr-link">
           api.kukerjain.dev/v1/models
         </a>

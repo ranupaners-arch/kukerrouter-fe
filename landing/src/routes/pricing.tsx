@@ -1,4 +1,5 @@
 import { createFileRoute } from '@tanstack/react-router'
+import { T } from '#/components/routerku/lang'
 import Card77 from '#/components/clerk/ui/Card77'
 import Block226 from '#/components/clerk/ui/Block226'
 import ClerkShell from '#/components/clerk/ClerkShell'
@@ -77,10 +78,10 @@ function PricingPage() {
               </div>
               <div className="relative z-20">
                 <h1 className="heading-3 md:heading-2 lg:heading-1 mt-[calc(126/16*1rem)] text-balance text-white md:text-center lg:mt-[calc(142/16*1rem)] xl:mt-[calc(150/16*1rem)]">
-                  Bayar sesuai pemakaian, pakai Rupiah
+                  <T k="Bayar sesuai pemakaian, pakai Rupiah" />
                 </h1>
                 <p className="body-1 mt-4 text-balance text-gray-400 md:text-center">
-                  Top-up saldo lewat QRIS tanpa kartu kredit, lalu pakai model mana saja dari satu API key.
+                  <T k="Top-up saldo lewat QRIS tanpa kartu kredit, lalu pakai model mana saja dari satu API key." />
                 </p>
               </div>
               <section className="relative z-10 mt-[calc(52/16*1rem)] md:mt-[calc(62/16*1rem)] lg:mt-20" aria-label="Bayar sesuai pemakaian">
