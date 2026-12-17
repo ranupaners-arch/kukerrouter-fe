@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { T } from './lang'
 import { animate, inView, stagger } from 'motion'
 import { ProviderLogo, type LogoId } from './ProviderLogo'
 
@@ -227,7 +228,7 @@ export function EndpointFlow() {
           <circle data-dot cx={80} cy={130} r={4} className="rk-fl-dot" style={{ opacity: 0 }} />
         </svg>
         <div data-node className="rk-fl-node rk-fl-src" style={{ left: (10 / VB_W) * 100 + '%', top: (130 / VB_H) * 100 + '%' }}>
-          Aplikasimu
+          <T k="Aplikasimu" />
         </div>
         {ROUTES.map((r, i) => (
           <div
@@ -369,7 +370,7 @@ export function QrisFlow() {
 
           <g data-card data-node style={{ transformBox: 'fill-box', transformOrigin: 'center' }}>
             <rect x={224} y={82} width={160} height={92} rx={12} className="rk-fl-card" />
-            <text x={240} y={106} className="rk-fl-label">Saldo kredit</text>
+            <text x={240} y={106} className="rk-fl-label"><T k="Saldo kredit" /></text>
             <text data-saldo x={240} y={144} className="rk-fl-saldo rk-fl-saldo-rp">{rp(TOPUP_RP)}</text>
             <path data-check d="M 352 100 L 358 106 L 370 92" className="rk-fl-check" />
           </g>

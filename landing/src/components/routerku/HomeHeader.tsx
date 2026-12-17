@@ -5,6 +5,8 @@ import RouterkuLogo from './RouterkuLogo'
 import { BrandName } from './HomeParts'
 import { DASHBOARD_URL, useDashboardLogin } from './authStatus'
 import { ThemeMenu } from './ThemeToggle'
+import { LangMenu } from './LangMenu'
+import { T } from './lang'
 import './homeHeader.css'
 
 // Header KukerKey: bar penuh yang menempel di tepi atas (tidak mengambang), sticky.
@@ -22,6 +24,8 @@ export default function HomeHeader({ theme = 'light', themeToggle = true }: { th
   const [panelH, setPanelH] = useState<number | undefined>(undefined)
   const pathname = useRouterState({ select: (s) => s.location.pathname })
   const signedIn = useDashboardLogin()
+  // Terjemahan baru tersedia di beranda dan /pricing; halaman lain belum, jadi tombolnya disembunyikan di sana
+  const showLang = pathname === '/' || pathname === '/pricing'
 
   // "stuck" = bar sudah menempel di atas dan halaman sudah digulir
   useEffect(() => {
@@ -96,7 +100,9 @@ export default function HomeHeader({ theme = 'light', themeToggle = true }: { th
             {NAV_ITEMS.map(([label, href]) => (
               <li key={label}>
                 <a href={href} aria-current={isCurrent(href, pathname) ? 'page' : undefined}>
-                  <span>{label}</span>
+                  <span>
+                    <T k={label} />
+                  </span>
                 </a>
               </li>
             ))}
@@ -104,6 +110,7 @@ export default function HomeHeader({ theme = 'light', themeToggle = true }: { th
         </nav>
 
         <div className="rk-hd-actions">
+          {showLang ? <LangMenu /> : null}
           {themeToggle ? <ThemeMenu /> : null}
           {signedIn ? (
             <a className="kj-btn kj-btn--sm kj-btn--primary" href={DASHBOARD_URL}>
@@ -115,10 +122,10 @@ export default function HomeHeader({ theme = 'light', themeToggle = true }: { th
           ) : (
           <>
           <a className="kj-btn kj-btn--sm kj-btn--outline rk-hd-login" href={LOGIN_URL}>
-            Masuk
+            <T k="Masuk" />
           </a>
           <a className="kj-btn kj-btn--sm kj-btn--primary" href={REGISTER_URL}>
-            Daftar
+            <T k="Daftar" />
             <svg viewBox="0 0 12 12" width="12" height="12" fill="none" aria-hidden="true">
               <path d="M2.5 6h7M6.5 3 9.5 6l-3 3" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
@@ -140,7 +147,7 @@ export default function HomeHeader({ theme = 'light', themeToggle = true }: { th
         </div>
       </div>
 
-      {open && <HomeMobileNav onNavigate={() => setOpen(false)} currentPath={pathname} signedIn={signedIn} style={panelH ? { height: panelH } : undefined} />}
+      {open && <HomeMobileNav onNavigate={() => setOpen(false)} currentPath={pathname} signedIn={signedIn} showLang={showLang} style={panelH ? { height: panelH } : undefined} />}
     </header>
   )
 }

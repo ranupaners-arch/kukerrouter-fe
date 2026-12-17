@@ -12,6 +12,7 @@ import {
   SwapVisual,
   ZdrVisual,
 } from './FeatureVisuals'
+import { useT } from './lang'
 import type { ModelStats } from './modelStats'
 import { EndpointFlow, QrisFlow } from './FlowCards'
 
@@ -19,13 +20,14 @@ import { EndpointFlow, QrisFlow } from './FlowCards'
 // Tiap kartu: judul pendek, satu kalimat, lalu visual yang menunjukkan isinya.
 
 function Card({ title, text, className = '', visClass = '', children }: { title: string; text: string; className?: string; visClass?: string; children: ReactNode }) {
+  const t = useT()
   return (
     <div
       className={`rk-card group relative isolate flex flex-col rounded-2xl bg-gray-900 shadow-[inset_0_1px,inset_0_0_0_1px] shadow-white/[0.025] overflow-hidden ${className}`}
     >
       <div className="rk-card-h">
-        <h3 className="rk-card-title">{title}</h3>
-        <p className="rk-card-text">{text}</p>
+        <h3 className="rk-card-title">{t(title)}</h3>
+        <p className="rk-card-text">{t(text)}</p>
       </div>
       <div className={`rk-card-v ${visClass}`}>{children}</div>
     </div>
@@ -33,11 +35,12 @@ function Card({ title, text, className = '', visClass = '', children }: { title:
 }
 
 function Row({ label, hint, className, children }: { label: string; hint: string; className: string; children: ReactNode }) {
+  const t = useT()
   return (
-    <section aria-label={label}>
+    <section aria-label={t(label)}>
       <div className="rk-row-label">
-        {label}
-        <span>{hint}</span>
+        {t(label)}
+        <span>{t(hint)}</span>
       </div>
       <div className={`rk-grid ${className}`}>{children}</div>
     </section>
