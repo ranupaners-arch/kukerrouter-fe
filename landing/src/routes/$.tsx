@@ -9,7 +9,7 @@ export const Route = createFileRoute('/$')({
     throw notFound()
   },
   head: () => ({
-    meta: [{ title: 'Halaman tidak ditemukan | Kukerjain Router' }, { name: 'robots', content: 'noindex' }],
+    meta: [{ title: 'Halaman tidak ditemukan | KukerKey' }, { name: 'robots', content: 'noindex' }],
     links: DOCS_STYLESHEETS,
   }),
   staticData: DOCS_STATIC_DATA,
