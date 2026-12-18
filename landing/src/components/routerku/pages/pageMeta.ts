@@ -4,7 +4,7 @@ import { DOCS_STYLESHEETS } from '../docs/docsMeta'
 /** head() untuk halaman informasi. `ld` = JSON-LD tambahan (mis. FAQPage). */
 export function pageHead(path: string, title: string, description: string, ld?: object) {
   const url = SITE + path
-  const full = `${title} | Kukerjain Router`
+  const full = `${title} | KukerKey`
   return {
     meta: [
       { title: full },
