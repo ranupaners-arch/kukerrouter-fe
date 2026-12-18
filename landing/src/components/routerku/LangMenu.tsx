@@ -1,4 +1,3 @@
-import { useEffect, useRef, useState } from 'react'
 import { TranslateIcon } from '@phosphor-icons/react'
 import { setLang, useLang, type Lang } from './lang'
 
@@ -7,65 +6,17 @@ const OPTIONS: { id: Lang; label: string }[] = [
   { id: 'en', label: 'English' },
 ]
 
-/** Tombol bahasa di header, gaya sama dengan tombol tema. */
+/** Tombol bahasa di header: sekali klik langsung berganti ID <-> EN, tanpa menu pilihan. */
 export function LangMenu() {
   const lang = useLang()
-  const [open, setOpen] = useState(false)
-  const wrap = useRef<HTMLDivElement>(null)
-  const btn = useRef<HTMLButtonElement>(null)
-
-  useEffect(() => {
-    if (!open) return
-    const onDown = (e: PointerEvent) => !wrap.current?.contains(e.target as Node) && setOpen(false)
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
-        setOpen(false)
-        btn.current?.focus()
-      }
-    }
-    document.addEventListener('pointerdown', onDown)
-    document.addEventListener('keydown', onKey)
-    wrap.current?.querySelector<HTMLButtonElement>('[aria-checked="true"]')?.focus()
-    return () => {
-      document.removeEventListener('pointerdown', onDown)
-      document.removeEventListener('keydown', onKey)
-    }
-  }, [open])
-
+  const next: Lang = lang === 'en' ? 'id' : 'en'
+  const label = lang === 'en' ? 'Switch language to Bahasa Indonesia' : 'Ganti bahasa ke English'
   return (
-    <div className="rk-th rk-lang" ref={wrap}>
-      <button
-        ref={btn}
-        type="button"
-        className="rk-th-btn rk-lang-btn"
-        aria-haspopup="menu"
-        aria-expanded={open}
-        aria-label={lang === 'en' ? 'Language' : 'Bahasa'}
-        title={lang === 'en' ? 'Language' : 'Bahasa'}
-        onClick={() => setOpen((v) => !v)}
-      >
+    <div className="rk-th rk-lang">
+      <button type="button" className="rk-th-btn rk-lang-btn" aria-label={label} title={label} onClick={() => setLang(next)}>
         <TranslateIcon size={16} aria-hidden="true" />
         <span>{lang.toUpperCase()}</span>
       </button>
-      {open ? (
-        <div className="rk-th-menu" role="menu" aria-label={lang === 'en' ? 'Choose language' : 'Pilih bahasa'}>
-          {OPTIONS.map((o) => (
-            <button
-              key={o.id}
-              type="button"
-              role="menuitemradio"
-              aria-checked={lang === o.id}
-              onClick={() => {
-                setLang(o.id)
-                setOpen(false)
-                btn.current?.focus()
-              }}
-            >
-              {o.label}
-            </button>
-          ))}
-        </div>
-      ) : null}
     </div>
   )
 }
