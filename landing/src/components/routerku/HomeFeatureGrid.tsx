@@ -60,22 +60,22 @@ export default function HomeFeatureGrid({ stats }: { stats: ModelStats }) {
   return (
     <div className="rk-feat">
       <Row label="Cara kerja" hint="Dua alur utama, digambar bergerak" className="rk-g-2">
-        <Card title="Uncensored, tanpa filter" text="Berhenti ditolak AI di tengah kerja. Model uncensored termasuk DeepSeek dan GLM, tanpa filter yang memotong alur kerjamu.">
+        <Card title="Satu request, banyak provider" text="Request-mu masuk ke satu endpoint, KukerKey meneruskannya ke provider model yang kamu pilih.">
           <EndpointFlow />
         </Card>
-        <Card title="ZDR (Zero Data Retention)" text="Pilih model ZDR yang prompt-nya tidak disimpan oleh provider, jadi data kerjamu tetap privat.">
+        <Card title="Top-up QRIS jadi saldo" text="Scan, bayar dalam Rupiah, kredit langsung masuk ke akunmu.">
           <QrisFlow />
         </Card>
       </Row>
 
       <Row label="Akses model" hint="Satu endpoint untuk semua provider" className="rk-g-4">
-        <Card title="Satu API key untuk 70+ model" text="Satu API key dan satu base URL untuk 70+ model dari banyak provider.">
+        <Card title="Satu endpoint" text="Satu base URL untuk 70+ model dari banyak provider.">
           <Mock><EndpointVisual /></Mock>
         </Card>
-        <Card title="Mulai gratis, bayar pakai QRIS" text="Model gratis Rp0 untuk mulai, lalu top-up pakai QRIS tanpa kartu kredit.">
+        <Card title="Ganti model tanpa ubah kode" text="Cukup ganti nama model di request-mu.">
           <Mock><SwapVisual /></Mock>
         </Card>
-        <Card title="Playground" text="Coba model langsung di playground sebelum pasang API key ke aplikasimu.">
+        <Card title="Kompatibel SDK OpenAI & Anthropic" text="Pakai library yang sudah kamu kenal, ganti base URL saja.">
           <Mock><SdkVisual /></Mock>
         </Card>
         <Card title="Streaming" text="Respons mengalir token demi token ke aplikasimu.">
