@@ -19,19 +19,19 @@ export const EN: Record<string, string> = {
   '© 2026 KukerKey / Kukerjain': '© 2026 KukerKey / Kukerjain',
   // grid fitur
   'Dua alur utama, digambar bergerak': 'Two main flows, animated',
-  'Uncensored, tanpa filter': 'Uncensored, no filter',
-  'Berhenti ditolak AI di tengah kerja. Model uncensored termasuk DeepSeek dan GLM, tanpa filter yang memotong alur kerjamu.':
-    'Stop getting refused by AI mid-work. Uncensored models including DeepSeek and GLM, with no filter cutting your workflow.',
-  'ZDR (Zero Data Retention)': 'ZDR (Zero Data Retention)',
-  'Pilih model ZDR yang prompt-nya tidak disimpan oleh provider, jadi data kerjamu tetap privat.': 'Choose ZDR models whose prompts are not stored by the provider, so your work data stays private.',
+  'Satu request, banyak provider': 'One request, many providers',
+  'Request-mu masuk ke satu endpoint, KukerKey meneruskannya ke provider model yang kamu pilih.':
+    'Your request goes to one endpoint, and KukerKey forwards it to the model provider you choose.',
+  'Top-up QRIS jadi saldo': 'QRIS top-up becomes balance',
+  'Scan, bayar dalam Rupiah, kredit langsung masuk ke akunmu.': 'Scan, pay in Rupiah, and the credit lands in your account right away.',
   'Akses model': 'Model access',
   'Satu endpoint untuk semua provider': 'One endpoint for every provider',
-  'Satu API key untuk 70+ model': 'One API key for 70+ models',
-  'Satu API key dan satu base URL untuk 70+ model dari banyak provider.': 'One API key and one base URL for 70+ models from many providers.',
-  'Mulai gratis, bayar pakai QRIS': 'Start free, pay with QRIS',
-  'Model gratis Rp0 untuk mulai, lalu top-up pakai QRIS tanpa kartu kredit.': 'Free models at Rp0 to start, then top up with QRIS, no credit card.',
-  Playground: 'Playground',
-  'Coba model langsung di playground sebelum pasang API key ke aplikasimu.': 'Try models right in the playground before putting an API key in your app.',
+  'Satu endpoint': 'One endpoint',
+  'Satu base URL untuk 70+ model dari banyak provider.': 'One base URL for 70+ models from many providers.',
+  'Ganti model tanpa ubah kode': 'Switch models without changing code',
+  'Cukup ganti nama model di request-mu.': 'Just change the model name in your request.',
+  'Kompatibel SDK OpenAI & Anthropic': 'OpenAI & Anthropic SDK compatible',
+  'Pakai library yang sudah kamu kenal, ganti base URL saja.': 'Use the libraries you already know, just change the base URL.',
   Streaming: 'Streaming',
   'Respons mengalir token demi token ke aplikasimu.': 'Responses stream token by token to your app.',
   Bayar: 'Payment',
@@ -82,12 +82,12 @@ export const EN: Record<string, string> = {
   // beranda
   'Satu API key untuk 70+ model AI': 'One API key for 70+ AI models',
   'Mulai sekarang': 'Get started',
-  'Berhenti ditolak AI di tengah kerja':
-    'Stop getting refused by AI mid-work',
-  'Satu API key untuk 70+ model termasuk DeepSeek dan GLM tanpa filter':
-    'One API key for 70+ models including DeepSeek and GLM, with no filter',
-  'Dapatkan API Key Sekarang': 'Get your API key now', 'Coba gratis': 'Try it free', '1 juta token per hari 3 hari pertama model gratis Rp0': '1 million tokens per day for the first 3 days, free models at Rp0',
-  'Buka playground': 'Open playground',
+  'Satu API Key untuk 70+ Model AI Terbaik. Bayar Pakai Rupiah, Tanpa Kartu Kredit!':
+    'One API Key for 70+ Top AI Models. Pay in Rupiah, No Credit Card!',
+  'Akses GPT-5.4, Claude Sonnet 5.5, Gemini 3.1 Pro, hingga DeepSeek V4 dalam satu endpoint standar OpenAI. Tidak perlu pusing verifikasi billing cukup top-up sekali, langsung ngoding.':
+    'Access GPT-5.4, Claude Sonnet 5.5, Gemini 3.1 Pro, up to DeepSeek V4 through one OpenAI-standard endpoint. No billing verification hassle: top up once and start coding.',
+  'Dapatkan API Key Sekarang': 'Get your API key now',
+  'Lihat Model': 'View models',
   Fitur: 'Features',
   'Satu pintu ke 70+ model': 'One gateway to 70+ models',
   'Satu API key, satu endpoint standar OpenAI, bayar pakai Rupiah. Tanpa pusing verifikasi billing di banyak platform.':
